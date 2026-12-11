@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lk .err{color:var(--rd);min-height:22px;font-size:14px;margin:10px 0 0}
 .logo{width:38px;height:38px;border-radius:11px;background:var(--or);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 16px -6px rgb(255 92 0/.6)}
 </style>
-<div class="lock on" id="lock"><div class="lk"><div class="logo">৳</div><h1>Personal Hisab</h1><div id="lb"><p style="color:var(--mute)">Loading your hisab…</p></div></div></div>
+<div class="lock on" id="lock"><div class="lk"><div class="logo">৳</div><h1 class="bname">Personal Hisab</h1><div id="lb"><p style="color:var(--mute)">Loading your hisab…</p></div></div></div>
 
 <style>
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
@@ -54,7 +54,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <div class="app">
 <aside class="side">
-  <div class="brand"><div class="logo">৳</div><div><b>Personal Hisab</b><small class="bn">ব্যক্তিগত হিসাব খাতা</small></div></div>
+  <div class="brand"><div class="logo">৳</div><div><b class="bname">Personal Hisab</b><small class="bn bsub">ব্যক্তিগত হিসাব খাতা</small></div></div>
   <nav id="snav"></nav>
   <div class="grow"></div>
   <button class="btn pri" data-act="new" style="width:100%">+ New entry</button>
@@ -240,7 +240,51 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 @media(max-width:900px){.tbar select,.tbar .nb{display:none}.tbar{margin-bottom:16px}}
 @media(max-width:640px){.hx{grid-template-columns:minmax(0,1fr)}.hx3{justify-content:flex-start}.tbar .tl span{display:none}}
 </style>
+<style>
+/* Final Apple polish: calm graphite hero, modest radii, accent from settings */
+:root{--or2:#6A4BFF;--orS:color-mix(in srgb,var(--or) 12%,var(--card))}
+.main{padding-top:28px!important}
+body::before{background:none}
+.btn{border-radius:10px}.btn.sm{border-radius:8px}.btn.icon{border-radius:10px}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--or) 86%,white),var(--or));box-shadow:inset 0 1px 0 rgb(255 255 255/.25),0 1px 2px rgb(0 0 0/.12),0 4px 12px -6px color-mix(in srgb,var(--or) 70%,transparent)}
+.btn.pri:hover{background:var(--or)}
+.nv.on{background:var(--or);box-shadow:none}
+.logo{background:linear-gradient(180deg,color-mix(in srgb,var(--or) 78%,white),var(--or));box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 4px 10px -4px color-mix(in srgb,var(--or) 60%,transparent);overflow:hidden;border-radius:10px}.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.ico{background:color-mix(in srgb,var(--or) 12%,var(--card));color:var(--or);border-radius:9px;box-shadow:none}
+.ai .ico{background:var(--or);color:#fff}
+.card{border-radius:16px}.qa button{border-radius:14px}.seg,.tabs{border-radius:10px}.sheet{border-radius:20px}.x{border-radius:9px}
+.hero{border-radius:20px;background:linear-gradient(160deg,#2C2C2E,#1C1C1E 60%,#121214);border:.5px solid rgb(255 255 255/.06);box-shadow:inset 0 1px 0 rgb(255 255 255/.1),0 18px 40px -24px rgb(0 0 0/.6)}
+.hero::after{content:"";position:absolute;inset:auto;width:440px;height:440px;right:-150px;top:-220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--or) 50%,transparent),transparent 65%);opacity:.5}
+.hero>*{position:relative;z-index:1}.hero .eye{border-radius:9px;background:rgb(255 255 255/.1)}
+.strip{background:rgb(255 255 255/.1)}
+.meter i,.hbar .tr i{background:var(--or)}
+.tag.biz{background:var(--orS);color:var(--or)}.banner{background:var(--orS)}
+.lock{background:radial-gradient(60% 50% at 20% 10%,color-mix(in srgb,var(--or) 20%,transparent),transparent 70%),radial-gradient(55% 45% at 85% 90%,color-mix(in srgb,var(--or2) 14%,transparent),transparent 70%),var(--bg)}
+.lk{border-radius:22px}.lk .logo{border-radius:16px}.toast{border-radius:12px}
+@media(max-width:900px){.bar{border-radius:20px}.bar .fab{background:var(--or);border-radius:16px;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--or) 80%,transparent)}}
+.hero+.ai{margin-top:16px}
+.q5{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.sc{text-decoration:none;color:inherit;display:block;transition:border-color .15s}.sc:hover{border-color:var(--or)}
+.sc .v{font-size:clamp(22px,2.4vw,28px)}.sc .bk{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--mute);margin-top:8px}.sc .bk b{color:var(--ink);font-weight:700}.sc .bk b.neg{color:var(--rd)}
+.m3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px;border-radius:12px;background:var(--soft)}.m3 span{display:block;font-size:12.5px;color:var(--mute)}.m3 b{font-size:clamp(16px,1.6vw,20px);font-weight:800;letter-spacing:-.02em}
+.subh{font-size:13px;color:var(--mute);font-weight:600;margin:16px 0 2px}
+.aprow{display:flex;gap:16px;align-items:flex-start}.lgp{width:64px;height:64px;font-size:28px;border-radius:16px;flex:none;margin-top:22px}
+.lgrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lgrow input{min-height:40px!important}
+.sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.swb{width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 0 0 .5px var(--line);position:relative;display:inline-block;padding:0}.swb.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}.swb input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.bhero .k{font-size:14px;font-weight:600}.bhero .v{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.03em;margin:4px 0}
+@media(max-width:600px){.q5 button{font-size:12px;padding:12px 2px}.m3 b{font-size:15px}.aprow{flex-direction:column}.lgp{margin-top:0}}
+</style>
+<style>
+.hrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.hero .hrow .big{margin:6px 0 4px}
+.hchip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px;background:rgb(255 255 255/.1);color:#E5E5EA}
+.h3c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-top:.5px solid rgb(255 255 255/.12)}
+.h3c a{display:block;color:#fff;text-decoration:none;padding:14px 16px 2px 0}.h3c a+a{padding-left:16px;border-left:.5px solid rgb(255 255 255/.12)}
+.h3c span{display:block;font-size:12.5px;color:rgb(255 255 255/.62)}.h3c b{display:block;font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:-.02em;margin-top:2px}.h3c a:hover b{text-decoration:underline;text-underline-offset:3px}
+.gm{display:flex;align-items:flex-end;gap:6px;height:54px;margin-top:12px}.gm div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.gm i{display:block;width:100%;max-width:22px;border-radius:4px;background:var(--or);min-height:3px}.gm small{font-size:10.5px;color:var(--mute)}
+@media(max-width:600px){.h3c b{font-size:15px}.h3c a{padding-right:6px}.h3c a+a{padding-left:8px}}
+</style>
 <script>
+
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,7 +305,7 @@ const mlabel=k=>{const[y,m]=k.split('-');return MON[m-1]+' '+y};
 const P={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',wallet:'M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',chart:'M3 3v18h18M7 16v-4M12 16V8M17 16v-7',plus:'M12 5v14M5 12h14',up:'M7 17 17 7M8 7h9v9',down:'M17 7 7 17M16 17H7V8',swap:'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',bank:'M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z',card:'M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',menu:'M4 6h16M4 12h16M4 18h16',x:'M18 6 6 18M6 6l12 12',heart:'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',cal:'M3 5h18v16H3zM16 3v4M8 3v4M3 10h18',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',land:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1',clip:'M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8'};
 const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
 const AT={bank:['Banks','ব্যাংক অ্যাকাউন্ট'],mfs:['Mobile wallets','বিকাশ, নগদ, রকেট'],cash:['Cash','হাতে নগদ'],card:['Credit cards','ক্রেডিট কার্ড'],fdr:['Fixed deposits','এফডিআর'],dps:['DPS','মাসিক সঞ্চয় স্কিম']};
-const AST={land:'Land · জমি',flat:'Flat / building · ফ্ল্যাট',gold:'Gold · সোনা',shares:'Shares / stocks',vehicle:'Vehicle · গাড়ি',business:'Business stake · ব্যবসার অংশ',other:'Other'};
+const AST={equipment:'Office equipment · অফিস সরঞ্জাম',land:'Land · জমি',flat:'Flat / building · ফ্ল্যাট',gold:'Gold · সোনা',shares:'Shares / stocks',vehicle:'Vehicle · গাড়ি',business:'Business stake · ব্যবসার অংশ',other:'Other'};
 const LIQ=['bank','mfs','cash'],SAV=['fdr','dps'];
 const ECAT=['Food','Family','Rent','Bills','Transport','Shopping','Health','Education','Business','Travel','Donation','Other'];
 const ICAT=['Client payment','Business profit','Salary','Investment return','Gift','Other'];
@@ -287,7 +331,11 @@ const hasSample=()=>Object.values(S.items).some(o=>o.sample);
 
 function balances(){const b={};all('acc').forEach(a=>b[a.id]=+a.open||0);
  all('txn').forEach(t=>{const v=+t.amt||0;if(t.t==='income'&&t.acc in b)b[t.acc]+=v;else if(t.t==='expense'&&t.acc in b)b[t.acc]-=v;else if(t.t==='transfer'){if(t.acc in b)b[t.acc]-=v;if(t.to in b)b[t.to]+=v}});
- dues().forEach(d=>{const s=d.dir==='receive'?-1:1;if(d.acc&&d.acc in b)b[d.acc]+=s*(+d.amt||0);(d.pays||[]).forEach(p=>{if(p.acc&&p.acc in b)b[p.acc]-=s*(+p.amt||0)})});return b}
+ dues().forEach(d=>{const s=d.dir==='receive'?-1:1;if(d.acc&&d.acc in b)b[d.acc]+=s*(+d.amt||0);(d.pays||[]).forEach(p=>{if(p.acc&&p.acc in b)b[p.acc]-=s*(+p.amt||0)})});
+ const sn={};all('bday').sort((x,y)=>y.date.localeCompare(x.date)).forEach(d=>{for(const id in d.bal||{})if(!(id in sn)&&id in b)sn[id]=[d.date,+d.bal[id]||0]});
+ for(const id in sn){const[dt,v]=sn[id];let x=v;all('txn').forEach(t=>{if(t.date<=dt)return;const a=+t.amt||0;if(t.acc===id)x+=t.t==='income'?a:-a;if(t.t==='transfer'&&t.to===id)x+=a});
+  dues().forEach(d=>{const s=d.dir==='receive'?-1:1;if(d.acc===id&&(d.date||'')>dt)x+=s*(+d.amt||0);(d.pays||[]).forEach(p=>{if(p.acc===id&&p.date>dt)x-=s*(+p.amt||0)})});b[id]=x}
+ return b}
 function summary(){const b=S.b;let liq=0,sav=0,card=0,biz=0,per=0;
  accs().forEach(a=>{const v=b[a.id]||0;if(LIQ.includes(a.type)){liq+=v;if(a.use==='business')biz+=v;else per+=v}else if(SAV.includes(a.type))sav+=v;else if(a.type==='card')card+=Math.max(0,-v)});
  let rec=0,pay=0,loan=0;dues().forEach(d=>{const l=left(d);if(l<=0)return;if(d.dir==='receive')rec+=l;else if(d.loan)loan+=l;else pay+=l});
@@ -340,10 +388,10 @@ function demo(){const it={},now=new Date(),add=o=>{o.sample=true;it[o.id]=o};
  const A=(id,name,type,inst,use,open,order,x={})=>add({id,kind:'acc',name,type,inst,use,open,order,...x});
  const fs=new Date(now.getFullYear(),now.getMonth()-6,now.getDate()+12);
  A('a_city','City Bank','bank','City Bank PLC','business',285000,1,{biz:'MOAS BD'});A('a_pub','Pubali Bank','bank','Pubali Bank','business',174000,2,{biz:'MOAS Creative'});A('a_dbbl','Dutch-Bangla Bank','bank','DBBL','business',142000,3,{biz:'MOAS Academy'});
- A('a_brac','BRAC Bank','bank','BRAC Bank','personal',96000,4);A('a_ebl','Eastern Bank','bank','EBL','personal',72000,5);A('a_jan','Janata Bank','bank','Janata Bank','personal',38000,6);
+ A('a_brac','BRAC Bank','bank','BRAC Bank','personal',420000,4);A('a_ebl','Eastern Bank','bank','EBL','personal',72000,5);A('a_jan','Janata Bank','bank','Janata Bank','personal',38000,6);
  A('a_bk','bKash','mfs','bKash','personal',14500,7);A('a_ng','Nagad','mfs','Nagad','personal',6200,8);A('a_cash','Cash in hand','cash','','personal',9000,9);
  A('a_visa','City Visa Card','card','City Bank','personal',-18500,10,{limit:100000,dueDay:25});
- A('a_fdr','DBBL FDR','fdr','DBBL','personal',200000,11,{rate:9,start:ds(fs),tenure:12});
+ A('a_car','Car fund · EBL Savings','bank','EBL','personal',200000,10.5);A('a_fdr','DBBL FDR','fdr','DBBL','personal',200000,11,{rate:9,start:ds(fs),tenure:12});
  A('a_dps','DBBL DPS','dps','DBBL','personal',60000,12,{monthly:5000,total:60,paid:12,dueDay:10});
  let n=0;for(let i=5;i>=0;i--){const y=now.getFullYear(),m=now.getMonth()-i,k=(i*7)%5;
   const T=(d,t,amt,acc,cat,scope,note,to='',x={})=>{const dt=new Date(y,m,d);if(dt>now)return;add({id:'t_s'+(n++),kind:'txn',t,amt,acc,to,cat,date:ds(dt),scope,note,...x})};
@@ -354,7 +402,7 @@ function demo(){const it={},now=new Date(),add=o=>{o.sample=true;it[o.id]=o};
   T(15,'income',45000+k*3000,'a_pub','Client payment','business','Video shoot','',{biz:'MOAS Creative'});T(18,'expense',4200,'a_ng','Transport','personal','Ride, fuel');
   T(20,'expense',35000+k*2000,'a_city','Business','business','Ad budget','',{biz:'MOAS BD'});T(22,'expense',5000,'a_bk','Donation','personal','মসজিদ ও এতিমখানা');
   T(25,'transfer',3500,'a_ebl','Transfer','','Card bill','a_visa');T(26,'expense',2500+k*500,'a_ebl','Health','personal','Medicine');
-  T(28,'transfer',55000,'a_city','Owner draw','','Owner draw','a_brac',{draw:true,biz:'MOAS BD'})}
+  T(10,'transfer',40000+k*5000,'a_brac','Transfer','','Goal: New car','a_car',{goal:'g_2'});T(28,'transfer',55000,'a_city','Owner draw','','Owner draw','a_brac',{draw:true,biz:'MOAS BD'})}
  const dd=o=>{const x=new Date(now);x.setDate(x.getDate()+o);return ds(x)};
  const D=(id,dir,person,amt,date,dueDate,note,pays=[],x={})=>add({id,kind:'due',dir,person,amt,date,dueDate,note,acc:'',pays,...x});
  D('d_1','receive','Rahim Bhai',25000,dd(-60),dd(9),'Shop advance',[{amt:10000,date:dd(-20),acc:''}]);
@@ -363,9 +411,10 @@ function demo(){const it={},now=new Date(),add=o=>{o.sample=true;it[o.id]=o};
  D('d_4','pay','Furniture supplier',32000,dd(-30),dd(6),'Office chairs',[{amt:12000,date:dd(-15),acc:''}]);
  D('d_5','pay','Karim Uncle',20000,dd(-120),'','Borrowed for car service');
  D('d_6','pay','BRAC Bank personal loan',300000,dd(-250),'','5 year term',[{amt:116000,date:dd(-10),acc:''}],{loan:true,emi:14500,emiDay:5});
- const G=(id,name,target,saved,deadline,emergency=false)=>add({id,kind:'goal',name,target,saved,deadline,emergency});
- G('g_1','Emergency fund',300000,120000,'',true);G('g_2','New car',1500000,450000,(now.getFullYear()+1)+'-12-31');G('g_3','Umrah for parents',400000,90000,(now.getFullYear()+2)+'-01-31');
- add({id:'s_1',kind:'asset',name:'Land plot, Mymensingh',type:'land',value:2500000,note:'5 decimal'});add({id:'s_2',kind:'asset',name:'Gold jewellery',type:'gold',qty:5,rate:140000,note:'22 carat'});
+ for(let i=3;i>=0;i--){const x=new Date(now);x.setDate(x.getDate()-i);add({id:'bday_'+ds(x),kind:'bday',date:ds(x),bal:{a_city:540000+(3-i)*8000-(i===1?15000:0),a_pub:425000+(3-i)*3000,a_dbbl:118000-(3-i)*1500},note:i===0?'Client payment এসেছে':''})}
+ const G=(id,name,target,saved,deadline,emergency=false)=>add({id,kind:'goal',name,target,saved,deadline,emergency,acc:id==='g_2'?'a_car':''});
+ G('g_1','Emergency fund',300000,120000,'',true);G('g_2','New car',1500000,0,(now.getFullYear()+1)+'-12-31');G('g_3','Umrah for parents',400000,90000,(now.getFullYear()+2)+'-01-31');
+ add({id:'s_1',kind:'asset',name:'Land plot, Mymensingh',type:'land',value:2500000,note:'5 decimal'});add({id:'s_3',kind:'asset',name:'Office laptops & furniture',type:'equipment',use:'business',value:450000,note:'Laptops, desks, chairs'});add({id:'s_2',kind:'asset',name:'Gold jewellery',type:'gold',qty:5,rate:140000,note:'22 carat'});
  const R=(id,name,t,amt,acc,cat,day,auto,x={})=>add({id,kind:'rec',name,t,amt,acc,to:'',cat,scope:'personal',day,auto,active:true,last:'',note:name,...x});
  R('r_1','House rent','expense',22000,'a_brac','Rent',1,true,{last:mk(now)});R('r_2','Internet bill','expense',1500,'a_bk','Bills',7,false);R('r_3','Family monthly','expense',18000,'a_brac','Family',5,true,{last:mk(now)});
  return it}
@@ -405,10 +454,10 @@ let nwRO=null;
 function drawNW(){const s=$('#nw');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=nwSeries(),vs=d.map(x=>x.v);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<1){hi+=1;lo-=1}const pl=W<520?8:64,pr=12,pt=14,pb=28;
  const X=i=>pl+i*(W-pl-pr)/(d.length-1),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);const line=d.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
  const sm=x=>S.hide?'•••':x>=1e7?(x/1e7).toFixed(1)+' Cr':x>=1e5?(x/1e5).toFixed(1)+' L':Math.round(x/1e3)+'k';
- s.innerHTML=`<defs><linearGradient id="nwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A84FF" stop-opacity=".26"/><stop offset="1" stop-color="#0A84FF" stop-opacity="0"/></linearGradient></defs>`+
+ s.innerHTML=`<defs><linearGradient id="nwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--or)" stop-opacity=".26"/><stop offset="1" style="stop-color:var(--or)" stop-opacity="0"/></linearGradient></defs>`+
  (W>=520?[hi,(hi+lo)/2,lo].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${sm(v)}</text>`).join(''):'')+
- `<path d="${line} L${X(d.length-1)} ${H-pb} L${X(0)} ${H-pb}Z" fill="url(#nwg)"/><path d="${line}" fill="none" stroke="#0A84FF" stroke-width="2.5" stroke-linejoin="round"/>`+
- d.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===d.length-1?5:3}" fill="${i===d.length-1?'#0A84FF':'var(--card)'}" stroke="#0A84FF" stroke-width="2"><title>${mlabel(p.k)}: ${tk(p.v)}</title></circle>`+((W>=520||i%3===2)?`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${MON[+p.k.slice(5)-1]}</text>`:'')).join('')}
+ `<path d="${line} L${X(d.length-1)} ${H-pb} L${X(0)} ${H-pb}Z" fill="url(#nwg)"/><path d="${line}" fill="none" style="stroke:var(--or)" stroke-width="2.5" stroke-linejoin="round"/>`+
+ d.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i===d.length-1?5:3}" style="fill:${i===d.length-1?'var(--or)':'var(--card)'};stroke:var(--or)" stroke-width="2"><title>${mlabel(p.k)}: ${tk(p.v)}</title></circle>`+((W>=520||i%3===2)?`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${MON[+p.k.slice(5)-1]}</text>`:'')).join('')}
 
 /* ---------- UI helpers ---------- */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -441,6 +490,18 @@ const firstLiq=()=>accs().find(a=>a.type==='cash')?.id||accs().find(a=>LIQ.inclu
 const keepS=(o,old)=>{if(old&&old.sample)o.sample=true;return o};
 const bizOpts=()=>[['','— Not set —'],...bizL().map(b=>[b,b])];
 async function upload(file){if(!file||!S.as)return '';toast('Uploading receipt…');try{const r=await S.as.upload(file);return r.id}catch(e){toast('Receipt upload failed: '+(e&&e.message||''));return ''}}
+const ACC=[['Blue','#0A84FF','#6A4BFF'],['Indigo','#5856D6','#AF52DE'],['Purple','#AF52DE','#FF2D55'],['Pink','#FF375F','#BF5AF2'],['Teal','#30B0C7','#0A84FF'],['Green','#28B463','#30B0C7'],['Graphite','#48484A','#8E8E93']];
+function brand(){let c={};try{c=JSON.parse(localStorage.getItem('hisab.brand')||'{}')}catch(e){}const st=S.items.settings;const g=(k,d)=>st&&st[k]!=null&&st[k]!==''?st[k]:(c[k]!=null&&c[k]!==''?c[k]:d);
+ return{name:g('appName','Personal Hisab'),sub:g('appSub','ব্যক্তিগত হিসাব খাতা'),logo:g('logoText','৳'),img:g('logoImg',''),a1:g('accent','#0A84FF'),a2:g('accent2','#6A4BFF'),theme:g('theme','')}}
+function applyBrand(){const b=brand(),R=document.documentElement;R.style.setProperty('--or',b.a1);R.style.setProperty('--or2',b.a2);
+ if(b.theme==='light'||b.theme==='dark'){R.dataset.theme=b.theme;S.themeSet=1}else if(S.themeSet){R.removeAttribute('data-theme');S.themeSet=0}
+ document.querySelectorAll('.bname').forEach(e=>e.textContent=b.name);document.querySelectorAll('.bsub').forEach(e=>e.textContent=b.sub);document.title=b.name;
+ const okImg=/^data:image\/(png|jpeg|webp);base64,/.test(b.img);
+ document.querySelectorAll('.logo').forEach(l=>{if(okImg){const cur=l.querySelector('img');if(!cur||cur.src!==b.img){l.textContent='';const im=new Image();im.alt='';im.src=b.img;l.append(im)}}else if(l.textContent!==b.logo||l.querySelector('img'))l.textContent=b.logo});
+ if(S.items.settings){try{localStorage.setItem('hisab.brand',JSON.stringify({appName:b.name,appSub:b.sub,logoText:b.logo,logoImg:b.img,accent:b.a1,accent2:b.a2,theme:b.theme}))}catch(e){}}}
+const saveSet=(patch,quiet)=>put({...setg(),id:'settings',kind:'settings',...patch},quiet);
+function bindAp(){const im=$('#ap_img');if(im)im.onchange=async()=>{const f=im.files[0];if(!f)return;try{const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas'),z=128;c.width=c.height=z;const x=c.getContext('2d'),s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,z,z);URL.revokeObjectURL(url);await saveSet({logoImg:c.toDataURL('image/png')});applyBrand()}catch(e){toast('এই ছবিটা পড়া গেল না')}}}
+
 async function saveFile(filename,data,type){if(!S.dl){toast('Download is not available here');return}try{await S.dl.save({filename,data:new Blob([data],{type})})}catch(e){try{await S.dl.save({filename,data})}catch(e2){toast('Download cancelled')}}}
 
 /* ---------- forms ---------- */
@@ -455,7 +516,7 @@ function txnForm(t,pre={}){if(!accs().length){toast('আগে একটা অ�
   {k:'to',l:'To account',type:'sel',opts:A,show:x=>x.t==='transfer'||x.t==='draw'},
   {k:'catE',l:'Category',type:'sel',opts:ECAT.map(c=>[c,catL(c)]),show:x=>x.t==='expense'},
   {k:'catI',l:'Income source',type:'sel',opts:ICAT.map(c=>[c,c]),show:x=>x.t==='income'},
-  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Business']],show:x=>x.t==='expense'||x.t==='income'},
+  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Office / Business']],show:x=>x.t==='expense'||x.t==='income'},
   {k:'biz',l:'Which business',type:'sel',opts:bizOpts(),show:x=>x.t==='draw'||((x.t==='expense'||x.t==='income')&&x.scope==='business')},
   {k:'date',l:'Date',type:'date',req:1},{k:'note',l:'Note',ph:'যেমন: বাজার, ক্লায়েন্টের নাম'},
   ...(S.as?[{k:'rc',l:'Receipt photo / PDF (optional)',type:'file'}]:[])],
@@ -463,13 +524,13 @@ function txnForm(t,pre={}){if(!accs().length){toast('আগে একটা অ�
    const rc=x.rc?await upload(x.rc):(t?.receipt||'');
    return put(keepS({...(t||{}),id:t?t.id:uid('t'),kind:'txn',t:tr?'transfer':x.t,draw:x.t==='draw',amt:x.amt,acc:x.acc,to:tr?x.to:'',cat:x.t==='expense'?x.catE:x.t==='income'?x.catI:x.t==='draw'?'Owner draw':'Transfer',date:x.date,scope:tr?'':x.scope,biz:x.t==='draw'||x.scope==='business'?x.biz:'',note:x.note,receipt:rc},t))},
   onDel:t?()=>del(t.id):null})}
-function accForm(a){const v=a?{...a,open:a.type==='card'?'':a.open,open2:a.type==='card'?-(+a.open||0):''}:{type:'bank',use:'personal',open:'',name:'',inst:'',tenure:12,total:60,paid:0,biz:''};
+function accForm(a,pre={}){const v=a?{...a,open:a.type==='card'?'':a.open,open2:a.type==='card'?-(+a.open||0):''}:{type:'bank',use:pre.use||'personal',open:'',name:'',inst:'',tenure:12,total:60,paid:0,biz:''};
  const is=(...t)=>x=>t.includes(x.type);
  openForm({title:a?'Edit account':'Add account',vals:v,fields:[
   {k:'name',l:'Account name',req:1,ph:'যেমন: City Bank Current'},
   {k:'type',l:'Type',type:'sel',opts:Object.entries(AT).map(([k,x])=>[k,x[0]+' · '+x[1]])},
   {k:'inst',l:'Bank / provider',ph:'City, BRAC, DBBL, bKash…'},
-  {k:'use',l:'Used for',type:'seg',opts:[['personal','Personal'],['business','Business']]},
+  {k:'use',l:'Used for',type:'seg',opts:[['personal','Personal'],['business','Office / Business']]},
   {k:'biz',l:'Which business uses it',type:'sel',opts:bizOpts(),show:x=>x.use==='business'},
   {k:'open',l:a?'Opening balance (৳) — before tracked entries':'Current balance (৳)',type:'num',req:1,show:x=>x.type!=='card'},
   {k:'open2',l:a?'Opening outstanding (৳)':'Current outstanding — যত টাকা বাকি (৳)',type:'num',show:is('card')},
@@ -496,19 +557,38 @@ function payForm(d,pre={}){const l=left(d),r=d.dir==='receive';
   {k:'amt',l:`Amount (৳) — বাকি ${tk(l)}`,type:'num',req:1},{k:'date',l:'Date',type:'date',req:1},
   {k:'acc',l:r?'Received into':'Paid from',type:'sel',opts:[['','Not linked'],...accOpts(['bank','mfs','cash','card'])]}],
   onSave:x=>{if(!(x.amt>0))return false;return put({...d,pays:[...(d.pays||[]),{amt:x.amt,date:x.date,acc:x.acc}]})}})}
+function gContribs(g){if(g.acc&&S.items[g.acc])return all('txn').filter(t=>(t.t==='transfer'&&t.to===g.acc)||(t.t==='income'&&t.acc===g.acc)).map(t=>({date:t.date,amt:+t.amt||0,from:t.t==='transfer'?accN(t.acc):'Income'}));return (g.contribs||[]).map(c=>({...c,from:''}))}
+function gSaved(g){return g.acc&&S.items[g.acc]?Math.max(0,S.b[g.acc]||0):(+g.saved||0)+(g.contribs||[]).reduce((s,c)=>s+(+c.amt||0),0)}
+function gMonths(g){const ks=lastM(6),c=gContribs(g);return ks.map(k=>({k,v:c.filter(x=>x.date.startsWith(k)).reduce((s,x)=>s+x.amt,0)}))}
+function gNeed(g,sv){if(!g.deadline||sv>=g.target)return 0;const d=pd(g.deadline),n=Math.max(1,(d.getFullYear()-new Date().getFullYear())*12+d.getMonth()-new Date().getMonth());return (g.target-sv)/n}
+function goalCard(g){const sv=gSaved(g),pc=g.target?Math.min(100,sv/g.target*100):0,ms=gMonths(g),mx=Math.max(1,...ms.map(x=>x.v)),th=ms[ms.length-1].v,nd=gNeed(g,sv);
+ return `<div class="card ac gcard" data-act="goal-view" data-id="${esc(g.id)}"><div class="t"><span class="ico">${ic(g.emergency?'shield':'target',18)}</span><div class="tx" style="flex:1"><b>${esc(g.name)}</b><div class="muted sm">${g.acc&&S.items[g.acc]?'Saving in '+esc(accN(g.acc)):g.emergency?'Emergency fund':'Goal'}</div></div><b class="num">${Math.round(pc)}%</b></div>
+ <div class="bal num">${tk(sv)} <span class="muted" style="font-size:14px;font-weight:600">/ ${tk(g.target)}</span></div><div class="meter"><i style="width:${pc}%"></i></div>
+ <div class="gm">${ms.map(x=>`<div title="${mlabel(x.k)}: ${tk(x.v)}"><i style="height:${Math.max(4,x.v/mx*100)}%;${x.v?'':'opacity:.25'}"></i><small>${MON[+x.k.slice(5)-1]}</small></div>`).join('')}</div>
+ <div class="ft"><span>This month <b class="num" style="color:var(--ink)">${tk(th)}</b>${nd?` · need <b class="num" style="color:var(--ink)">${tk(nd)}</b>/mo`:''}</span><button class="lnk" data-act="goal-add" data-id="${esc(g.id)}">+ Add money</button></div></div>`}
+function goalView(g){const sv=gSaved(g),c=gContribs(g).sort((a,b)=>b.date.localeCompare(a.date)),nd=gNeed(g,sv),ms=gMonths(g),avg=ms.reduce((s,x)=>s+x.v,0)/6,left=Math.max(0,g.target-sv),eta=avg>0&&left>0?Math.ceil(left/avg):0;
+ openSheet(esc(g.name),`<div class="m3" style="margin-bottom:14px"><div><span>Saved</span><b class="num">${tk(sv)}</b></div><div><span>Target</span><b class="num">${tk(g.target)}</b></div><div><span>Left</span><b class="num">${tk(left)}</b></div></div>
+ <p class="sm muted bn" style="margin:0 0 12px">${g.acc&&S.items[g.acc]?'টাকা জমছে: <b>'+esc(accN(g.acc))+'</b> অ্যাকাউন্টে। ':''}গত ৬ মাসে গড়ে মাসে ${tk(avg)} জমেছে${eta?` — এভাবে চললে আরও প্রায় ${eta} মাস লাগবে`:''}.${nd?` ${fd(g.deadline)}-এর মধ্যে পৌঁছাতে মাসে ${tk(nd)} লাগবে।`:''}</p>
+ <div class="fbar" style="margin-bottom:14px"><button class="btn pri" data-a="add">+ Add money</button><button class="btn" data-a="ed">Edit goal</button></div>
+ <h4 style="margin:6px 0">Contributions · জমার হিসাব</h4>${c.length?c.slice(0,24).map(x=>`<div class="row" style="cursor:default"><div class="tx"><b class="num">${fd(x.date)}</b><span>${esc(x.from||'Added')}</span></div><div class="am num pos">+${tk(x.amt)}</div></div>`).join(''):'<div class="empty">এখনো কোনো জমা নেই</div>'}`);
+ const sh=$('#sheet');sh.querySelector('[data-a=add]').onclick=()=>goalAdd(g);sh.querySelector('[data-a=ed]').onclick=()=>goalForm(g)}
+
 function goalForm(g){const ae=Math.round(avgExp()*6/1000)*1000;
- openForm({title:g?'Edit goal':'New goal',vals:g?{...g}:{name:'',target:'',saved:0,deadline:'',emergency:false},fields:[
+ openForm({title:g?'Edit goal':'New goal',vals:g?{acc:'',...g}:{name:'',target:'',saved:0,deadline:'',emergency:false,acc:''},fields:[
   {k:'name',l:'Goal name',req:1,ph:'যেমন: Emergency fund, নতুন গাড়ি'},{k:'emergency',l:'This is my emergency fund',type:'check'},
   {k:'target',l:ae?`Target (৳) — emergency fund হলে ৬ মাসের খরচ ≈ ${tk(ae)}`:'Target (৳)',type:'num',req:1},
-  {k:'saved',l:'Already set aside (৳)',type:'num'},{k:'deadline',l:'Target date',type:'date'}],
-  onSave:x=>put(keepS({...(g||{}),id:g?g.id:uid('g'),kind:'goal',name:x.name,target:x.target,saved:+x.saved||0,deadline:x.deadline,emergency:!!x.emergency},g)),onDel:g?()=>del(g.id):null})}
-function goalAdd(g){openForm({title:'Add to '+esc(g.name),vals:{amt:''},saveLabel:'Add money',fields:[{k:'amt',l:'Amount (৳) — কমাতে চাইলে মাইনাস দিন',type:'num',req:1}],onSave:x=>put({...g,saved:Math.max(0,(+g.saved||0)+x.amt)})})}
+  {k:'acc',l:'Saving in which account — কোন অ্যাকাউন্টে টাকা জমাবেন',type:'sel',opts:[['','Not linked — নিজে হিসাব রাখব'],...accOpts(['bank','mfs','cash','fdr','dps'])]},
+  {k:'saved',l:'Already set aside (৳)',type:'num',show:x=>!x.acc},{k:'deadline',l:'Target date',type:'date'}],
+  onSave:x=>put(keepS({...(g||{}),id:g?g.id:uid('g'),kind:'goal',name:x.name,target:x.target,acc:x.acc,saved:x.acc?0:(+x.saved||0),deadline:x.deadline,emergency:!!x.emergency},g)),onDel:g?()=>del(g.id):null})}
+function goalAdd(g){const L=g.acc&&S.items[g.acc];openForm({title:'Add to '+esc(g.name),vals:{amt:'',from:accOpts(['bank','mfs','cash']).find(x=>x[0]!==g.acc)?.[0]||'',date:today()},saveLabel:'Add money',
+ fields:[{k:'amt',l:'Amount (৳)',type:'num',req:1},...(L?[{k:'from',l:'From account → '+accN(g.acc),type:'sel',opts:accOpts(['bank','mfs','cash']).filter(x=>x[0]!==g.acc)}]:[]),{k:'date',l:'Date',type:'date',req:1}],
+ onSave:x=>{if(!x.amt)return false;if(L)return put({id:uid('t'),kind:'txn',t:'transfer',amt:Math.abs(x.amt),acc:x.from,to:g.acc,cat:'Transfer',date:x.date,scope:'',note:'Goal: '+g.name,goal:g.id});return put({...g,contribs:[...(g.contribs||[]),{date:x.date,amt:x.amt}]})}})}
 function dpsPay(a){openForm({title:esc(a.name)+' installment',vals:{amt:+a.monthly||'',acc:accs().find(x=>x.type==='bank')?.id||firstLiq(),date:today()},saveLabel:'Pay installment',fields:[
   {k:'amt',l:'Amount (৳)',type:'num',req:1},{k:'acc',l:'Pay from',type:'sel',opts:accOpts(['bank','mfs','cash'])},{k:'date',l:'Date',type:'date',req:1}],
   onSave:async x=>{const ok=await put({id:uid('t'),kind:'txn',t:'transfer',amt:x.amt,acc:x.acc,to:a.id,cat:'Transfer',date:x.date,scope:'',note:'DPS installment'},1);if(ok)await put({...S.items[a.id],paid:(+a.paid||0)+1});return ok}})}
 function assetForm(a){const is=(...t)=>x=>t.includes(x.type);
- openForm({title:a?'Edit asset':'Add asset',vals:a?{...a}:{type:'land',name:'',value:'',qty:'',rate:'',valuation:'',pct:'',note:''},fields:[
-  {k:'name',l:'Name',req:1,ph:'যেমন: জমি, ফ্ল্যাট, সোনার গয়না'},{k:'type',l:'Type',type:'sel',opts:Object.entries(AST)},
+ openForm({title:a?'Edit asset':'Add asset',vals:a?{use:'personal',...a}:{use:S.ascope==='business'?'business':'personal',type:'land',name:'',value:'',qty:'',rate:'',valuation:'',pct:'',note:''},fields:[
+  {k:'name',l:'Name',req:1,ph:'যেমন: জমি, সোনা, অফিসের ল্যাপটপ, ফার্নিচার'},{k:'use',l:'Belongs to',type:'seg',opts:[['personal','Personal · ব্যক্তিগত'],['business','Office · অফিস']]},{k:'type',l:'Type',type:'sel',opts:Object.entries(AST)},
   {k:'value',l:'Current value (৳)',type:'num',show:x=>!['gold','business'].includes(x.type)},
   {k:'qty',l:'Weight (ভরি)',type:'num',show:is('gold')},{k:'rate',l:'Today’s rate per ভরি (৳)',type:'num',show:is('gold')},
   {k:'valuation',l:'Whole business value (৳)',type:'num',show:is('business')},{k:'pct',l:'Your ownership (%)',type:'num',show:is('business')},
@@ -520,7 +600,7 @@ function recForm(r){const A=accOpts();
   {k:'t',l:'Type',type:'seg',opts:[['expense','Expense'],['income','Income'],['transfer','Transfer']]},
   {k:'amt',l:'Amount (৳)',type:'num',req:1},{k:'acc',l:'Account (from)',type:'sel',opts:A},{k:'to',l:'To account',type:'sel',opts:A,show:x=>x.t==='transfer'},
   {k:'cat',l:'Category',type:'sel',opts:[...ECAT.map(c=>[c,catL(c)]),...ICAT.filter(c=>c!=='Other').map(c=>[c,c])],show:x=>x.t!=='transfer'},
-  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Business']],show:x=>x.t!=='transfer'},
+  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Office / Business']],show:x=>x.t!=='transfer'},
   {k:'biz',l:'Which business',type:'sel',opts:bizOpts(),show:x=>x.t!=='transfer'&&x.scope==='business'},
   {k:'day',l:'Day of month (1–28)',type:'num',req:1},
   {k:'auto',l:'Add automatically on that day — নিজে থেকে এন্ট্রি হবে',type:'check'},{k:'active',l:'Active',type:'check'}],
@@ -611,7 +691,7 @@ function accExtra(a){const b=S.b[a.id]||0;
  if(a.type==='fdr'){const e=fdrEnd(a);let pc=0;if(e&&a.start){const s=pd(a.start);pc=Math.max(0,Math.min(100,(Date.now()-s)/(e-s)*100))}return `<div class="meter"><i style="width:${pc}%"></i></div><div class="ft"><span>${a.rate||0}% · ${a.tenure||0} months</span>${e?`<span>Matures ${fd(ds(e))} → ${tk(fdrMat(a))}</span>`:''}</div>`}
  return `<div class="ft"><span>${esc(a.inst||'')}</span><span class="tag ${a.use==='business'?'biz':''}">${a.use==='business'?esc(a.biz||'Business'):'Personal'}</span></div>`}
 function accCard(a){const b=S.b[a.id]||0;return `<div class="card ac" data-act="acc" data-id="${esc(a.id)}"><div class="t"><div class="av" style="background:${colr(a.inst||a.name)}">${esc(ini(a.inst||a.name))}</div><div class="tx" style="flex:1"><b>${esc(a.name)}</b><div class="muted sm">${AT[a.type]?.[0]||''}</div></div></div><div class="bal num ${a.type==='card'&&b<0?'neg':''}">${tk(a.type==='card'?-b:b)}</div>${accExtra(a)}</div>`}
-function assetCard(a){const v=assetVal(a);return `<div class="card ac" data-act="asset" data-id="${esc(a.id)}"><div class="t"><span class="ico">${ic(a.type==='gold'?'spark':a.type==='business'?'bank':'land',18)}</span><div class="tx" style="flex:1"><b>${esc(a.name)}</b><div class="muted sm">${esc(AST[a.type]||'Other')}</div></div></div><div class="bal num">${tk(v)}</div><div class="ft"><span>${a.type==='gold'?esc(a.qty||0)+' ভরি × '+tk(a.rate):a.type==='business'?esc(a.pct||0)+'% of '+tk(a.valuation):''}</span><span>${esc(a.note||'')}</span></div></div>`}
+function assetCard(a){const v=assetVal(a);return `<div class="card ac" data-act="asset" data-id="${esc(a.id)}"><div class="t"><span class="ico">${ic(a.type==='gold'?'spark':a.type==='business'?'bank':'land',18)}</span><div class="tx" style="flex:1"><b>${esc(a.name)}</b><div class="muted sm">${esc(AST[a.type]||'Other')} · ${a.use==='business'?'Office':'Personal'}</div></div></div><div class="bal num">${tk(v)}</div><div class="ft"><span>${a.type==='gold'?esc(a.qty||0)+' ভরি × '+tk(a.rate):a.type==='business'?esc(a.pct||0)+'% of '+tk(a.valuation):''}</span><span>${esc(a.note||'')}</span></div></div>`}
 function dueCard(d){const l=left(d),p=paid(d),pc=d.amt?Math.min(100,p/d.amt*100):0,now=today(),over=d.dueDate&&d.dueDate<now&&l>0,r=d.dir==='receive';
  return `<div class="card due"><div class="t"><div class="av" style="background:${colr(d.person)}">${esc(ini(d.person))}</div><div class="tx" style="flex:1;cursor:pointer" data-act="due" data-id="${esc(d.id)}"><b>${esc(d.person)}</b><span class="muted sm">${esc(d.note||'')}${d.date?' · '+fd(d.date):''}</span></div><div style="text-align:right"><div class="num" style="font-weight:800;font-size:18px">${tk(l)}</div><div class="sm muted num">of ${tk(d.amt)}</div></div></div>
  <div class="meter"><i style="width:${pc}%;background:${r?'var(--gr)':'var(--or)'}"></i></div>
@@ -621,30 +701,28 @@ const kpi=(icn,k,v,s,cls='')=>`<div class="card kpi"><div class="k"><span class=
 function hbars(obj){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]),mx=e[0]?.[1]||1;return e.length?e.map(([k,v])=>`<div class="hbar"><span class="n">${esc(k)}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><span class="v num">${tk(v)}</span></div>`).join(''):'<div class="empty">No expenses this month</div>'}
 const budRow=(k,v,s)=>{const pc=v?s/v*100:0,c=pc>=100?'var(--rd)':pc>=80?'#F2A900':'var(--gr)';return `<div class="bud"><div class="l"><b>${esc(catL(k))}</b><span class="num">${tk(s)} / ${tk(v)}</span></div><div class="meter"><i style="width:${Math.min(100,pc)}%;background:${c}"></i></div><div class="sm ${pc>=100?'neg':'muted'}" style="margin-top:4px">${pc>=100?'Over by '+tk(s-v):tk(v-s)+' left · '+Math.round(pc)+'% used'}</div></div>`};
 
-function pHome(){const s=summary(),k=mk(new Date()),m=mstat(k),ks=lastM(6),st=ks.map(mstat),mx=Math.max(1,...st.map(x=>Math.max(x.inc,x.exp))),up=upcoming().slice(0,6),A=s.assets||1,ba=budAlerts();
- const seg=[[s.liq,'rgb(255 255 255/.95)','Cash & banks'],[s.sav,'rgb(255 255 255/.62)','FDR & DPS'],[s.oth,'rgb(255 255 255/.38)','Property & gold'],[s.rec,'rgb(255 255 255/.2)','পাওনা']];
- const ps=pstat(S.per),pl=PER.find(x=>x[0]===S.per)[1].split(' · ')[0],eg=goals().find(g=>g.emergency)||goals()[0],gp=eg&&eg.target?Math.min(100,eg.saved/eg.target*100):0,ae=avgExp(),R2=34,C=2*Math.PI*R2;
- return `<div class="chips">${PER.map(([k,l])=>`<button data-per="${k}" class="${S.per===k?'on':''}">${l.split(' · ')[0]}</button>`).join('')}</div>`+
- `<section class="hero hx"><div class="hx1"><div class="lbl">Net worth · নিট সম্পদ <button class="eye" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',18)}</button></div><div class="big num">${tk(s.net)}</div>
- <div class="two"><div><b class="num">${tk(s.assets)}</b><span>Assets · সম্পদ</span></div><div><b class="num" style="color:#FFD3DE">${tk(s.liab)}</b><span>Liabilities · দেনা</span></div></div>
- <div class="strip">${seg.filter(x=>x[0]>0).map(x=>`<i style="width:${x[0]/A*100}%;background:${x[1]}"></i>`).join('')}</div>
- <div class="leg">${seg.filter(x=>x[0]>0).map(x=>`<span><i style="background:${x[1]}"></i>${x[2]} <b class="num">${tk(x[0])}</b></span>`).join('')}</div></div>
- <div class="hx2">${[['Income · আয়',tk(ps.inc)],['Expense · খরচ',tk(ps.exp)],['Net saved',tk(ps.inc-ps.exp)],['Entries · '+pl,S.hide?'•••':String(ps.n)]].map(x=>`<div class="gt"><span>${x[0]}</span><b class="num">${x[1]}</b></div>`).join('')}</div>
- ${eg?`<div class="hx3 gt" data-act="goal" data-id="${esc(eg.id)}"><svg viewBox="0 0 84 84" width="96" height="96" aria-hidden="true"><circle cx="42" cy="42" r="${R2}" fill="none" stroke="rgb(255 255 255/.22)" stroke-width="8"/><circle cx="42" cy="42" r="${R2}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-gp/100)}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${Math.round(gp)}%</text></svg><div><span>${esc(eg.name)}</span><b class="num">${tk(eg.saved)}</b><small class="num">of ${tk(eg.target)}</small>${ae?`<em class="pill">${(s.liq/ae).toFixed(1)} months cover</em>`:''}</div></div>`:''}</section>
- ${aiBox()}<div class="qa">${[['txn-new','up','Expense','expense'],['txn-new','down','Income','income'],['txn-new','swap','Transfer','transfer'],['due-new','users','পাওনা','receive'],['due-new','users','দেনা','pay'],['go','cal','Budget','plan']].map(q=>`<button data-act="${q[0]}" data-v="${q[3]}"><span class="ico">${ic(q[1],18)}</span>${q[2]}</button>`).join('')}</div>
- ${ba.length?`<div class="card pad" style="margin-bottom:16px;border-color:color-mix(in srgb,#F2A900 45%,var(--line))"><div class="h2"><h2>Budget alerts · বাজেট সতর্কতা</h2><a href="#plan">Budgets</a></div>${ba.map(x=>budRow(x.k,x.v,x.s)).join('')}</div>`:''}
- <div class="grid g4 kp4">${kpi('bank','Cash & banks',tk(s.liq),`Business ${tk(s.biz)} · Personal ${tk(s.per)}`)}${kpi('lock','Savings & property',tk(s.sav+s.oth),`FDR/DPS ${tk(s.sav)} · Others ${tk(s.oth)}`)}${kpi('down','আমি পাবো',tk(s.rec),'Receivable from people','pos')}${kpi('up','আমি দেবো',tk(s.pay+s.loan+s.card),`Loan ${tk(s.loan)} · Card ${tk(s.card)}`,'neg')}</div>
- <div class="card pad sec"><div class="h2"><h2>Net worth trend · ১২ মাস</h2><span class="sm muted">${(()=>{const d=nwSeries(),c=d[d.length-1].v-d[0].v;return S.hide?'':`<b class="num ${c>=0?'pos':'neg'}">${c>=0?'+':'−'}${tkr(Math.abs(c))}</b> in 12 months`})()}</span></div><div class="fig" style="min-height:230px"><svg id="nw" role="img" aria-label="Net worth over the last 12 months"></svg></div><p class="sm muted bn" style="margin:6px 0 0">যে মাসগুলোর রেকর্ড নেই, সেগুলো আয়-ব্যয় থেকে আনুমানিক; এখন থেকে প্রতি মাসের শেষ হিসাব নিজে থেকে সেভ হবে।</p></div>
- <div class="split sec"><div class="card pad"><div class="h2"><h2>Cash flow · ৬ মাস</h2><span class="sm muted"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--gr)"></i> In &nbsp;<i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--pk)"></i> Out</span></div>
-  <div class="cf">${st.map((x,i)=>`<div class="m" title="${mlabel(ks[i])}: in ${tk(x.inc)}, out ${tk(x.exp)}"><div class="bs"><i style="height:${x.inc/mx*100}%;background:var(--gr)"></i><i style="height:${x.exp/mx*100}%;background:var(--pk)"></i></div><small>${MON[+ks[i].slice(5)-1]}</small></div>`).join('')}</div>
-  <div class="grid g3 sec" style="gap:10px"><div><div class="sm muted">This month in</div><b class="num pos">${tk(m.inc)}</b></div><div><div class="sm muted">This month out</div><b class="num neg">${tk(m.exp)}</b></div><div><div class="sm muted">Savings rate</div><b class="num">${m.inc?Math.round((m.inc-m.exp)/m.inc*100):0}%</b></div></div></div>
- <div class="card pad up"><div class="h2"><h2>Upcoming · সামনে</h2><span class="sm muted">35 days</span></div>${up.length?up.map(u=>`<div class="row" data-act="${u.act}" data-id="${esc(u.id)}"><div class="d"><b>${u.d.getDate()}</b><span>${MON[u.d.getMonth()]}</span></div><div class="tx"><b>${esc(u.t)}</b><span class="${u.over?'neg':''}">${esc(u.s||'')}</span></div><div class="am num">${tk(u.amt)}</div></div>`).join(''):'<div class="empty">Nothing due soon</div>'}</div></div>
- <div class="split sec"><div class="card pad"><div class="h2"><h2>Recent entries</h2><a href="#activity">See all</a></div>${txns().slice(0,6).map(txRow).join('')||'<div class="empty">No entries yet — উপরের বক্সে লিখে শুরু করুন</div>'}</div>
- <div class="card pad"><div class="h2"><h2>Accounts</h2><a href="#accounts">All ${accs().length}</a></div>${accs().filter(a=>LIQ.includes(a.type)).sort((a,b)=>(S.b[b.id]||0)-(S.b[a.id]||0)).slice(0,7).map(a=>`<div class="row" data-act="acc" data-id="${esc(a.id)}"><div class="av" style="background:${colr(a.inst||a.name)}">${esc(ini(a.inst||a.name))}</div><div class="tx"><b>${esc(a.name)}</b><span>${a.use==='business'?esc(a.biz||'Business'):'Personal'}</span></div><div class="am num">${tk(S.b[a.id])}</div></div>`).join('')||'<div class="empty">No accounts</div>'}</div></div>`}
+function split2(){const r={personal:{cash:0,sav:0,card:0,oth:0,dues:0},business:{cash:0,sav:0,card:0,oth:0,dues:0}};
+ accs().forEach(a=>{const g=r[a.use==='business'?'business':'personal'],v=S.b[a.id]||0;if(LIQ.includes(a.type))g.cash+=v;else if(SAV.includes(a.type))g.sav+=v;else if(a.type==='card')g.card+=Math.max(0,-v)});
+ assetsL().forEach(a=>{r[a.use==='business'?'business':'personal'].oth+=assetVal(a)});const s=summary();r.personal.dues=s.rec-s.pay-s.loan;
+ for(const k in r){const g=r[k];g.total=g.cash+g.sav+g.oth-g.card+g.dues}return r}
+function secCard(k,sp){const g=sp[k],o=k==='business';return `<a class="card kpi sc" href="${o?'#business':'#accounts'}" data-ascope="${k}"><div class="k"><span class="ico">${ic(o?'bank':'wallet',17)}</span>${o?'Office · অফিস':'Personal · ব্যক্তিগত'}</div><div class="v num">${tk(g.total)}</div><div class="bk"><span>Cash &amp; banks <b class="num">${tk(g.cash)}</b></span>${g.sav?`<span>Savings <b class="num">${tk(g.sav)}</b></span>`:''}${g.oth?`<span>${o?'Office assets':'Property'} <b class="num">${tk(g.oth)}</b></span>`:''}${g.card?`<span>Card due <b class="num neg">${tk(g.card)}</b></span>`:''}${!o&&g.dues?`<span>Dues net <b class="num ${g.dues<0?'neg':''}">${tk(g.dues)}</b></span>`:''}</div></a>`}
+function chartNW(){return `<div class="card pad"><div class="h2"><h2>Net worth trend · ১২ মাস</h2><span class="sm muted">${(()=>{const d=nwSeries(),c=d[d.length-1].v-d[0].v;return S.hide?'':`<b class="num ${c>=0?'pos':'neg'}">${c>=0?'+':'−'}${tkr(Math.abs(c))}</b> in 12 months`})()}</span></div><div class="fig" style="min-height:230px"><svg id="nw" role="img" aria-label="Net worth over the last 12 months"></svg></div><p class="sm muted bn" style="margin:6px 0 0">যে মাসগুলোর রেকর্ড নেই, সেগুলো আয়-ব্যয় থেকে আনুমানিক।</p></div>`}
+function chartCF(){const ks=lastM(6),st=ks.map(mstat),mx=Math.max(1,...st.map(x=>Math.max(x.inc,x.exp)));return `<div class="card pad"><div class="h2"><h2>Cash flow · ৬ মাস</h2><span class="sm muted"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--gr)"></i> In &nbsp;<i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--pk)"></i> Out</span></div><div class="cf">${st.map((x,i)=>`<div class="m" title="${mlabel(ks[i])}: in ${tk(x.inc)}, out ${tk(x.exp)}"><div class="bs"><i style="height:${x.inc/mx*100}%;background:var(--gr)"></i><i style="height:${x.exp/mx*100}%;background:var(--pk)"></i></div><small>${MON[+ks[i].slice(5)-1]}</small></div>`).join('')}</div></div>`}
+function pHome(){const s=summary(),m=mstat(mk(new Date())),up=upcoming().slice(0,5),A=s.assets||1,sp=split2(),mn=MON[new Date().getMonth()];
+ const seg=[[s.liq,'rgb(255 255 255/.95)','Cash & banks'],[s.sav,'rgb(255 255 255/.62)','FDR & DPS'],[s.oth,'rgb(255 255 255/.38)','Property & assets'],[s.rec,'rgb(255 255 255/.2)','পাওনা']];
+ return `<section class="hero"><div class="lbl">Net worth · নিট সম্পদ <button class="eye" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',18)}</button></div>
+ <div class="hrow"><div class="big num">${tk(s.net)}</div><span class="hchip num">${m.inc-m.exp>=0?'+':'−'}${S.hide?'•••':tkr(Math.abs(m.inc-m.exp)).replace('−','')} in ${mn}</span></div>
+ <div class="h3c"><a href="#accounts" data-ascope="personal"><span>Personal · ব্যক্তিগত</span><b class="num">${tk(sp.personal.total)}</b></a><a href="#business"><span>Office · অফিস</span><b class="num">${tk(sp.business.total)}</b></a><a href="#dues"><span>Owe · দেনা</span><b class="num">${s.liab?(S.hide?'৳ •••••':'−'+tkr(s.liab)):tk(0)}</b></a></div></section>
+ ${aiBox()}
+ <div class="qa q5">${[['txn-new','up','Expense','expense'],['txn-new','down','Income','income'],['txn-new','swap','Transfer','transfer'],['due-new','users','পাওনা','receive'],['due-new','users','দেনা','pay']].map(q=>`<button data-act="${q[0]}" data-v="${q[3]}"><span class="ico">${ic(q[1],18)}</span>${q[2]}</button>`).join('')}</div>
+ <div class="split"><div class="card pad"><div class="h2"><h2>${mn} · এই মাস</h2><a href="#reports">Report</a></div>
+  <div class="m3"><div><span>Income · আয়</span><b class="num pos">${tk(m.inc)}</b></div><div><span>Expense · খরচ</span><b class="num neg">${tk(m.exp)}</b></div><div><span>Saved · জমলো</span><b class="num">${tk(m.inc-m.exp)}</b></div></div>
+  <h3 class="subh">Recent entries</h3>${txns().slice(0,5).map(txRow).join('')||'<div class="empty">No entries yet — উপরের বক্সে লিখে শুরু করুন</div>'}<a class="lnk" href="#activity">See all entries →</a></div>
+ <div class="card pad up"><div class="h2"><h2>Upcoming · সামনে</h2></div>${up.length?up.map(u=>`<div class="row" data-act="${u.act}" data-id="${esc(u.id)}"><div class="d"><b>${u.d.getDate()}</b><span>${MON[u.d.getMonth()]}</span></div><div class="tx"><b>${esc(u.t)}</b><span class="${u.over?'neg':''}">${esc(u.s||'')}</span></div><div class="am num">${tk(u.amt)}</div></div>`).join(''):'<div class="empty">Nothing due soon</div>'}</div></div>`}
 
-function pAccounts(){const g=Object.keys(AT).map(t=>{const l=accs().filter(a=>a.type===t);if(!l.length)return '';const sum=l.reduce((s,a)=>s+(t==='card'?-(S.b[a.id]||0):S.b[a.id]||0),0);
+function pAccounts(){const sc=S.ascope||'',okU=x=>!sc||(sc==='business'?x.use==='business':x.use!=='business'),sp=split2();const g=Object.keys(AT).map(t=>{const l=accs().filter(a=>a.type===t&&okU(a));if(!l.length)return '';const sum=l.reduce((s,a)=>s+(t==='card'?-(S.b[a.id]||0):S.b[a.id]||0),0);
  return `<div class="ag"><h3>${AT[t][0]} · <span class="bn">${AT[t][1]}</span> — <span class="num">${tk(sum)}</span>${t==='card'?' due':''}</h3><div class="acards">${l.map(accCard).join('')}</div></div>`}).join('');
- const as=assetsL();return (g||'<div class="card empty">No accounts yet. City, BRAC, DBBL, bKash, Nagad, Cash — সব এখানে যোগ করুন।</div>')+
+ const as=assetsL().filter(okU);return `<div class="tabs">${[['','All · সব'],['personal','Personal · '+tk(sp.personal.total)],['business','Office · '+tk(sp.business.total)]].map(([k,l])=>`<button data-asc="${k}" class="${sc===k?'on':''}">${l}</button>`).join('')}</div>`+(g||'<div class="card empty">No accounts yet. City, BRAC, DBBL, bKash, Nagad, Cash — সব এখানে যোগ করুন।</div>')+
  `<div class="ag"><div class="h2"><h3 style="margin:0">Property, gold &amp; business stakes · <span class="bn">অন্যান্য সম্পদ</span> — <span class="num">${tk(as.reduce((s,a)=>s+assetVal(a),0))}</span></h3><button class="lnk" data-act="asset-new">+ Add asset</button></div><div class="acards">${as.map(assetCard).join('')||'<div class="card empty">জমি, ফ্ল্যাট, সোনা, শেয়ার, ব্যবসার অংশ — যোগ করলে নিট সম্পদে ধরা হবে</div>'}</div></div>`}
 
 function pActivity(){const f=S.f,ms=lastM(12).reverse();
@@ -670,14 +748,13 @@ function pPlan(){const b=setg().budgets,k=mk(new Date()),c=mstat(k).cat,bk=Objec
  <p class="sm muted bn" style="margin:10px 0 0">Auto চালু থাকলে নির্দিষ্ট তারিখে অ্যাপ খুললেই এন্ট্রি হয়ে যাবে। Manual হলে "Paid" চাপলে এন্ট্রি হবে।</p></div></div>`}
 
 function pSavings(){const s=summary(),fd_=accs().filter(a=>a.type==='fdr'),dp=accs().filter(a=>a.type==='dps'),ae=avgExp();
- const gl=goals().sort((a,b)=>(b.emergency?1:0)-(a.emergency?1:0));
+ const gl=goals().sort((a,b)=>(a.emergency?1:0)-(b.emergency?1:0));
  return `<div class="grid g3">${kpi('lock','Total savings',tk(s.sav),'FDR + DPS balance')}${kpi('target','At FDR maturity',tk(fd_.reduce((t,a)=>t+fdrMat(a),0)),'Simple interest estimate')}${kpi('shield','Emergency cover',ae?(s.liq/ae).toFixed(1)+' months':'—','Cash & banks ÷ avg monthly spend')}</div>
  <div class="h2 sec" style="margin-top:24px"><h2>Goals · লক্ষ্য</h2><button class="lnk" data-act="goal-new">+ New goal</button></div>
- <div class="acards">${gl.map(g=>{const pc=g.target?Math.min(100,g.saved/g.target*100):0;let mo='';if(g.deadline&&g.saved<g.target){const d=pd(g.deadline),n=Math.max(1,(d.getFullYear()-new Date().getFullYear())*12+d.getMonth()-new Date().getMonth());mo=`${tk((g.target-g.saved)/n)}/month to reach by ${fd(g.deadline)}`}
-  return `<div class="card ac"><div class="t" data-act="goal" data-id="${esc(g.id)}"><span class="ico">${ic(g.emergency?'shield':'target',18)}</span><div class="tx" style="flex:1"><b>${esc(g.name)}</b><div class="muted sm">${g.emergency?'Emergency fund · বিপদের টাকা':'Goal'}</div></div><b class="num">${Math.round(pc)}%</b></div><div class="bal num">${tk(g.saved)} <span class="muted" style="font-size:14px;font-weight:600">/ ${tk(g.target)}</span></div><div class="meter"><i style="width:${pc}%;${g.emergency?'background:var(--gr)':''}"></i></div><div class="ft"><span>${mo||(pc>=100?'Reached ✓':'')}</span><button class="lnk" data-act="goal-add" data-id="${esc(g.id)}">+ Add</button></div></div>`}).join('')||'<div class="card empty">Emergency fund দিয়ে শুরু করুন</div>'}</div>
+ <div class="acards">${gl.map(goalCard).join('')||'<div class="card empty">গাড়ি, Emergency fund — একটা গোল দিয়ে শুরু করুন</div>'}</div>
  ${fd_.length?`<div class="ag"><h3>Fixed deposits · এফডিআর</h3><div class="acards">${fd_.map(accCard).join('')}</div></div>`:''}
  ${dp.length?`<div class="ag"><h3>DPS · মাসিক সঞ্চয়</h3><div class="acards">${dp.map(accCard).join('')}</div></div>`:''}
- <p class="sm muted sec bn">Goal-এর টাকা আলাদা অ্যাকাউন্টে নড়ে না — এটা শুধু কতটুকু আলাদা করে রাখলেন তার হিসাব।</p>`}
+ <p class="sm muted sec bn">কোনো গোল একটা অ্যাকাউন্টের সাথে লিংক করলে (যেমন গাড়ির জন্য আলাদা ব্যাংক), সেই অ্যাকাউন্টের ব্যালেন্সই গোলের জমা হিসেবে ধরা হয়। “Add money” দিলে টাকা সেই অ্যাকাউন্টে ট্রান্সফার হয় আর মাসভিত্তিক জমার হিসাব থাকে।</p>`}
 
 function bizStats(pre){const o={};const g=b=>o[b]||(o[b]={inc:0,exp:0,draw:0});all('txn').forEach(t=>{if(!t.date.startsWith(pre))return;const v=+t.amt||0;
  if(t.draw)g(t.biz||'Unassigned').draw+=v;else if(t.scope==='business'&&(t.t==='income'||t.t==='expense'))g(bizOf(t)||'Unassigned')[t.t==='income'?'inc':'exp']+=v});return o}
@@ -686,13 +763,36 @@ function pReports(){const k=S.rm,m=mstat(k),y=k.slice(0,4),s=summary();let yd=0;
  const zb=Math.max(0,s.liq+s.sav+s.rec-s.pay-s.card),bm=bizStats(k),by=bizStats(y),bn=[...new Set([...bizL(),...Object.keys(by)])].filter(b=>bm[b]||by[b]);
  return `<div class="filters"><select data-rm>${lastM(12).reverse().map(x=>`<option value="${x}"${x===k?' selected':''}>${mlabel(x)}</option>`).join('')}</select>${S.dl?`<button class="btn" data-act="dl-csv">Download Excel (.csv)</button><button class="btn" data-act="dl-html">Download report</button>`:''}</div>
  <div class="grid g4">${kpi('down','Income',tk(m.inc),mlabel(k),'pos')}${kpi('up','Expense',tk(m.exp),`Business ${tk(m.biz)} · Personal ${tk(m.exp-m.biz)}`,'neg')}${kpi('wallet','Net',tk(m.inc-m.exp),m.inc?`Savings rate ${Math.round((m.inc-m.exp)/m.inc*100)}%`:'—')}${kpi('heart','দান-সদকা',tk(m.don),`${y}: ${tk(yd)}`)}</div>
+ <div class="split sec">${chartNW()}${chartCF()}</div>
  <div class="card pad sec"><div class="h2"><h2>By business · কোন ব্যবসা থেকে কত</h2><span class="sm muted">${mlabel(k)} · ${y} total</span></div>${bn.length?`<div class="scroll"><table><thead><tr><th>Business</th><th>Income</th><th>Expense</th><th>Profit</th><th>Owner draw</th><th>Draw ${y}</th></tr></thead><tbody>${bn.map(b=>{const x=bm[b]||{inc:0,exp:0,draw:0};return `<tr><td><b>${esc(b)}</b></td><td class="num">${tk(x.inc)}</td><td class="num">${tk(x.exp)}</td><td class="num ${x.inc-x.exp<0?'neg':'pos'}">${tk(x.inc-x.exp)}</td><td class="num">${tk(x.draw)}</td><td class="num"><b>${tk((by[b]||{}).draw||0)}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Business entry-তে কোন ব্যবসা সেটা বাছলে এখানে দেখাবে</div>'}</div>
  <div class="split sec"><div class="card pad"><div class="h2"><h2>Where money went · খরচের খাত</h2></div>${hbars(m.cat)}</div>
  <div><div class="card pad"><div class="h2"><h2>Zakat estimate · যাকাত</h2></div><div class="kpi" style="padding:0"><div class="v num">${tk(zb*0.025)}</div><div class="s">2.5% of ${tk(zb)} — cash, banks, savings and receivables, minus short-term dues.</div></div><p class="sm muted bn" style="margin-bottom:0">নিসাব, সোনা-রুপা ও ব্যবসার মালামাল এখানে ধরা হয়নি — চূড়ান্ত হিসাবের আগে আলেমের সাথে মিলিয়ে নিন।</p></div>
  <div class="card pad sec"><div class="h2"><h2>Donations ${y}</h2><span class="num" style="font-weight:800">${tk(yd)}</span></div>${dl.slice(0,6).map(txRow).join('')||'<div class="empty">No donation entries — Expense → Donation হিসেবে লিখুন</div>'}</div></div></div>`}
 
+const bdays=()=>all('bday').sort((a,b)=>b.date.localeCompare(a.date));
+const btot=x=>x?Object.values(x.bal||{}).reduce((s,v)=>s+(+v||0),0):0;
+const bizAccs=()=>accs().filter(a=>a.use==='business'&&a.type!=='card');
+function pBusiness(){const ba=bizAccs(),L=bdays(),cur=L[0],prev=L[1],T=btot(cur),Pv=btot(prev),isT=cur&&cur.date===today();
+ const ch=(v,p)=>`<span class="num ${v-p>=0?'pos':'neg'}">${v-p>=0?'+':'−'}${tk(Math.abs(v-p))}</span>`;
+ return `<div class="card pad bhero"><div class="k muted">Business balance · ${cur?(isT?'Today · আজ':fd(cur.date)):'এখনো দেওয়া হয়নি'}</div><div class="v num">${tk(T)}</div><div class="sm">${prev?`${ch(T,Pv)} <span class="muted">vs ${fd(prev.date)}</span>`:'<span class="muted bn">প্রতিদিন কাজ শেষে প্রতিটা ব্যাংকে কত আছে লিখুন</span>'}</div>
+ <div class="fbar sec" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn pri" data-act="bday">${isT?'Edit today’s balance':'Update today’s balance'}</button><button class="btn" data-act="profit">Move profit to personal</button></div></div>
+ <div class="split sec"><div class="card pad"><div class="h2"><h2>Banks · ${cur?fd(cur.date):'—'}</h2><button class="lnk" data-act="acc-new-biz">+ Add bank</button></div>${ba.map(a=>{const v=+(cur?.bal?.[a.id]??0),pv=+(prev?.bal?.[a.id]??0);return `<div class="row" data-act="acc" data-id="${esc(a.id)}"><div class="av" style="background:${colr(a.inst||a.name)}">${esc(ini(a.inst||a.name))}</div><div class="tx"><b>${esc(a.name)}</b><span>${esc(a.biz||a.inst||'Business')}</span></div><div style="text-align:right"><div class="am num">${tk(v)}</div>${prev?`<div class="sm">${ch(v,pv)}</div>`:''}</div></div>`}).join('')||'<div class="empty bn">"+ Add bank" দিয়ে ব্যবসার ব্যাংক অ্যাকাউন্টগুলো যোগ করুন</div>'}</div>
+ <div class="card pad"><div class="h2"><h2>Daily history · প্রতিদিন</h2></div>${L.slice(0,14).map((d,i)=>{const t=btot(d),p=L[i+1]?btot(L[i+1]):null;return `<div class="row" data-act="bday-edit" data-id="${esc(d.id)}"><div class="tx"><b>${fd(d.date)}${d.date===today()?' · Today':''}</b><span>${esc(d.note||Object.keys(d.bal||{}).length+' banks')}</span></div><div style="text-align:right"><div class="am num">${tk(t)}</div>${p!=null?`<div class="sm">${ch(t,p)}</div>`:''}</div></div>`}).join('')||'<div class="empty">No history yet</div>'}</div></div>
+ <p class="sm muted bn sec">লাভের টাকা নিজের কাছে নিলে <b>Move profit to personal</b> চাপুন — সেটা পার্সোনাল আয় হিসেবে মেইন ব্যালেন্সে যোগ হবে।</p>`}
+function bdayForm(d){const ba=bizAccs();if(!ba.length){toast('আগে একটা ব্যবসার ব্যাংক যোগ করুন');return accForm(null,{use:'business'})}
+ const last=bdays()[0],v={date:d?d.date:today(),note:d?d.note||'':''};ba.forEach(a=>v['b_'+a.id]=d?(d.bal?.[a.id]??''):(last?.bal?.[a.id]??Math.round(S.b[a.id]||0)));
+ openForm({title:d?'Edit balance':'Today’s business balance',intro:'<p class="sm muted bn" style="margin-top:-6px">প্রতিটা ব্যাংকে এখন কত আছে লিখুন।</p>',vals:v,saveLabel:'Save balance',
+  fields:[{k:'date',l:'Date',type:'date',req:1},...ba.map(a=>({k:'b_'+a.id,l:a.name+' (৳)',type:'num'})),{k:'note',l:'Note (optional)',ph:'যেমন: ক্লায়েন্ট পেমেন্ট এসেছে'}],
+  onSave:async x=>{const bal={};ba.forEach(a=>{if(x['b_'+a.id]!=='')bal[a.id]=+x['b_'+a.id]});const id='bday_'+x.date,ok=await put({id,kind:'bday',date:x.date,bal,note:x.note});if(ok&&d&&d.id!==id)await del(d.id);return ok},onDel:d?()=>del(d.id):null})}
+
 function pSettings(){const st=setg(),sm=hasSample();
- return `<div class="grid g2"><div class="card pad"><div class="h2"><h2>Security · নিরাপত্তা</h2></div><p class="bn" style="margin-top:0">পাসওয়ার্ড লক চালু। ${st.autoLock>0?st.autoLock+' মিনিট কিছু না করলে নিজে থেকে লক হবে।':'Auto-lock বন্ধ।'}</p>
+ const B=brand();return `<div class="grid g2"><div class="card pad"><div class="h2"><h2>Appearance · থিম ও নাম</h2></div>
+ <div class="aprow"><div class="logo lgp"></div><div style="flex:1"><label class="fld"><span>App name</span><input id="ap_name" value="${esc(B.name)}" maxlength="40"></label><label class="fld"><span>Subtitle</span><input id="ap_sub" value="${esc(B.sub)}" maxlength="60"></label></div></div>
+ <div class="fld"><span>Logo — ১-২ অক্ষর, অথবা ছবি</span><div class="lgrow"><input id="ap_logo" value="${esc(B.logo)}" maxlength="4" style="width:84px;text-align:center"><label class="btn sm">Upload image<input type="file" id="ap_img" accept="image/png,image/jpeg,image/webp" hidden></label>${B.img?'<button class="btn sm ghost" data-act="ap-noimg">Remove image</button>':''}</div></div>
+ <div class="fld"><span>Accent color</span><div class="sw">${ACC.map((a,i)=>`<button class="swb${B.a1===a[1]?' on':''}" data-acc="${i}" title="${a[0]}" aria-label="${a[0]}" style="background:${a[1]}"></button>`).join('')}<label class="swb cus${ACC.some(a=>a[1]===B.a1)?'':' on'}" title="Custom color" style="background:conic-gradient(#ff3b30,#ffcc00,#34c759,#5ac8fa,#0a84ff,#af52de,#ff3b30)"><input type="color" id="ap_col" value="${esc(B.a1)}" aria-label="Custom color"></label></div></div>
+ <div class="fld"><span>Theme</span><div class="seg">${[['','Auto'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-th="${k}" class="${B.theme===k?'on':''}">${l}</button>`).join('')}</div></div>
+ <button class="btn pri" data-act="ap-save">Save name &amp; logo</button></div>
+ <div class="card pad"><div class="h2"><h2>Security · নিরাপত্তা</h2></div><p class="bn" style="margin-top:0">পাসওয়ার্ড লক চালু। ${st.autoLock>0?st.autoLock+' মিনিট কিছু না করলে নিজে থেকে লক হবে।':'Auto-lock বন্ধ।'}</p>
   <label class="fld"><span>Auto-lock</span><select id="alk">${[[5,'5 minutes'],[10,'10 minutes'],[30,'30 minutes'],[0,'Never']].map(([v,l])=>`<option value="${v}"${+st.autoLock===v?' selected':''}>${l}</option>`).join('')}</select></label>
   <div class="fbar"><button class="btn" data-act="pw">Change password</button><button class="btn pri" data-act="lock">Lock now</button></div></div>
  <div class="card pad"><div class="h2"><h2>Your businesses</h2><button class="btn sm" data-act="biz-save">Save</button></div><p class="sm muted bn" style="margin-top:0">প্রতি লাইনে একটা — Owner draw আর Business entry-তে এগুলো দেখাবে।</p><textarea class="io" id="bizl" style="min-height:130px;font:15px/1.5 -apple-system,Inter,sans-serif">${esc(bizL().join('\n'))}</textarea></div>
@@ -701,28 +801,29 @@ function pSettings(){const st=setg(),sm=hasSample();
  <div class="card pad"><div class="h2"><h2>Backup · ব্যাকআপ</h2><span style="display:flex;gap:6px">${S.dl?'<button class="btn sm pri" data-act="dl-json">Download</button>':''}<button class="btn sm" data-act="copy">Copy</button></span></div><textarea class="io" id="exp" readonly>${esc(JSON.stringify(Object.values(S.items).filter(o=>o.kind!=='settings')))}</textarea></div>
  <div class="card pad"><div class="h2"><h2>Import</h2><button class="btn sm" data-act="import">Import</button></div><p class="sm muted" style="margin-top:0">Paste a backup here. Items with the same id are replaced; others are kept.</p><textarea class="io" id="imp" placeholder="[ … ]"></textarea></div></div>`}
 
-const NAV=[['home','Overview','home','সব এক নজরে',pHome],['accounts','Accounts & assets','wallet','ব্যাংক, বিকাশ, কার্ড, জমি, সোনা',pAccounts],['activity','Activity','list','আয়-ব্যয়ের খাতা',pActivity],['dues','Dues & loans','users','পাওনা-দেনা, লোন',pDues],['plan','Budget & bills','cal','বাজেট, প্রতি মাসের বিল',pPlan],['savings','Savings & goals','target','FDR, DPS, Emergency fund',pSavings],['reports','Reports','chart','ব্যবসা, দান, যাকাত, ডাউনলোড',pReports],['settings','Settings','gear','পাসওয়ার্ড, ব্যবসা, ব্যাকআপ',pSettings]];
+const NAV=[['home','Overview','home','সব এক নজরে',pHome],['business','Business · Daily','bank','প্রতিদিনের ব্যবসার ব্যালেন্স',pBusiness],['accounts','Accounts & assets','wallet','ব্যাংক, বিকাশ, কার্ড, জমি, সোনা',pAccounts],['activity','Activity','list','আয়-ব্যয়ের খাতা',pActivity],['dues','Dues & loans','users','পাওনা-দেনা, লোন',pDues],['plan','Budget & bills','cal','বাজেট, প্রতি মাসের বিল',pPlan],['savings','Savings & goals','target','FDR, DPS, Emergency fund',pSavings],['reports','Reports','chart','ব্যবসা, দান, যাকাত, ডাউনলোড',pReports],['settings','Settings','gear','পাসওয়ার্ড, ব্যবসা, ব্যাকআপ',pSettings]];
 const GROUPS=[['Main',['home','activity']],['Money',['accounts','dues','savings']],['Planning',['plan','reports']],['System',['settings']]];
 const route=()=>{const h=location.hash.slice(1);return NAV.some(n=>n[0]===h)?h:'home'};
 function render(){S.b=balances();const r=route(),n=NAV.find(x=>x[0]===r);
  $('#sync').textContent=!S.ready?'Syncing…':S.mode==='db'?'● Synced privately':'● Saved on this browser';
  if(!S.unlocked){showLock();return}
- const sm0=summary(),mm=mstat(mk(new Date()));
- $('#snav').innerHTML=`<a class="mini" href="#home"><span>Net worth</span><b class="num">${tk(sm0.net)}</b><small class="num">${MON[new Date().getMonth()]}: ${mm.inc-mm.exp>=0?'+':'−'}${S.hide?'•••':tkr(Math.abs(mm.inc-mm.exp)).slice(1)}</small></a>`+GROUPS.map(([g,ks])=>`<div class="ng">${g}</div>`+ks.map(k=>{const x=NAV.find(y=>y[0]===k);return `<a class="nv ${k===r?'on':''}" href="#${k}">${ic(x[2],19)}${x[1]}</a>`}).join('')).join('');
- $('#tbar').innerHTML=`<div class="tl"><b>${n[1]}</b><span class="muted">· ${mlabel(mk(new Date()))}</span></div><div class="tr"><select data-scope aria-label="Personal or business"><option value="">All · সব</option><option value="personal"${S.scope==='personal'?' selected':''}>Personal</option><option value="business"${S.scope==='business'?' selected':''}>Business</option></select><button class="btn icon" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',19)}</button><button class="btn pri nb" data-act="new">${ic('plus',18)}<span>New entry</span></button><button class="btn icon" data-act="lock" aria-label="Lock">${ic('lock',18)}</button></div>`;
- $('#bar').innerHTML=[['home','home','Home'],['activity','list','Activity']].map(x=>`<a href="#${x[0]}" class="${r===x[0]?'on':''}">${ic(x[1],21)}${x[2]}</a>`).join('')+`<button data-act="new" aria-label="New entry"><span class="fab">${ic('plus',24)}</span></button><a href="#dues" class="${r==='dues'?'on':''}">${ic('users',21)}Dues</a><button data-act="more" class="${!['home','activity','dues'].includes(r)?'on':''}">${ic('menu',21)}More</button>`;
- const act=r==='accounts'?`<button class="btn pri" data-act="acc-new">+ Add account</button>`:r==='dues'?`<button class="btn pri" data-act="due-new" data-v="receive">+ New পাওনা/দেনা</button>`:r==='savings'?`<button class="btn pri" data-act="goal-new">+ New goal</button>`:r==='plan'?`<button class="btn pri" data-act="rec-new">+ Recurring</button>`:r==='settings'?'':`<button class="btn pri" data-act="new">+ New entry</button>`;
+ $('#snav').innerHTML=NAV.map(x=>`<a class="nv ${x[0]===r?'on':''}" href="#${x[0]}">${ic(x[2],19)}${x[1]}</a>`).join('');
+ $('#tbar').innerHTML='';
+ $('#bar').innerHTML=[['home','home','Home'],['business','bank','Business']].map(x=>`<a href="#${x[0]}" class="${r===x[0]?'on':''}">${ic(x[1],21)}${x[2]}</a>`).join('')+`<button data-act="new" aria-label="New entry"><span class="fab">${ic('plus',24)}</span></button><a href="#activity" class="${r==='activity'?'on':''}">${ic('list',21)}Activity</a><button data-act="more" class="${!['home','activity','business'].includes(r)?'on':''}">${ic('menu',21)}More</button>`;
+ const act=r==='accounts'?`<button class="btn pri" data-act="acc-new">+ Add account</button>`:r==='dues'?`<button class="btn pri" data-act="due-new" data-v="receive">+ New পাওনা/দেনা</button>`:r==='savings'?`<button class="btn pri" data-act="goal-new">+ New goal</button>`:r==='plan'?`<button class="btn pri" data-act="rec-new">+ Recurring</button>`:r==='business'?`<button class="btn pri" data-act="bday">Update balance</button>`:r==='settings'?'':`<button class="btn pri" data-act="new">+ New entry</button>`;
  const d=new Date(),sm=hasSample();
  $('#view').innerHTML=(S.demo||sm?`<div class="banner"><span class="bn"><b>Sample data</b> — নমুনা হিসাব দেখাচ্ছে। নিজের হিসাব শুরু করতে নমুনা মুছে ফেলুন।</span><button class="btn sm" data-act="fresh">Remove sample data</button></div>`:'')+
-  `<div class="top"><div><h1>${r==='home'?'Overview':n[1]}</h1><p class="bn">${r==='home'?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' · ':''}${n[3]}</p></div><div class="acts">${r==='home'?'':act}</div></div>`+n[4]();
- if(r==='activity')fillTx();if(r==='home'){fillAi();nwRO?.disconnect();const sv=$('#nw');if(sv){nwRO=new ResizeObserver(drawNW);nwRO.observe(sv)}}
+  `<div class="top"><div><h1>${r==='home'?esc(brand().name):n[1]}</h1><p class="bn">${r==='home'?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' · ':''}${n[3]}</p></div><div class="acts"><button class="btn icon" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',19)}</button><button class="btn icon" data-act="lock" aria-label="Lock">${ic('lock',18)}</button>${act}</div></div>`+n[4]();
+ if(r==='activity')fillTx();if(r==='home')fillAi();nwRO?.disconnect();{const sv=$('#nw');if(sv){nwRO=new ResizeObserver(drawNW);nwRO.observe(sv)}}
+ if(r==='settings')bindAp();applyBrand();
  if(r==='settings'){$('#alk').onchange=e=>put({...setg(),id:'settings',kind:'settings',autoLock:+e.target.value})}
  maybeSnap()}
 function softRender(){const f=document.activeElement;if(f&&f.matches('#view input,#view textarea,#view select')){S.b=balances();return}render()}
 
+$('#view').addEventListener('change',e=>{if(e.target.id==='ap_col')saveSet({accent:e.target.value,accent2:e.target.value})});
 $('#view').addEventListener('input',e=>{const f=e.target.dataset.f;if(f){S.f[f]=e.target.value;fillTx()}if(e.target.matches('[data-rm]')){S.rm=e.target.value;render()}});
-$('#view').addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){S.dtab=tb.dataset.tab;render()}const pc=e.target.closest('[data-per]');if(pc){S.per=pc.dataset.per;render()}});
-$('#tbar').addEventListener('change',e=>{if(e.target.matches('[data-scope]')){S.scope=e.target.value;render()}});
+$('#view').addEventListener('click',e=>{const tb=e.target.closest('[data-tab]');if(tb){S.dtab=tb.dataset.tab;render()}const sc=e.target.closest('[data-ascope]');if(sc)S.ascope=sc.dataset.ascope;const ac=e.target.closest('[data-acc]');if(ac){const x=ACC[+ac.dataset.acc];saveSet({accent:x[1],accent2:x[2]})}const th=e.target.closest('[data-th]');if(th&&e.target.closest('#view')){saveSet({theme:th.dataset.th})}const ab=e.target.closest('[data-asc]');if(ab){S.ascope=ab.dataset.asc;render()}});
+
 function csvOf(k){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['Date','Type','Amount','Account','To','Category','Personal/Business','Business','Note']];
  txns().filter(t=>t.date.startsWith(k)).reverse().forEach(t=>rows.push([t.date,t.draw?'Owner draw':t.t,t.amt,accN(t.acc),t.to?accN(t.to):'',t.cat,t.scope,bizOf(t),t.note]));return '﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')}
 function reportHtml(k){const m=mstat(k),s=summary(),b=bizStats(k),e=x=>esc(x),R=n=>tkr(n);
@@ -738,8 +839,10 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='acc'&&o)accDetail(o);else if(a==='acc-new')accForm();else if(a==='asset'&&o)assetForm(o);else if(a==='asset-new')assetForm();
  else if(a==='due-new')dueForm(null,{dir:v});else if(a==='due'&&o)dueForm(o);else if(a==='due-pay'&&o)payForm(o);
  else if(a==='dps-pay'&&o)dpsPay(o);else if(a==='card-pay'&&o)txnForm(null,{t:'transfer',acc:accs().find(x=>x.type==='bank')?.id,to:id,amt:Math.max(0,-(S.b[id]||0)),note:'Card bill'});
- else if(a==='rec-new')recForm();else if(a==='rec'&&o){if(!e.target.closest('[data-act=rec-pay]'))recForm(o)}else if(a==='rec-pay'&&o)recPay(o);else if(a==='budget')budgetForm();
- else if(a==='goal-new')goalForm();else if(a==='goal'&&o)goalForm(o);else if(a==='goal-add'&&o)goalAdd(o);else if(a==='go')location.hash=v;
+ else if(a==='rec-new')recForm();else if(a==='rec'&&o){if(!e.target.closest('[data-act=rec-pay]'))recForm(o)}else if(a==='rec-pay'&&o)recPay(o);else if(a==='budget')budgetForm();else if(a==='bday')bdayForm(bdays().find(x=>x.date===today()));else if(a==='bday-edit'&&o)bdayForm(o);else if(a==='acc-new-biz')accForm(null,{use:'business'});
+ else if(a==='profit')txnForm(null,{t:'income',cat:'Business profit',scope:'personal',acc:accs().find(x=>x.use!=='business'&&x.type==='bank')?.id,note:'Business profit'});
+ else if(a==='ap-save')saveSet({appName:$('#ap_name').value.trim()||'Personal Hisab',appSub:$('#ap_sub').value.trim(),logoText:[...$('#ap_logo').value.trim()].slice(0,2).join('')||'৳'});else if(a==='ap-noimg')saveSet({logoImg:''});
+ else if(a==='goal-new')goalForm();else if(a==='goal'&&o)goalForm(o);else if(a==='goal-view'&&o){if(!e.target.closest('[data-act=goal-add]'))goalView(o)}else if(a==='goal-add'&&o)goalAdd(o);else if(a==='go')location.hash=v;
  else if(a==='fresh')confirmBox('সব নমুনা অ্যাকাউন্ট, এন্ট্রি, পাওনা-দেনা মুছে যাবে। আপনার পাসওয়ার্ড আর নিজের এন্ট্রি থাকবে।',async()=>{const sm=Object.values(S.items).filter(x=>x.sample);
   if(S.demo){S.demo=false;sm.forEach(x=>delete S.items[x.id]);await put({id:'meta',kind:'meta',started:today()},1)}else{for(const x of sm){delete S.items[x.id];if(S.mode==='db')await col.doc(x.id).delete()}if(S.mode!=='db')saveLocal()}
   const st=S.items.settings;if(st&&st.budgets&&Object.keys(st.budgets).length&&!st.ownBudgets)await put({...st,budgets:{}},1);render();toast('Sample data removed — নিজের হিসাব শুরু করুন')});
@@ -750,9 +853,9 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='dl-json')saveFile(`hisab-backup-${today()}.json`,$('#exp').value,'application/json');
  else if(a==='copy'){try{await navigator.clipboard.writeText($('#exp').value);toast('Backup copied')}catch(err){$('#exp').select();toast('Select all and copy')}}
  else if(a==='import'){let arr;try{arr=JSON.parse($('#imp').value)}catch(err){toast('Not valid backup text');return}if(!Array.isArray(arr)){toast('Not valid backup text');return}
-  const ok=arr.filter(x=>x&&typeof x.id==='string'&&x.id!=='settings'&&['acc','txn','due','goal','meta','asset','rec','snap'].includes(x.kind));confirmBox(`${ok.length} items import হবে।`,async()=>{if(S.demo){S.demo=false;Object.values(S.items).filter(x=>x.sample).forEach(x=>delete S.items[x.id])}for(const x of ok){S.items[x.id]=x;if(S.mode==='db')await persist(x)}if(S.mode!=='db')saveLocal();render();toast('Imported')})}});
+  const ok=arr.filter(x=>x&&typeof x.id==='string'&&x.id!=='settings'&&['acc','txn','due','goal','meta','asset','rec','snap','bday'].includes(x.kind));confirmBox(`${ok.length} items import হবে।`,async()=>{if(S.demo){S.demo=false;Object.values(S.items).filter(x=>x.sample).forEach(x=>delete S.items[x.id])}for(const x of ok){S.items[x.id]=x;if(S.mode==='db')await persist(x)}if(S.mode!=='db')saveLocal();render();toast('Imported')})}});
 addEventListener('hashchange',()=>{if(S.unlocked){render();scrollTo(0,0)}});
-render();init();
+applyBrand();render();init();
 }
 </script>
 </body>
