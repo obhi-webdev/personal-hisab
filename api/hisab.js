@@ -118,6 +118,26 @@ module.exports = async (req, res) => {
     }
     if (op === 'pk-clear') { user.pk = []; await R('SET', 'hisab:user', JSON.stringify(user)); return res.json({ ok: true }); }
 
+
+    // ---- voice to text (OpenAI) ----
+    if (op === 'stt') {
+      const key = process.env.OPENAI_API_KEY;
+      if (!key) return res.status(501).json({ error: 'no_ai' });
+      const day = 'hisab:ai:' + dhakaDay(); const n = await R('INCR', day); await R('EXPIRE', day, 172800);
+      if (n > 300) return res.status(429).json({ error: 'ai_limit' });
+      const m = /^data:(audio\/[\w.+-]+)[^,]*?;base64,(.+)$/.exec(String(b.audio || ''));
+      if (!m || m[2].length > 4000000) return res.status(400).json({ error: 'bad_audio' });
+      const buf = Buffer.from(m[2], 'base64'), mt = m[1];
+      const ext = /mp4|m4a|aac/.test(mt) ? 'm4a' : /ogg/.test(mt) ? 'ogg' : /wav/.test(mt) ? 'wav' : /mpeg|mp3/.test(mt) ? 'mp3' : 'webm';
+      const fd = new FormData();
+      fd.append('file', new Blob([buf], { type: mt }), 'voice.' + ext);
+      fd.append('model', process.env.OPENAI_STT_MODEL || 'gpt-4o-mini-transcribe');
+      fd.append('prompt', 'Bangladeshi personal money note in Bengali, Banglish or English. টাকা, বিকাশ, নগদ, বাজার, ধার, ক্যাশ, ব্যাংক, taka, bKash, Nagad, bazar, dhar, cash.');
+      const r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + key }, body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return res.status(502).json({ error: 'stt_failed', detail: String((j.error && j.error.message) || '').slice(0, 200) });
+      return res.json({ text: String(j.text || '').slice(0, 1000) });
+    }
     // ---- AI (OpenAI) ----
     if (op === 'ai') {
       const key = process.env.OPENAI_API_KEY;
