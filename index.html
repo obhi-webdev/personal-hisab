@@ -355,6 +355,22 @@ html,body{overscroll-behavior-x:none}
 .fld input[type=file]{padding:8px 10px!important;line-height:1.2;font-size:14px!important;color:var(--mute)}
 .fld input[type=file]::file-selector-button{border:0;border-radius:8px;background:var(--card);color:var(--ink);padding:8px 12px;font:600 14px -apple-system,Inter,sans-serif;margin-right:10px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgb(0 0 0/.06)}
 </style>
+<style>
+/* Liquid glass tab bar */
+@media(max-width:900px){
+ .bar{isolation:isolate;background:color-mix(in srgb,var(--card) 62%,transparent)!important;backdrop-filter:saturate(200%) blur(22px)!important;-webkit-backdrop-filter:saturate(200%) blur(22px)!important;border:.5px solid light-dark(rgb(255 255 255/.7),rgb(255 255 255/.12))!important;box-shadow:inset 0 1px 0 light-dark(rgb(255 255 255/.9),rgb(255 255 255/.08)),0 12px 34px -12px rgb(0 0 0/.3)!important;touch-action:none}
+ .lens{position:absolute;left:0;top:5px;bottom:5px;width:64px;border-radius:999px;z-index:0;pointer-events:none;transform-origin:center;will-change:transform,width;
+  background:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.12));
+  box-shadow:inset 0 1px 1px light-dark(rgb(255 255 255/.95),rgb(255 255 255/.25)),inset 0 -1px 1px rgb(0 0 0/.06),inset 1.5px 0 1px rgb(255 60 140/.14),inset -1.5px 0 1px rgb(40 170 255/.18),0 4px 14px -4px rgb(0 0 0/.18);
+  backdrop-filter:saturate(180%) brightness(1.05);-webkit-backdrop-filter:saturate(180%) brightness(1.05);transition:background .25s,box-shadow .25s}
+ .lens.press{background:light-dark(rgb(255 255 255/.32),rgb(255 255 255/.08));box-shadow:inset 0 1px 1px rgb(255 255 255/.9),inset 0 -1px 1px rgb(0 0 0/.05),inset 2px 0 2px rgb(255 60 140/.22),inset -2px 0 2px rgb(40 170 255/.26),0 10px 24px -8px rgb(0 0 0/.28)}
+ .bar>a,.bar>button[data-act=more]{z-index:1;--m:0;transition:none}
+ .bar>a svg,.bar>button[data-act=more] svg{transform:scale(calc(1 + var(--m)*.16)) translateY(calc(var(--m)*-1px));color:color-mix(in srgb,var(--or) calc(var(--m)*100%),var(--mute))}
+ .bar>a,.bar>button[data-act=more]{color:color-mix(in srgb,var(--or) calc(var(--m)*100%),var(--mute))!important;font-weight:calc(500 + var(--m)*200)}
+ .bar>button[data-act=new]{z-index:2}
+}
+@media (prefers-reduced-motion:reduce){.lens{transition:none}}
+</style>
 <script>
 
 {
@@ -553,6 +569,28 @@ function twofaSheet(){if(S.twofa){openForm({title:'Turn off 2-step verification'
   $('#tff').onsubmit=async e=>{e.preventDefault();const q=await capi('2fa-enable',{code:$('#tfcode').value.trim()});if(!q.ok){toast('কোড মেলেনি — আবার দেখুন');return}S.twofa=true;closeSheet();toast('2-step verification চালু ✓');render()}})}
 function cpwSheet(){openForm({title:'Change password',vals:{},saveLabel:'Change password',fields:[{k:'old',l:'Current password',type:'password',req:1},{k:'n1',l:'New password (min 8)',type:'password',req:1},{k:'n2',l:'Confirm new password',type:'password',req:1}],
  onSave:async x=>{if(x.n1.length<8){toast('কমপক্ষে ৮ অক্ষর');return false}if(x.n1!==x.n2){toast('নতুন পাসওয়ার্ড মিলছে না');return false}const r=await capi('password',{old:x.old,password:x.n1});if(!r.ok){toast('Current password ভুল');return false}setTok(r.j.token,S.keep);toast('Password বদলেছে — অন্য সব ডিভাইস থেকে লগআউট হয়েছে');return true}})}
+
+/* ---------- liquid glass tab bar ---------- */
+const Lens={x:null,w:null,vx:0,tx:0,tw:60,ps:1,pt:1,raf:0,drag:false,blockClick:false};
+const barTabs=()=>[...document.querySelectorAll('#bar > a,#bar > button[data-act=more]')];
+function lensTarget(el){const b=$('#bar').getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-b.left+r.width/2,w:Math.min(r.width+6,84)}}
+function lensSet(el,instant){if(!el||!$('#lens')||!$('#bar').offsetWidth)return;const t=lensTarget(el);Lens.tx=t.x;Lens.tw=t.w;if(Lens.x==null||instant){Lens.x=t.x;Lens.w=t.w;Lens.vx=0}lensRun()}
+function lensDraw(){const l=$('#lens');if(!l)return;const st=Math.min(.4,Math.abs(Lens.vx)/1800),w=Lens.w*(1+st)*Lens.ps,sy=(1-st*.3)*Lens.ps;
+ l.style.width=w+'px';l.style.transform=`translateX(${(Lens.x-w/2).toFixed(2)}px) scaleY(${sy.toFixed(3)})`;l.classList.toggle('press',Lens.drag);
+ barTabs().forEach(el=>{const t=lensTarget(el),m=Math.max(0,1-Math.abs(t.x-Lens.x)/(t.w*.75));el.style.setProperty('--m',m.toFixed(3))})}
+function lensRun(){if(Lens.raf)return;let last=performance.now();const step=now=>{const dt=Math.min(32,now-last)/1000;last=now;
+ const k=Lens.drag?900:420,d=Lens.drag?60:28,ax=k*(Lens.tx-Lens.x)-d*Lens.vx;Lens.vx+=ax*dt;Lens.x+=Lens.vx*dt;Lens.w+=(Lens.tw-Lens.w)*Math.min(1,dt*14);Lens.ps+=(Lens.pt-Lens.ps)*Math.min(1,dt*16);lensDraw();
+ if(!Lens.drag&&Math.abs(Lens.tx-Lens.x)<.25&&Math.abs(Lens.vx)<4&&Math.abs(Lens.pt-Lens.ps)<.002){Lens.x=Lens.tx;Lens.vx=0;Lens.ps=Lens.pt;lensDraw();Lens.raf=0;return}Lens.raf=requestAnimationFrame(step)};Lens.raf=requestAnimationFrame(step)}
+function nearestTab(x){let best=null,bd=1e9;barTabs().forEach(el=>{const d=Math.abs(lensTarget(el).x-x);if(d<bd){bd=d;best=el}});return best}
+function barX(e){const b=$('#bar').getBoundingClientRect(),ts=barTabs().map(lensTarget);return Math.max(ts[0].x,Math.min(ts[ts.length-1].x,e.clientX-b.left))}
+function goTab(el){if(!el)return;if(el.dataset.act==='more'){lensSet(el);moreMenu()}else{const h=el.getAttribute('href');if(location.hash!==h)location.hash=h;else lensSet(el)}}
+(()=>{const bar=$('#bar');let id=null,x0=0,moved=false;
+ bar.addEventListener('pointerdown',e=>{if(e.target.closest('[data-act=new]')||!$('#lens'))return;id=e.pointerId;x0=e.clientX;moved=false;Lens.drag=true;Lens.pt=1.18;Lens.tx=barX(e);try{bar.setPointerCapture(id)}catch(err){}lensRun()});
+ bar.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(Math.abs(e.clientX-x0)>6)moved=true;Lens.tx=barX(e);if(navigator.vibrate&&moved){const n=nearestTab(Lens.tx);if(n!==Lens.hov){Lens.hov=n;try{navigator.vibrate(4)}catch(err){}}}});
+ const end=e=>{if(e.pointerId!==id)return;id=null;Lens.drag=false;Lens.pt=1;const el=nearestTab(barX(e));Lens.blockClick=true;setTimeout(()=>Lens.blockClick=false,350);goTab(el);lensSet(el)};
+ bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',e=>{if(e.pointerId!==id)return;id=null;Lens.drag=false;Lens.pt=1;lensSet(bar.querySelector('.on'))});
+ bar.addEventListener('click',e=>{if(e.target.closest('[data-act=new]'))return;if(Lens.blockClick&&$('#lens')){e.preventDefault();e.stopPropagation()}},true);
+ addEventListener('resize',()=>lensSet(bar.querySelector('.on'),true))})();
 
 /* ---------- lock ---------- */
 async function hashPw(pw,salt){const d=new TextEncoder().encode(salt+'|'+pw);try{const h=await crypto.subtle.digest('SHA-256',d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){let h=2166136261;for(const c of d){h^=c;h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
@@ -971,12 +1009,12 @@ function render(){S.b=balances();const r=route(),n=NAV.find(x=>x[0]===r);
  if(!S.unlocked){showLock();return}
  $('#snav').innerHTML=NAV.map(x=>`<a class="nv ${x[0]===r?'on':''}" href="#${x[0]}">${ic(x[2],19)}${x[1]}</a>`).join('');
  $('#tbar').innerHTML='';
- $('#bar').innerHTML=[['home','home','Home'],['business','bank','Business']].map(x=>`<a href="#${x[0]}" class="${r===x[0]?'on':''}">${ic(x[1],21)}${x[2]}</a>`).join('')+`<button data-act="new" aria-label="New entry"><span class="fab">${ic('plus',24)}</span></button><a href="#activity" class="${r==='activity'?'on':''}">${ic('receipt',21)}Activity</a><button data-act="more" class="${!['home','activity','business'].includes(r)?'on':''}">${ic('grid',21)}More</button>`;
+ $('#bar').innerHTML='<span id="lens" class="lens" aria-hidden="true"></span>'+[['home','home','Home'],['business','bank','Business']].map(x=>`<a href="#${x[0]}" class="${r===x[0]?'on':''}">${ic(x[1],21)}${x[2]}</a>`).join('')+`<button data-act="new" aria-label="New entry"><span class="fab">${ic('plus',24)}</span></button><a href="#activity" class="${r==='activity'?'on':''}">${ic('receipt',21)}Activity</a><button data-act="more" class="${!['home','activity','business'].includes(r)?'on':''}">${ic('grid',21)}More</button>`;
  const act=r==='accounts'?`<button class="btn pri" data-act="acc-new">+ Add account</button>`:r==='dues'?`<button class="btn pri" data-act="due-new" data-v="receive">+ New পাওনা/দেনা</button>`:r==='savings'?`<button class="btn pri" data-act="goal-new">+ New goal</button>`:r==='plan'?`<button class="btn pri" data-act="rec-new">+ Recurring</button>`:r==='business'?`<button class="btn pri" data-act="bday">Update balance</button>`:r==='settings'?'':`<button class="btn pri" data-act="new">+ New entry</button>`;
  const d=new Date(),sm=hasSample();
  $('#view').innerHTML=(S.demo||sm?`<div class="banner"><span class="bn"><b>Sample data</b> — নমুনা হিসাব দেখাচ্ছে। নিজের হিসাব শুরু করতে নমুনা মুছে ফেলুন।</span><button class="btn sm" data-act="fresh">Remove sample data</button></div>`:'')+
   `<div class="top"><div><h1>${r==='home'?esc(brand().name):n[1]}</h1><p class="bn">${r==='home'?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' · ':''}${n[3]}</p></div><div class="acts"><button class="btn icon" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',19)}</button><button class="btn icon" data-act="lock" aria-label="Lock">${ic('lock',18)}</button>${act}</div></div>`+n[4]();
- initWal();if(r==='activity')fillTx();if(r==='home')fillAi();nwRO?.disconnect();{const sv=$('#nw');if(sv){nwRO=new ResizeObserver(drawNW);nwRO.observe(sv)}}
+ initWal();requestAnimationFrame(()=>lensSet($('#bar').querySelector('.on')));if(r==='activity')fillTx();if(r==='home')fillAi();nwRO?.disconnect();{const sv=$('#nw');if(sv){nwRO=new ResizeObserver(drawNW);nwRO.observe(sv)}}
  if(r==='settings'){bindAp();if(S.mode==='cloud')fillCloudSettings()}applyBrand();
  if(r==='settings'){$('#alk').onchange=e=>put({...setg(),id:'settings',kind:'settings',autoLock:+e.target.value})}
  maybeSnap()}
@@ -1019,7 +1057,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='import'){let arr;try{arr=JSON.parse($('#imp').value)}catch(err){toast('Not valid backup text');return}if(!Array.isArray(arr)){toast('Not valid backup text');return}
   const ok=arr.filter(x=>x&&typeof x.id==='string'&&x.id!=='settings'&&['acc','txn','due','goal','meta','asset','rec','snap','bday'].includes(x.kind));confirmBox(`${ok.length} items import হবে।`,async()=>{if(S.demo){S.demo=false;Object.values(S.items).filter(x=>x.sample).forEach(x=>delete S.items[x.id])}for(const x of ok){S.items[x.id]=x;if(S.mode==='db')await persist(x)}if(S.mode!=='db')saveLocal();render();toast('Imported')})}});
 addEventListener('hashchange',()=>{if(S.unlocked){render();scrollTo(0,0)}});
-document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.nv,.row,.qa button,.bar a,.bar button:not([data-act=new]),.menu button,.chips button,.seg button,.tabs button,.ac,.sc,.h3c a,.hs');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;el.append(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.nv,.row,.qa button,.menu button,.chips button,.seg button,.tabs button,.ac,.sc,.h3c a,.hs');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;el.append(sp);setTimeout(()=>sp.remove(),650)},{passive:true});
 applyBrand();render();init();
 }
 </script>
