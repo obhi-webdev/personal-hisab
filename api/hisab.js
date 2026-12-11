@@ -69,6 +69,7 @@ module.exports = async (req, res) => {
     if (!sess || (sess.ver || 1) !== (user.ver || 1)) return res.status(401).json({ error: 'auth' });
 
     if (op === 'logout') { await R('DEL', 'hisab:sess:' + sha(tok)); return res.json({ ok: true }); }
+    if (op === 'logout-all') { user.ver = (user.ver || 1) + 1; await R('SET', 'hisab:user', JSON.stringify(user)); return res.json({ ok: true }); }
     if (op === 'me') return res.json({ username: user.username, twofa: !!user.totp });
 
     if (op === 'get') { const v = await R('GET', 'hisab:data'); return res.json(v ? JSON.parse(v) : { items: null, rev: 0 }); }
