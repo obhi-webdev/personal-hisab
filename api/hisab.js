@@ -1,0 +1,127 @@
+// Personal Hisab — private sync API (Vercel serverless + Upstash Redis). No dependencies.
+const crypto = require('crypto');
+const U = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const T = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const SETUP = process.env.HISAB_SETUP_CODE;
+
+async function R(...a) {
+  const r = await fetch(U, { method: 'POST', headers: { Authorization: 'Bearer ' + T, 'Content-Type': 'application/json' }, body: JSON.stringify(a) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j.result;
+}
+const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
+const hashPw = (pw, salt) => crypto.scryptSync(String(pw), salt, 64, { N: 16384, r: 8, p: 1 }).toString('hex');
+const eq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function b32enc(buf) { let bits = '', out = ''; for (const b of buf) bits += b.toString(2).padStart(8, '0'); for (let i = 0; i + 5 <= bits.length; i += 5) out += B32[parseInt(bits.slice(i, i + 5), 2)]; return out; }
+function b32dec(s) { let bits = ''; for (const c of String(s).toUpperCase()) { const v = B32.indexOf(c); if (v >= 0) bits += v.toString(2).padStart(5, '0'); } const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
+function totp(secret, step) { const buf = Buffer.alloc(8); buf.writeBigUInt64BE(BigInt(step)); const h = crypto.createHmac('sha1', b32dec(secret)).update(buf).digest(); const o = h[h.length - 1] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0'); }
+function totpOk(secret, code) { const s = Math.floor(Date.now() / 30000); code = String(code || '').replace(/\s/g, ''); return /^\d{6}$/.test(code) && [-1, 0, 1].some(d => eq(totp(secret, s + d), code)); }
+const ipKey = req => 'hisab:fail:' + sha((req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x');
+async function limited(req) { return +(await R('GET', ipKey(req)) || 0) >= 8; }
+async function fail(req) { const k = ipKey(req); await R('INCR', k); await R('EXPIRE', k, 900); }
+const dhakaDay = () => new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
+
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    if (!U || !T) return res.status(503).json({ error: 'not_configured' });
+    if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
+    const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    const op = b.op;
+    const raw = await R('GET', 'hisab:user');
+    const user = raw ? JSON.parse(raw) : null;
+
+    if (op === 'status') return res.json({ hasUser: !!user, setupNeeded: !user, setupEnabled: !!SETUP });
+
+    if (op === 'setup') {
+      if (user) return res.status(409).json({ error: 'exists' });
+      if (await limited(req)) return res.status(429).json({ error: 'too_many' });
+      if (!SETUP || !eq(String(b.code || '').trim(), SETUP)) { await fail(req); return res.status(403).json({ error: 'bad_code' }); }
+      const un = String(b.username || '').trim().toLowerCase();
+      if (un.length < 3 || String(b.password || '').length < 8) return res.status(400).json({ error: 'weak' });
+      const salt = crypto.randomBytes(16).toString('hex');
+      await R('SET', 'hisab:user', JSON.stringify({ username: un, salt, hash: hashPw(b.password, salt), totp: null, ver: 1 }), 'NX');
+      return res.json({ ok: true });
+    }
+
+    if (op === 'login') {
+      if (!user) return res.status(409).json({ error: 'no_user' });
+      if (await limited(req)) return res.status(429).json({ error: 'too_many' });
+      const okU = eq(String(b.username || '').trim().toLowerCase(), user.username);
+      const okP = eq(hashPw(String(b.password || ''), user.salt), user.hash);
+      if (!okU || !okP) { await fail(req); return res.status(401).json({ error: 'bad_login' }); }
+      if (user.totp) {
+        if (!b.code) return res.json({ need2fa: true });
+        if (!totpOk(user.totp, b.code)) { await fail(req); return res.status(401).json({ error: 'bad_code' }); }
+      }
+      const tok = crypto.randomBytes(32).toString('hex'), days = b.keep ? 30 : 1;
+      await R('SET', 'hisab:sess:' + sha(tok), JSON.stringify({ ver: user.ver || 1, at: Date.now() }), 'EX', days * 86400);
+      await R('DEL', ipKey(req));
+      return res.json({ token: tok, days });
+    }
+
+    // everything below needs a valid session
+    const tok = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+    const sraw = tok && user ? await R('GET', 'hisab:sess:' + sha(tok)) : null;
+    const sess = sraw ? JSON.parse(sraw) : null;
+    if (!sess || (sess.ver || 1) !== (user.ver || 1)) return res.status(401).json({ error: 'auth' });
+
+    if (op === 'logout') { await R('DEL', 'hisab:sess:' + sha(tok)); return res.json({ ok: true }); }
+    if (op === 'me') return res.json({ username: user.username, twofa: !!user.totp });
+
+    if (op === 'get') { const v = await R('GET', 'hisab:data'); return res.json(v ? JSON.parse(v) : { items: null, rev: 0 }); }
+
+    if (op === 'put') {
+      const cur = JSON.parse(await R('GET', 'hisab:data') || '{"rev":0,"items":null}');
+      if ((b.base | 0) !== (cur.rev | 0)) return res.status(409).json(cur);
+      if (!b.items || typeof b.items !== 'object' || Array.isArray(b.items)) return res.status(400).json({ error: 'bad' });
+      const next = { items: b.items, rev: (cur.rev | 0) + 1, at: Date.now() };
+      const js = JSON.stringify(next);
+      await R('SET', 'hisab:data', js);
+      const d = dhakaDay();
+      await R('SET', 'hisab:backup:' + d, js);
+      await R('SADD', 'hisab:backups', d);
+      const days = ((await R('SMEMBERS', 'hisab:backups')) || []).sort();
+      for (const old of days.slice(0, -30)) { await R('DEL', 'hisab:backup:' + old); await R('SREM', 'hisab:backups', old); }
+      return res.json({ rev: next.rev, at: next.at });
+    }
+
+    if (op === 'backups') return res.json({ days: ((await R('SMEMBERS', 'hisab:backups')) || []).sort().reverse() });
+    if (op === 'backup') {
+      if (!/^\d{4}-\d\d-\d\d$/.test(b.day || '')) return res.status(400).json({ error: 'bad' });
+      const v = await R('GET', 'hisab:backup:' + b.day);
+      return res.json(v ? JSON.parse(v) : { items: null });
+    }
+
+    if (op === '2fa-start') {
+      const sec = b32enc(crypto.randomBytes(20));
+      await R('SET', 'hisab:totp-pending', sec, 'EX', 600);
+      return res.json({ secret: sec, url: `otpauth://totp/Personal%20Hisab:${encodeURIComponent(user.username)}?secret=${sec}&issuer=Personal%20Hisab&digits=6&period=30` });
+    }
+    if (op === '2fa-enable') {
+      const sec = await R('GET', 'hisab:totp-pending');
+      if (!sec || !totpOk(sec, b.code)) return res.status(400).json({ error: 'bad_code' });
+      user.totp = sec; await R('SET', 'hisab:user', JSON.stringify(user)); await R('DEL', 'hisab:totp-pending');
+      return res.json({ ok: true });
+    }
+    if (op === '2fa-disable') {
+      if (!eq(hashPw(String(b.password || ''), user.salt), user.hash) || (user.totp && !totpOk(user.totp, b.code))) return res.status(401).json({ error: 'bad' });
+      user.totp = null; await R('SET', 'hisab:user', JSON.stringify(user));
+      return res.json({ ok: true });
+    }
+    if (op === 'password') {
+      if (!eq(hashPw(String(b.old || ''), user.salt), user.hash)) return res.status(401).json({ error: 'bad' });
+      if (String(b.password || '').length < 8) return res.status(400).json({ error: 'weak' });
+      user.salt = crypto.randomBytes(16).toString('hex'); user.hash = hashPw(b.password, user.salt); user.ver = (user.ver || 1) + 1;
+      await R('SET', 'hisab:user', JSON.stringify(user));
+      const t2 = crypto.randomBytes(32).toString('hex');
+      await R('SET', 'hisab:sess:' + sha(t2), JSON.stringify({ ver: user.ver, at: Date.now() }), 'EX', 30 * 86400);
+      return res.json({ ok: true, token: t2 });
+    }
+    return res.status(400).json({ error: 'op' });
+  } catch (e) {
+    return res.status(500).json({ error: 'server' });
+  }
+};
