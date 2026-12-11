@@ -174,9 +174,22 @@ module.exports = async (req, res) => {
       return res.json({ rev: next.rev, at: next.at });
     }
 
-    if (op === 'backups') return res.json({ days: ((await R('SMEMBERS', 'hisab:backups')) || []).sort().reverse() });
+
+    if (op === 'wipe') {
+      if (!eq(hashPw(String(b.password || ''), user.salt), user.hash) || (user.totp && !totpOk(user.totp, b.code))) return res.status(401).json({ error: 'bad' });
+      const curS = await R('GET', 'hisab:data');
+      const cur = JSON.parse(curS || '{"rev":0,"items":null}');
+      if (curS) await R('SET', 'hisab:backup:before-erase', curS, 'EX', 60 * 60 * 24 * 30);
+      const items = {};
+      const st = cur.items && cur.items.settings;
+      if (b.keepLook !== false && st) { const k = { ...st }; delete k.mLevel; delete k.goalsDone; items.settings = k; }
+      const next = { items, rev: (cur.rev | 0) + 1, at: Date.now() };
+      await R('SET', 'hisab:data', JSON.stringify(next));
+      return res.json({ rev: next.rev, items });
+    }
+    if (op === 'backups') { const days = ((await R('SMEMBERS', 'hisab:backups')) || []).sort().reverse(); if (await R('EXISTS', 'hisab:backup:before-erase')) days.unshift('before-erase'); return res.json({ days }); }
     if (op === 'backup') {
-      if (!/^\d{4}-\d\d-\d\d$/.test(b.day || '')) return res.status(400).json({ error: 'bad' });
+      if (!/^(\d{4}-\d\d-\d\d|before-erase)$/.test(b.day || '')) return res.status(400).json({ error: 'bad' });
       const v = await R('GET', 'hisab:backup:' + b.day);
       return res.json(v ? JSON.parse(v) : { items: null });
     }
