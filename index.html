@@ -371,6 +371,34 @@ html,body{overscroll-behavior-x:none}
 }
 @media (prefers-reduced-motion:reduce){.lens{transition:none}}
 </style>
+<style>
+/* compact Apple-style account carousel */
+.carw{margin-top:2px}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 min(74%,270px);min-width:0;height:124px;scroll-snap-align:start;border-radius:18px;padding:14px 15px;text-align:left;border:.5px solid var(--line);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--card) 94%,var(--ink)));box-shadow:var(--hl),0 1px 2px rgb(0 0 0/.04),0 8px 20px -14px rgb(0 0 0/.25);transition:transform .15s}
+.cc:active{transform:scale(.97)}
+.cc.tint{color:#fff;border-color:transparent;background:radial-gradient(120% 90% at 100% 0%,rgb(255 255 255/.14),transparent 55%),linear-gradient(150deg,var(--c1),var(--c2))}
+.cc.tint .ccn small,.cc.tint .ccb small{color:rgb(255 255 255/.7)}.cc.tint .wl{background:rgb(255 255 255/.2)}
+.cct{display:flex;align-items:center;gap:10px;min-width:0}.cc .wl{width:34px;height:34px;border-radius:10px;background:var(--soft);font-size:11px;font-weight:800;color:var(--mute);box-shadow:none;flex:none;display:grid;place-items:center;overflow:hidden}.cc .wl img{width:100%;height:100%;object-fit:cover;background:#fff}
+.ccn{min-width:0;display:flex;flex-direction:column}.ccn b{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ccn small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccb small{display:block;font-size:11.5px;color:var(--mute)}.ccb b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.ccadd{flex-basis:120px;align-items:center;justify-content:center;gap:4px;border-style:dashed;background:transparent;box-shadow:none;color:var(--or)}.ccadd span{font-size:28px;line-height:1;font-weight:300}.ccadd small{font-size:12px;font-weight:600}
+.cdots{display:flex;gap:6px;justify-content:center;margin-top:2px}.cdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}.cdots i.on{background:var(--ink);width:16px;border-radius:3px}
+@media(min-width:901px){.cc{flex-basis:230px}.cdots{display:none}}
+/* rewards */
+.rwn{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.rwn b{display:block;font-size:22px;font-weight:800}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-top:16px}.bdg div{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.55}.bdg div.on{opacity:1}.bdg small{font-size:11.5px;color:var(--mute);font-weight:600}
+.cele{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgb(0 0 0/.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:cf .25s ease-out}.cele.out{opacity:0;transition:opacity .25s}
+.cele canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.celc{position:relative;width:min(340px,88vw);background:var(--glass);backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);border-radius:24px;padding:28px 22px 22px;text-align:center;box-shadow:0 30px 70px -20px rgb(0 0 0/.5);animation:pop2 .5s cubic-bezier(.2,1.4,.3,1)}
+.celc h2{margin:10px 0 6px;font-size:24px;letter-spacing:-.02em}.celc p{margin:0 0 18px;color:var(--mute)}.celc .btn{width:100%}.celm svg{width:88px;height:88px;filter:drop-shadow(0 8px 16px rgb(224 165 38/.45))}
+@keyframes cf{from{opacity:0}}@keyframes pop2{from{transform:scale(.7);opacity:0}}
+/* sheet grabber area */
+.sheet{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.bsum{margin-bottom:0}
+</style>
 <script>
 
 {
@@ -393,7 +421,7 @@ const mlabel=k=>{const[y,m]=k.split('-');return MON[m-1]+' '+y};
 const P={receipt:'M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21zM9 8h6M9 12h6M9 16h4',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',wallet:'M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',chart:'M3 3v18h18M7 16v-4M12 16V8M17 16v-7',plus:'M12 5v14M5 12h14',up:'M7 17 17 7M8 7h9v9',down:'M17 7 7 17M16 17H7V8',swap:'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',bank:'M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z',card:'M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',menu:'M4 6h16M4 12h16M4 18h16',x:'M18 6 6 18M6 6l12 12',heart:'M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',cal:'M3 5h18v16H3zM16 3v4M8 3v4M3 10h18',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',eyeoff:'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',land:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',gear:'M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',clip:'M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8'};
 const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
 const AT={bank:['Banks','ব্যাংক অ্যাকাউন্ট'],mfs:['Mobile wallets','বিকাশ, নগদ, রকেট'],cash:['Cash','হাতে নগদ'],card:['Credit cards','ক্রেডিট কার্ড'],fdr:['Fixed deposits','এফডিআর'],dps:['DPS','মাসিক সঞ্চয় স্কিম']};
-const AST={equipment:'Office equipment · অফিস সরঞ্জাম',land:'Land · জমি',flat:'Flat / building · ফ্ল্যাট',gold:'Gold · সোনা',shares:'Shares / stocks',vehicle:'Vehicle · গাড়ি',business:'Business stake · ব্যবসার অংশ',other:'Other'};
+const AST={computer:'Computer / laptop · কম্পিউটার',camera:'Camera · ক্যামেরা',accessories:'Accessories · এক্সেসরিজ',furniture:'Furniture · ফার্নিচার',equipment:'Equipment · সরঞ্জাম',land:'Land · জমি',flat:'Flat / building · ফ্ল্যাট',gold:'Gold · সোনা',shares:'Shares / stocks',vehicle:'Vehicle · গাড়ি',business:'Business stake · ব্যবসার অংশ',other:'Other'};
 const LIQ=['bank','mfs','cash'],SAV=['fdr','dps'];
 const ECAT=['Food','Family','Rent','Bills','Transport','Shopping','Health','Education','Business','Travel','Donation','Other'];
 const ICAT=['Client payment','Business profit','Salary','Investment return','Gift','Other'];
@@ -414,7 +442,8 @@ const accN=id=>S.items[id]?.name||'—';
 const paid=d=>(d.pays||[]).reduce((s,p)=>s+(+p.amt||0),0);
 const left=d=>Math.max(0,(+d.amt||0)-paid(d));
 const bizOf=t=>t.biz||S.items[t.acc]?.biz||'';
-const assetVal=a=>a.type==='gold'?(+a.qty||0)*(+a.rate||0):a.type==='business'?(+a.valuation||0)*(+a.pct||0)/100:(+a.value||0);
+const UNITY=['computer','camera','accessories','furniture','equipment'];
+const assetVal=a=>UNITY.includes(a.type)&&+a.unit>0?(+a.qty||1)*(+a.unit):a.type==='gold'?(+a.qty||0)*(+a.rate||0):a.type==='business'?(+a.valuation||0)*(+a.pct||0)/100:(+a.value||0);
 const hasSample=()=>Object.values(S.items).some(o=>o.sample);
 
 function balances(){const b={};all('acc').forEach(a=>b[a.id]=+a.open||0);
@@ -457,7 +486,7 @@ function useLocal(){if(S.mode)return;S.mode='local';let it=null;try{it=JSON.pars
 async function persist(o){if(S.mode==='cloud'){schedulePush();return}if(S.mode==='db'){const c={...o};delete c.id;await col.doc(o.id).set(c)}else saveLocal()}
 async function put(o,quiet){if(!S.ready){toast('Still syncing — একটু অপেক্ষা করুন');return false}
  try{if(S.demo){S.demo=false;S.items[o.id]=o;if(S.mode==='db')await Promise.all(Object.values(S.items).map(persist));else saveLocal()}
- else{S.items[o.id]=o;await persist(o)}if(!quiet){render();toast('Saved')}return true}catch(e){toast('Could not save. Try again.');return false}}
+ else{S.items[o.id]=o;await persist(o)}if(!quiet){render();toast('Saved');feel('ok')}return true}catch(e){toast('Could not save. Try again.');return false}}
 async function del(id){if(!S.items[id])return;
  try{if(S.demo){S.demo=false;delete S.items[id];if(S.mode==='db')await Promise.all(Object.values(S.items).map(persist));else saveLocal()}
  else{delete S.items[id];if(S.mode==='db')await col.doc(id).delete();else saveLocal()}render();toast('Deleted')}catch(e){toast('Could not delete')}}
@@ -583,10 +612,10 @@ function lensRun(){if(Lens.raf)return;let last=performance.now();const step=now=
  if(!Lens.drag&&Math.abs(Lens.tx-Lens.x)<.25&&Math.abs(Lens.vx)<4&&Math.abs(Lens.pt-Lens.ps)<.002){Lens.x=Lens.tx;Lens.vx=0;Lens.ps=Lens.pt;lensDraw();Lens.raf=0;return}Lens.raf=requestAnimationFrame(step)};Lens.raf=requestAnimationFrame(step)}
 function nearestTab(x){let best=null,bd=1e9;barTabs().forEach(el=>{const d=Math.abs(lensTarget(el).x-x);if(d<bd){bd=d;best=el}});return best}
 function barX(e){const b=$('#bar').getBoundingClientRect(),ts=barTabs().map(lensTarget);return Math.max(ts[0].x,Math.min(ts[ts.length-1].x,e.clientX-b.left))}
-function goTab(el){if(!el)return;if(el.dataset.act==='more'){lensSet(el);moreMenu()}else{const h=el.getAttribute('href');if(location.hash!==h)location.hash=h;else lensSet(el)}}
+function goTab(el){if(!el)return;if(Date.now()-(S.closedAt||0)<400)return;feel('tap');if(el.dataset.act==='more'){lensSet(el);moreMenu()}else{const h=el.getAttribute('href');if(location.hash!==h)location.hash=h;else lensSet(el)}}
 (()=>{const bar=$('#bar');let id=null,x0=0,moved=false;
  bar.addEventListener('pointerdown',e=>{if(e.target.closest('[data-act=new]')||!$('#lens'))return;id=e.pointerId;x0=e.clientX;moved=false;Lens.drag=true;Lens.pt=1.18;Lens.tx=barX(e);try{bar.setPointerCapture(id)}catch(err){}lensRun()});
- bar.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(Math.abs(e.clientX-x0)>6)moved=true;Lens.tx=barX(e);if(navigator.vibrate&&moved){const n=nearestTab(Lens.tx);if(n!==Lens.hov){Lens.hov=n;try{navigator.vibrate(4)}catch(err){}}}});
+ bar.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(Math.abs(e.clientX-x0)>6)moved=true;Lens.tx=barX(e);if(moved){const n=nearestTab(Lens.tx);if(n!==Lens.hov){Lens.hov=n;haptic()}}});
  const end=e=>{if(e.pointerId!==id)return;id=null;Lens.drag=false;Lens.pt=1;const el=nearestTab(barX(e));Lens.blockClick=true;setTimeout(()=>Lens.blockClick=false,350);goTab(el);lensSet(el)};
  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',e=>{if(e.pointerId!==id)return;id=null;Lens.drag=false;Lens.pt=1;lensSet(bar.querySelector('.on'))});
  bar.addEventListener('click',e=>{if(e.target.closest('[data-act=new]'))return;if(Lens.blockClick&&$('#lens')){e.preventDefault();e.stopPropagation()}},true);
@@ -633,8 +662,8 @@ function drawNW(){const s=$('#nw');if(!s)return;const W=s.clientWidth,H=s.client
 
 /* ---------- UI helpers ---------- */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
-function openSheet(title,html){if(!$('#ov').classList.contains('on')){document.body.style.top=-scrollY+'px';document.body.classList.add('locked')}$('#sheet').scrollTop=0;$('#sheet').innerHTML=`<div class="sh"><h3>${title}</h3><button class="x" data-close aria-label="Close">${ic('x',18)}</button></div>${html}`;$('#ov').classList.add('on')}
-function closeSheet(){if(!$('#ov').classList.contains('on'))return;$('#ov').classList.remove('on');const y=-parseInt(document.body.style.top||'0');document.body.classList.remove('locked');document.body.style.top='';scrollTo(0,y)}
+function openSheet(title,html){if(!$('#ov').classList.contains('on')){feel('soft');document.body.style.top=-scrollY+'px';document.body.classList.add('locked')}$('#sheet').scrollTop=0;$('#sheet').innerHTML=`<div class="sh"><h3>${title}</h3><button class="x" data-close aria-label="Close">${ic('x',18)}</button></div>${html}`;$('#ov').classList.add('on')}
+function closeSheet(){if(!$('#ov').classList.contains('on'))return;S.closedAt=Date.now();$('#ov').classList.remove('on');const y=-parseInt(document.body.style.top||'0');document.body.classList.remove('locked');document.body.style.top='';scrollTo(0,y)}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 function confirmBox(msg,fn){openSheet('Are you sure?',`<p class="bn">${msg}</p><div class="fbar"><button class="btn" data-close>Cancel</button><button class="btn pri" id="cok" style="background:var(--rd);border-color:var(--rd)">Yes, continue</button></div>`);$('#cok').onclick=async()=>{closeSheet();await fn()}}
@@ -688,7 +717,7 @@ function txnForm(t,pre={}){if(!accs().length){const c={id:'a_cash',kind:'acc',na
   {k:'to',l:'To account',type:'sel',opts:A,show:x=>x.t==='transfer'||x.t==='draw'},
   {k:'catE',l:'Category',type:'sel',opts:ECAT.map(c=>[c,catL(c)]),show:x=>x.t==='expense'},
   {k:'catI',l:'Income source',type:'sel',opts:ICAT.map(c=>[c,c]),show:x=>x.t==='income'},
-  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Office / Business']],show:x=>x.t==='expense'||x.t==='income'},
+  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Business']],show:x=>x.t==='expense'||x.t==='income'},
   {k:'biz',l:'Which business',type:'sel',opts:bizOpts(),show:x=>x.t==='draw'||((x.t==='expense'||x.t==='income')&&x.scope==='business')},
   {k:'date',l:'Date',type:'date',req:1},{k:'note',l:'Note',ph:'যেমন: বাজার, ক্লায়েন্টের নাম'},
   ...(S.as?[{k:'rc',l:'Receipt photo / PDF (optional)',type:'file'}]:[])],
@@ -702,7 +731,7 @@ function accForm(a,pre={}){const v=a?{color:'auto',...a,open:a.type==='card'?'':
   {k:'name',l:'Account name',req:1,ph:'যেমন: City Bank Current'},
   {k:'type',l:'Type',type:'sel',opts:Object.entries(AT).map(([k,x])=>[k,x[0]+' · '+x[1]])},
   {k:'inst',l:'Bank / provider',ph:'City, BRAC, DBBL, bKash…'},
-  {k:'use',l:'Used for',type:'seg',opts:[['personal','Personal'],['business','Office / Business']]},
+  {k:'use',l:'Used for',type:'seg',opts:[['personal','Personal'],['business','Business']]},
   {k:'color',l:'Card color',type:'sel',opts:CPAL.map(x=>[x[0],x[1]])},{k:'logoF',l:a&&okLogo(a.logo)?'Logo (uploaded ✓ — নতুন দিলে বদলাবে)':'Bank logo / icon (optional)',type:'file'},{k:'noLogo',l:'Remove logo',type:'check',show:()=>!!(a&&okLogo(a.logo))},
   {k:'biz',l:'Which business uses it',type:'sel',opts:bizOpts(),show:x=>x.use==='business'},
   {k:'open',l:a?'Opening balance (৳) — before tracked entries':'Current balance (৳)',type:'num',req:1,show:x=>x.type!=='card'},
@@ -714,16 +743,16 @@ function accForm(a,pre={}){const v=a?{color:'auto',...a,open:a.type==='card'?'':
   onSave:async x=>{const o=keepS({...(a||{}),id:a?a.id:uid('a'),kind:'acc',name:x.name,type:x.type,inst:x.inst,use:x.use,color:x.color||'auto',biz:x.use==='business'?x.biz:'',order:a?a.order:Date.now()},a);if(x.noLogo)o.logo='';if(x.logoF){try{o.logo=await fileToLogo(x.logoF)}catch(e){toast('লোগো ছবিটা পড়া গেল না')}}
    o.open=x.type==='card'?-Math.abs(+x.open2||0):(+x.open||0);['limit','dueDay','rate','start','tenure','monthly','total','paid'].forEach(k=>o[k]=x[k]??'');return put(o)},
   onDel:a?()=>{if(all('txn').some(t=>t.acc===a.id||t.to===a.id)){toast('এই অ্যাকাউন্টে এন্ট্রি আছে — আগে এন্ট্রিগুলো মুছুন');return}return del(a.id)}:null})}
-function dueForm(d,pre={}){const v=d?{...d}:{dir:pre.dir||'receive',person:pre.person||'',amt:pre.amt??'',date:pre.date||today(),dueDate:pre.dueDate||'',acc:pre.acc||'',loan:false,emi:'',emiDay:'',note:pre.note||''};
+function dueForm(d,pre={}){const v=d?{use:'personal',...d}:{use:pre.use||S.ascope==='business'&&pre.use!=='personal'?pre.use||'personal':'personal',dir:pre.dir||'receive',person:pre.person||'',amt:pre.amt??'',date:pre.date||today(),dueDate:pre.dueDate||'',acc:pre.acc||'',loan:false,emi:'',emiDay:'',note:pre.note||''};
  openForm({title:d?'Edit পাওনা/দেনা':'New পাওনা / দেনা',vals:v,fields:[
   {k:'dir',l:'Who owes whom?',type:'seg',opts:[['receive','আমি পাবো · They owe me'],['pay','আমি দেবো · I owe']]},
-  {k:'person',l:'Person / company',req:1,ph:'নাম'},{k:'amt',l:'Total amount (৳)',type:'num',req:1},
+  {k:'use',l:'From',type:'seg',opts:[['personal','Personal'],['business','Business · অ্যাডভান্স']]},{k:'person',l:'Person / company',req:1,ph:'নাম'},{k:'amt',l:'Total amount (৳)',type:'num',req:1},
   {k:'date',l:'Date given / taken',type:'date'},{k:'dueDate',l:'Promised return date',type:'date',show:x=>!x.loan},
   {k:'acc',l:'Money moved through (optional)',type:'sel',opts:[['','Not linked — শুধু রেকর্ড রাখুন'],...accOpts()]},
   {k:'loan',l:'This is a bank / institution loan with EMI',type:'check',show:x=>x.dir==='pay'},
   {k:'emi',l:'Monthly EMI (৳)',type:'num',show:x=>x.dir==='pay'&&x.loan},{k:'emiDay',l:'EMI day of month',type:'num',show:x=>x.dir==='pay'&&x.loan},
   {k:'note',l:'Note',ph:'কিসের জন্য'}],
-  onSave:x=>{if(!(x.amt>0)){toast('Amount দিন');return false}return put(keepS({...(d||{}),id:d?d.id:uid('d'),kind:'due',dir:x.dir,person:x.person,amt:x.amt,date:x.date,dueDate:x.loan?'':x.dueDate,acc:x.acc,loan:x.dir==='pay'&&!!x.loan,emi:x.emi,emiDay:x.emiDay,note:x.note,pays:d?d.pays||[]:[]},d))},
+  onSave:x=>{if(!(x.amt>0)){toast('Amount দিন');return false}const missed=[...(d&&d.missed||[])];if(d&&d.dueDate&&x.dueDate!==d.dueDate&&d.dueDate<today()&&left(d)>0)missed.push({date:d.dueDate});return put(keepS({...(d||{}),missed,id:d?d.id:uid('d'),kind:'due',use:x.use||'personal',dir:x.dir,person:x.person,amt:x.amt,date:x.date,dueDate:x.loan?'':x.dueDate,acc:x.acc,loan:x.dir==='pay'&&!!x.loan,emi:x.emi,emiDay:x.emiDay,note:x.note,pays:d?d.pays||[]:[]},d))},
   onDel:d?()=>del(d.id):null})}
 function payForm(d,pre={}){const l=left(d),r=d.dir==='receive';
  openForm({title:(r?'Collect from ':'Pay to ')+esc(d.person),vals:{amt:pre.amt??(d.loan&&d.emi?Math.min(+d.emi,l):l),date:pre.date||today(),acc:pre.acc||''},saveLabel:r?'Record collection':'Record payment',fields:[
@@ -760,20 +789,20 @@ function dpsPay(a){openForm({title:esc(a.name)+' installment',vals:{amt:+a.month
   {k:'amt',l:'Amount (৳)',type:'num',req:1},{k:'acc',l:'Pay from',type:'sel',opts:accOpts(['bank','mfs','cash'])},{k:'date',l:'Date',type:'date',req:1}],
   onSave:async x=>{const ok=await put({id:uid('t'),kind:'txn',t:'transfer',amt:x.amt,acc:x.acc,to:a.id,cat:'Transfer',date:x.date,scope:'',note:'DPS installment'},1);if(ok)await put({...S.items[a.id],paid:(+a.paid||0)+1});return ok}})}
 function assetForm(a){const is=(...t)=>x=>t.includes(x.type);
- openForm({title:a?'Edit asset':'Add asset',vals:a?{use:'personal',...a}:{use:S.ascope==='business'?'business':'personal',type:'land',name:'',value:'',qty:'',rate:'',valuation:'',pct:'',note:''},fields:[
-  {k:'name',l:'Name',req:1,ph:'যেমন: জমি, সোনা, অফিসের ল্যাপটপ, ফার্নিচার'},{k:'use',l:'Belongs to',type:'seg',opts:[['personal','Personal · ব্যক্তিগত'],['business','Office · অফিস']]},{k:'type',l:'Type',type:'sel',opts:Object.entries(AST)},
-  {k:'value',l:'Current value (৳)',type:'num',show:x=>!['gold','business'].includes(x.type)},
-  {k:'qty',l:'Weight (ভরি)',type:'num',show:is('gold')},{k:'rate',l:'Today’s rate per ভরি (৳)',type:'num',show:is('gold')},
+ openForm({title:a?'Edit asset':'Add asset',vals:a?{use:'personal',...a,qty2:a.qty}:{use:S.ascope==='business'?'business':'personal',type:S.ascope==='business'?'computer':'land',name:'',value:'',qty:'',rate:'',valuation:'',pct:'',note:''},fields:[
+  {k:'name',l:'Name',req:1,ph:'যেমন: জমি, সোনা, অফিসের ল্যাপটপ, ফার্নিচার'},{k:'use',l:'Belongs to',type:'seg',opts:[['personal','Personal · ব্যক্তিগত'],['business','Business · ব্যবসা']]},{k:'type',l:'Type',type:'sel',opts:Object.entries(AST)},
+  {k:'value',l:'Current value (৳)',type:'num',show:x=>!['gold','business',...UNITY].includes(x.type)},{k:'qty',l:'Quantity · কয়টা',type:'num',show:x=>UNITY.includes(x.type)},{k:'unit',l:'Price per item (৳) · প্রতিটার দাম',type:'num',show:x=>UNITY.includes(x.type)},
+  {k:'qty2',l:'Weight (ভরি)',type:'num',show:is('gold')},{k:'rate',l:'Today’s rate per ভরি (৳)',type:'num',show:is('gold')},
   {k:'valuation',l:'Whole business value (৳)',type:'num',show:is('business')},{k:'pct',l:'Your ownership (%)',type:'num',show:is('business')},
   {k:'note',l:'Note',ph:'দলিল নং, ক্যারেট, ইত্যাদি'}],
-  onSave:x=>put(keepS({...(a||{}),id:a?a.id:uid('s'),kind:'asset',...x},a)),onDel:a?()=>del(a.id):null})}
+  onSave:x=>{const o={...x};if(x.type==='gold')o.qty=x.qty2;delete o.qty2;return put(keepS({...(a||{}),id:a?a.id:uid('s'),kind:'asset',...o},a))},onDel:a?()=>del(a.id):null})}
 function recForm(r){const A=accOpts();
  openForm({title:r?'Edit recurring':'New recurring bill / income',vals:r?{...r}:{name:'',t:'expense',amt:'',acc:accs().find(x=>x.type==='bank')?.id||firstLiq(),to:'',cat:'Bills',scope:'personal',day:1,auto:false,active:true,biz:''},fields:[
   {k:'name',l:'Name',req:1,ph:'বাসা ভাড়া, ইন্টারনেট, স্কুল ফি'},
   {k:'t',l:'Type',type:'seg',opts:[['expense','Expense'],['income','Income'],['transfer','Transfer']]},
   {k:'amt',l:'Amount (৳)',type:'num',req:1},{k:'acc',l:'Account (from)',type:'sel',opts:A},{k:'to',l:'To account',type:'sel',opts:A,show:x=>x.t==='transfer'},
   {k:'cat',l:'Category',type:'sel',opts:[...ECAT.map(c=>[c,catL(c)]),...ICAT.filter(c=>c!=='Other').map(c=>[c,c])],show:x=>x.t!=='transfer'},
-  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Office / Business']],show:x=>x.t!=='transfer'},
+  {k:'scope',l:'Personal or business',type:'seg',opts:[['personal','Personal'],['business','Business']],show:x=>x.t!=='transfer'},
   {k:'biz',l:'Which business',type:'sel',opts:bizOpts(),show:x=>x.t!=='transfer'&&x.scope==='business'},
   {k:'day',l:'Day of month (1–28)',type:'num',req:1},
   {k:'auto',l:'Add automatically on that day — নিজে থেকে এন্ট্রি হবে',type:'check'},{k:'active',l:'Active',type:'check'}],
@@ -789,30 +818,59 @@ function newMenu(){const M=[['expense','up','Expense','খরচ লিখুন
  setTimeout(()=>{if(matchMedia('(min-width:601px)').matches)$('#sheet .aif input')?.focus()},60)}
 function moreMenu(){openSheet('Menu',`<div class="menu">${NAV.map(n=>`<button data-go="${n[0]}"><span class="ico">${ic(n[2],18)}</span><span>${n[1]}<small class="bn">${n[3]}</small></span></button>`).join('')}<button data-go="__lock"><span class="ico">${ic('lock',18)}</span><span>Lock now<small class="bn">অ্যাপ লক করুন</small></span></button></div>`);
  $('#sheet').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeSheet();if(b.dataset.go==='__lock')lockNow();else location.hash=b.dataset.go})}
-const CPAL=[['auto','Auto (bank color)'],['crimson','Crimson','#E3305F','#7E0C33'],['ocean','Ocean blue','#2F7BEA','#0B2C66'],['navy','Navy','#33558F','#0D1B3A'],['royal','Royal purple','#7449D4','#2B1260'],['emerald','Emerald','#1FA572','#08462F'],['teal','Teal','#18A4A6','#05474B'],['graphite','Graphite','#4A4A4E','#121214'],['sunset','Sunset','#F2773F','#9A2D0E'],['gold','Gold','#CFA63A','#5E4608'],['rose','Rose','#EA6D95','#87244B']];
+const CPAL=[['auto','Auto · neutral (Apple style)'],['crimson','Crimson','#E3305F','#7E0C33'],['ocean','Ocean blue','#2F7BEA','#0B2C66'],['navy','Navy','#33558F','#0D1B3A'],['royal','Royal purple','#7449D4','#2B1260'],['emerald','Emerald','#1FA572','#08462F'],['teal','Teal','#18A4A6','#05474B'],['graphite','Graphite','#4A4A4E','#121214'],['sunset','Sunset','#F2773F','#9A2D0E'],['gold','Gold','#CFA63A','#5E4608'],['rose','Rose','#EA6D95','#87244B']];
 const BANKC=[[/bkash|বিকাশ/i,'#E2136E','#7D0A3C'],[/nagad|নগদ/i,'#F26A2B','#9A2A08'],[/rocket|রকেট/i,'#8C3FA8','#3E1250'],[/city/i,'#2D6BD6','#0A2A63'],[/brac/i,'#2C5AA0','#0B1E44'],[/dbbl|dutch/i,'#6A3A9E','#2A0F47'],[/ebl|eastern/i,'#14907E','#05413A'],[/pubali/i,'#2E8B57','#0B3D24'],[/janata/i,'#178A8F','#06393D'],[/islami|ibbl/i,'#1E8A4C','#0A3B1F'],[/sonali/i,'#C9962E','#5E3F05'],[/prime/i,'#3A57B5','#111F52'],[/ucb|united/i,'#C8233B','#5C0A16'],[/car fund|car/i,'#5A6B7D','#1C2530']];
-function accCol(a){const c=CPAL.find(x=>x[0]===a.color&&x[2]);if(c)return[c[2],c[3]];const s=(a.name||'')+' '+(a.inst||'');const m=BANKC.find(x=>x[0].test(s));if(m)return[m[1],m[2]];
- if(a.type==='cash')return['#4A4A4E','#141416'];if(a.type==='card')return['#3A3A3C','#0C0C0E'];if(a.type==='fdr')return['#18A4A6','#05474B'];if(a.type==='dps')return['#7449D4','#2B1260'];const h=colr(a.inst||a.name);return[h,'#111']}
 const okLogo=s=>/^data:image\/(png|jpeg|webp);base64,/.test(s||'');
 function accAv(a,sz){const[c1,c2]=accCol(a);return okLogo(a.logo)?`<div class="av avl"${sz?` style="width:${sz}px;height:${sz}px"`:''}><img src="${a.logo}" alt=""></div>`:`<div class="av" style="background:linear-gradient(160deg,${c1},${c2})${sz?`;width:${sz}px;height:${sz}px`:''}">${esc(ini(a.inst||a.name))}</div>`}
 function wcHTML(a,solo){const[c1,c2]=accCol(a),b=S.b[a.id]||0,v=a.type==='card'?-b:b,lb=a.type==='card'?'Due':AT[a.type]?.[0]?.replace(/s$/,'')||'';
  return `<div class="wc${solo?' solo':''}" data-id="${esc(a.id)}" style="--c1:${c1};--c2:${c2}"><div class="wh"><span class="wl">${okLogo(a.logo)?`<img src="${a.logo}" alt="">`:esc(ini(a.inst||a.name))}</span><b>${esc(a.name)}</b><span class="hb num">${tk(v)}</span></div>
- <div class="wsub">${esc(a.inst||lb)}${a.use==='business'?' · '+esc(a.biz||'Office'):''}</div><div class="wbig"><small>${a.type==='card'?'Outstanding':'Balance'}</small><span class="num">${tk(v)}</span></div><div class="wtag">${esc(lb)}</div></div>`}
-function walHTML(list,key){if(!list.length)return `<div class="card empty bn">এখানে এখনো অ্যাকাউন্ট নেই — <button class="lnk" data-act="${key==='business'?'acc-new-biz':'acc-new'}">+ Add account</button></div>`;
- return `<div class="wal" data-wal="${key}" tabindex="0" aria-label="Accounts — swipe or scroll to switch">${list.map(a=>wcHTML(a)).join('')}</div><p class="whint bn">সোয়াইপ / স্ক্রল করে বদলান · কার্ডে ট্যাপ করলে বিস্তারিত</p>`}
+ <div class="wsub">${esc(a.inst||lb)}${a.use==='business'?' · '+esc(a.biz||'Business'):''}</div><div class="wbig"><small>${a.type==='card'?'Outstanding':'Balance'}</small><span class="num">${tk(v)}</span></div><div class="wtag">${esc(lb)}</div></div>`}
 const walList=k=>accs().filter(a=>k==='business'?a.use==='business':a.use!=='business');
-function initWal(){document.querySelectorAll('.wal').forEach(el=>{const cards=[...el.querySelectorAll('.wc')],n=cards.length,k=el.dataset.wal,HEAD=n>6?46:56,H=208;S.wa=S.wa||{};
- let a=Math.min(S.wa[k]??n-1,n-1);
- const lay=()=>{let p=0;cards.forEach((c,i)=>{if(i===a)return;c.style.transform=`translateY(${p*HEAD}px)`;c.style.zIndex=p+1;c.classList.remove('on');p++});const c=cards[a];c.style.transform=`translateY(${p*HEAD}px)`;c.style.zIndex=n+1;c.classList.add('on');el.style.height=((n-1)*HEAD+H)+'px';S.wa[k]=a};
- const go=d=>{const x=a+d;if(x<0||x>=n)return false;a=x;lay();return true};lay();
- let y0=null,x0=0,moved=false;
- el.addEventListener('pointerdown',e=>{y0=e.clientY;x0=e.clientX;moved=false},{passive:true});
- el.addEventListener('pointermove',e=>{if(y0!=null&&Math.abs(e.clientY-y0)>8)moved=true},{passive:true});
- el.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(Math.abs(dy)>28){moved=true;go(dy<0?1:-1)}});
- el.addEventListener('click',e=>{if(moved){moved=false;return}const c=e.target.closest('.wc');if(!c)return;const i=cards.indexOf(c);if(i===a){const o=S.items[c.dataset.id];if(o)accDetail(o)}else{a=i;lay()}});
- let wl=0;el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<6)return;const now=Date.now();const d=e.deltaY>0?1:-1;if((d>0&&a===n-1)||(d<0&&a===0))return;e.preventDefault();if(now-wl<320)return;wl=now;go(d)},{passive:false});
- el.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){if(go(1))e.preventDefault()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){if(go(-1))e.preventDefault()}else if(e.key==='Enter'){const o=S.items[cards[a].dataset.id];if(o)accDetail(o)}})})}
 async function fileToLogo(f){const url=URL.createObjectURL(f),img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas'),z=128;c.width=c.height=z;const x=c.getContext('2d'),s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,z,z);URL.revokeObjectURL(url);return c.toDataURL('image/png')}
+
+/* ---------- feel: haptics + soft sound ---------- */
+const FX={a:null,lbl:null,last:0};
+const fxOn=()=>setg().fx!==false;
+function haptic(){if(!fxOn())return;const n=Date.now();if(n-FX.last<35)return;FX.last=n;try{if(navigator.vibrate&&navigator.vibrate(7))return}catch(e){}
+ try{if(!FX.lbl){const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.append(i);document.body.append(l);FX.lbl=l}FX.lbl.click()}catch(e){}}
+function tone(kind){if(!fxOn())return;try{const A=FX.a||(FX.a=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();const t=A.currentTime;
+ const blip=(f1,f2,at,dur,vol)=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.setValueAtTime(f1,t+at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+at+dur*.8);g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.006);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur);o.connect(g).connect(A.destination);o.start(t+at);o.stop(t+at+dur+.02)};
+ if(kind==='ok'){blip(880,1320,0,.12,.05)}else if(kind==='win'){blip(784,0,0,.18,.06);blip(988,0,.11,.18,.06);blip(1319,0,.22,.32,.06)}else if(kind==='soft'){blip(520,400,0,.06,.025)}else blip(1500,1200,0,.03,.022)}catch(e){}}
+const feel=(k='tap')=>{haptic();if(k!=='none')tone(k)};
+document.addEventListener('click',e=>{const el=e.target.closest('.seg button,.tabs button,.qa button,.menu button,.chips button,[data-acc],[data-th],.hs,.swb');if(el)feel('tap')},true);
+
+/* ---------- rewards ---------- */
+function savingsTotal(){const s=summary();return Math.max(0,s.sav)+goals().reduce((t,g)=>{const a=g.acc&&S.items[g.acc];return t+(a&&SAV.includes(a.type)?0:gSaved(g))},0)}
+function checkRewards(){if(S.demo||hasSample()||!S.unlocked||S.rwBusy)return;const st=S.items.settings||{};const tot=savingsTotal(),lv=Math.floor(tot/1e5);
+ const done=new Set(st.goalsDone||[]),newly=goals().filter(g=>g.target>0&&gSaved(g)>=g.target&&!done.has(g.id));
+ if(st.mLevel==null){S.rwBusy=1;saveSet({mLevel:lv,goalsDone:goals().filter(g=>g.target>0&&gSaved(g)>=g.target).map(g=>g.id)},1).then(()=>S.rwBusy=0);return}
+ if(lv>st.mLevel){S.rwBusy=1;saveSet({mLevel:lv},1).then(()=>S.rwBusy=0);celebrate(`${lv} লাখ সঞ্চয়!`,`অভিনন্দন! আপনার সঞ্চয় ${tkr(lv*1e5)} ছাড়িয়েছে। নতুন ব্যাজ আনলক হয়েছে।`,lv);return}
+ if(newly.length){S.rwBusy=1;saveSet({goalsDone:[...done,...newly.map(g=>g.id)]},1).then(()=>S.rwBusy=0);celebrate('Goal complete!',`“${newly[0].name}” এর লক্ষ্য পূরণ হয়েছে — ${tkr(newly[0].target)}। দারুণ!`,0)}}
+const medal=(n,on)=>`<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M20 4h10l4 14H24zM34 4h10l-4 14h-10z" fill="${on?'var(--or2)':'var(--line)'}"/><circle cx="32" cy="38" r="20" fill="${on?'url(#mg)':'var(--soft)'}" stroke="${on?'rgb(255 255 255/.6)':'var(--line)'}" stroke-width="2"/><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#E0A526"/></linearGradient></defs><text x="32" y="44" text-anchor="middle" font-size="${n>9?15:18}" font-weight="800" fill="${on?'#5A3E00':'var(--mute)'}">${n||'★'}</text></svg>`;
+function celebrate(title,sub,lv){feel('win');const ov=document.createElement('div');ov.className='cele';ov.innerHTML=`<canvas></canvas><div class="celc"><div class="celm">${medal(lv,1)}</div><h2>${esc(title)}</h2><p class="bn">${esc(sub)}</p><button class="btn pri">দারুণ!</button></div>`;document.body.append(ov);
+ const cl=()=>{ov.classList.add('out');setTimeout(()=>ov.remove(),300)};ov.querySelector('button').onclick=cl;ov.onclick=e=>{if(e.target===ov)cl()};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=ov.querySelector('canvas'),x=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,cols=['#FFD60A','#0A84FF','#FF375F','#30D158','#BF5AF2','#FF9F0A'];
+ const P=Array.from({length:140},()=>({x:W/2,y:H*.38,vx:(Math.random()-.5)*W*.018,vy:-Math.random()*H*.022-H*.006,r:(4+Math.random()*5)*devicePixelRatio,c:cols[Math.random()*6|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));let t0=performance.now();
+ const step=n=>{const k=(n-t0)/1000;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=H*.0009;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-k/2.6);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(k<2.7&&ov.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function rewardsCard(){const tot=savingsTotal(),lv=Math.floor(tot/1e5),nx=(lv+1)*1e5,pc=Math.min(100,(tot-lv*1e5)/1e3),max=Math.max(10,lv+3);
+ return `<div class="card pad sec"><div class="h2"><h2>Rewards · অর্জন</h2><span class="sm muted">প্রতি ১ লাখ সঞ্চয়ে একটা ব্যাজ</span></div>
+ <div class="rwn"><div><span class="sm muted">Total savings</span><b class="num">${tk(tot)}</b></div><div style="flex:1"><div class="meter"><i style="width:${pc}%"></i></div><div class="sm muted" style="margin-top:6px">Next badge at <b class="num" style="color:var(--ink)">${tk(nx)}</b> — আর ${tk(nx-tot)}</div></div></div>
+ <div class="bdg">${Array.from({length:max},(_,i)=>i+1).map(n=>`<div class="${n<=lv?'on':''}">${medal(n,n<=lv)}<small>${n} লাখ</small></div>`).join('')}</div></div>`}
+
+/* ---------- compact account carousel ---------- */
+function ccHTML(a){const b=S.b[a.id]||0,v=a.type==='card'?-b:b,col=a.color&&a.color!=='auto'?CPAL.find(x=>x[0]===a.color):null,lb=a.type==='card'?'Card':AT[a.type]?.[0]?.replace(/s$/,'')||'';
+ return `<button class="cc${col?' tint':''}" data-act="acc" data-id="${esc(a.id)}"${col?` style="--c1:${col[2]};--c2:${col[3]}"`:''}><span class="cct"><span class="wl">${okLogo(a.logo)?`<img src="${a.logo}" alt="">`:esc(ini(a.inst||a.name))}</span><span class="ccn"><b>${esc(a.name)}</b><small>${esc(a.inst||lb)}</small></span></span><span class="ccb"><small>${a.type==='card'?'Due':'Balance'}</small><b class="num${a.type==='card'&&v>0?' neg':''}">${tk(v)}</b></span></button>`}
+function walHTML(list,key){const add=`<button class="cc ccadd" data-act="${key==='business'?'acc-new-biz':'acc-new'}"><span>+</span><small>Add account</small></button>`;
+ return `<div class="carw"><div class="car" data-wal="${key}">${list.map(ccHTML).join('')}${add}</div><div class="cdots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`}
+function initWal(){document.querySelectorAll('.car').forEach(el=>{const dots=[...el.parentNode.querySelectorAll('.cdots i')];let cur=0,raf=0;
+ el.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const c=el.querySelector('.cc');if(!c)return;const w=c.offsetWidth+12,i=Math.min(dots.length-1,Math.round(el.scrollLeft/w));if(i!==cur){cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j===i));haptic()}})},{passive:true})})}
+const accCol=a=>{const c=CPAL.find(x=>x[0]===a.color&&x[2]);return c?[c[2],c[3]]:['#3A3A3C','#1C1C1E']};
+
+/* ---------- sheet: drag down to close ---------- */
+(()=>{const sh=$('#sheet');let y0=null,dy=0,can=false;
+ sh.addEventListener('touchstart',e=>{const t=e.target;can=sh.scrollTop<=0&&!t.closest('input,select,textarea');y0=e.touches[0].clientY;dy=0},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0==null||!can)return;dy=e.touches[0].clientY-y0;if(dy>0){e.preventDefault();sh.style.transition='none';sh.style.transform=`translateY(${dy}px)`;$('#ov').style.background=`rgb(0 0 0/${Math.max(0,.32-dy/900)})`}},{passive:false});
+ sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sh.style.transition='transform .28s cubic-bezier(.2,.8,.2,1)';$('#ov').style.background='';if(can&&dy>90){sh.style.transform=`translateY(100%)`;setTimeout(()=>{closeSheet();sh.style.transform='';sh.style.transition=''},220);haptic()}else{sh.style.transform=''}});})();
 
 function accDetail(a){const b=S.b[a.id]||0,ts=txns().filter(t=>t.acc===a.id||t.to===a.id).slice(0,8);
  openSheet(esc(a.name),`${wcHTML(a,1)}${['card','dps','fdr'].includes(a.type)?`<div style="margin-top:6px">${accExtra(a)}</div>`:''}
@@ -888,31 +946,56 @@ function accExtra(a){const b=S.b[a.id]||0;
  if(a.type==='fdr'){const e=fdrEnd(a);let pc=0;if(e&&a.start){const s=pd(a.start);pc=Math.max(0,Math.min(100,(Date.now()-s)/(e-s)*100))}return `<div class="meter"><i style="width:${pc}%"></i></div><div class="ft"><span>${a.rate||0}% · ${a.tenure||0} months</span>${e?`<span>Matures ${fd(ds(e))} → ${tk(fdrMat(a))}</span>`:''}</div>`}
  return `<div class="ft"><span>${esc(a.inst||'')}</span><span class="tag ${a.use==='business'?'biz':''}">${a.use==='business'?esc(a.biz||'Business'):'Personal'}</span></div>`}
 function accCard(a){const b=S.b[a.id]||0;return `<div class="card ac" data-act="acc" data-id="${esc(a.id)}"><div class="t">${accAv(a)}<div class="tx" style="flex:1"><b>${esc(a.name)}</b><div class="muted sm">${AT[a.type]?.[0]||''}</div></div></div><div class="bal num ${a.type==='card'&&b<0?'neg':''}">${tk(a.type==='card'?-b:b)}</div>${accExtra(a)}</div>`}
-function assetCard(a){const v=assetVal(a);return `<div class="card ac" data-act="asset" data-id="${esc(a.id)}"><div class="t"><span class="ico">${ic(a.type==='gold'?'spark':a.type==='business'?'bank':'land',18)}</span><div class="tx" style="flex:1"><b>${esc(a.name)}</b><div class="muted sm">${esc(AST[a.type]||'Other')} · ${a.use==='business'?'Office':'Personal'}</div></div></div><div class="bal num">${tk(v)}</div><div class="ft"><span>${a.type==='gold'?esc(a.qty||0)+' ভরি × '+tk(a.rate):a.type==='business'?esc(a.pct||0)+'% of '+tk(a.valuation):''}</span><span>${esc(a.note||'')}</span></div></div>`}
+function assetCard(a){const v=assetVal(a);return `<div class="card ac" data-act="asset" data-id="${esc(a.id)}"><div class="t"><span class="ico">${ic(a.type==='gold'?'spark':a.type==='business'?'bank':'land',18)}</span><div class="tx" style="flex:1"><b>${esc(a.name)}</b><div class="muted sm">${esc(AST[a.type]||'Other')} · ${a.use==='business'?'Business':'Personal'}</div></div></div><div class="bal num">${tk(v)}</div><div class="ft"><span>${UNITY.includes(a.type)&&+a.unit>0?esc(a.qty||1)+' × '+tk(a.unit):a.type==='gold'?esc(a.qty||0)+' ভরি × '+tk(a.rate):a.type==='business'?esc(a.pct||0)+'% of '+tk(a.valuation):''}</span><span>${esc(a.note||'')}</span></div></div>`}
+/* ---------- receivable statements ---------- */
+const daysSince=d=>d?Math.max(0,Math.round((pd(today())-pd(d))/864e5)):0;
+const missedList=d=>{const m=(d.missed||[]).map(x=>typeof x==='string'?{date:x}:x);if(d.dueDate&&d.dueDate<today()&&left(d)>0)m.push({date:d.dueDate,cur:1});return m};
+function extendForm(d){openForm({title:'New deadline · '+esc(d.person),intro:d.dueDate?`<p class="sm muted bn" style="margin-top:-6px">আগের তারিখ ${fd(d.dueDate)}${d.dueDate<today()?' — মিস হয়েছে, হিসাবে যোগ হবে।':''}</p>`:'',vals:{dueDate:'',mnote:''},saveLabel:'Save new deadline',
+ fields:[{k:'dueDate',l:'New promised date · নতুন তারিখ',type:'date',req:1},{k:'mnote',l:'Note (optional)',ph:'যেমন: বলেছে মাসের শেষে দেবে'}],
+ onSave:x=>{const missed=[...(d.missed||[])];if(d.dueDate&&d.dueDate<today())missed.push({date:d.dueDate,note:x.mnote||''});return put({...d,dueDate:x.dueDate,missed})}})}
+function stmtHTML(list,title){const B=brand(),R=n=>tkr(n),e=esc,now=fd(today());
+ const rows=list.map(d=>{const m=missedList(d),l=left(d);return `<tr><td><b>${e(d.person)}</b>${d.note?`<br><small>${e(d.note)}</small>`:''}</td><td>${d.date?fd(d.date):'—'}</td><td class=r>${R(d.amt)}</td><td class=r>${R(paid(d))}</td><td class=r><b>${R(l)}</b></td><td class=c>${daysSince(d.date)}</td><td>${d.dueDate?fd(d.dueDate):'—'}</td><td class=c${m.length?' style="color:#C62828;font-weight:700"':''}>${m.length}</td></tr>`}).join('');
+ const one=list.length===1?list[0]:null,tot=list.reduce((s,d)=>s+left(d),0);
+ const detail=one?`<div class="box"><p>প্রিয় <b>${e(one.person)}</b>,</p><p>${one.date?fd(one.date)+' তারিখে':'আগে'} আপনাকে দেওয়া ${R(one.amt)}-এর মধ্যে এখনো <b>${R(left(one))}</b> বাকি আছে — আজ পর্যন্ত <b>${daysSince(one.date)} দিন</b>।${missedList(one).length?` আপনার দেওয়া ${missedList(one).length}টি তারিখ পার হয়ে গেছে:`:''}</p>
+ ${missedList(one).length?`<ul>${missedList(one).map(x=>`<li>${fd(x.date)}${x.note?' — '+e(x.note):''}${x.cur?' (বর্তমান তারিখ)':''}</li>`).join('')}</ul>`:''}
+ ${(one.pays||[]).length?`<p><b>যা পেয়েছি:</b></p><ul>${one.pays.map(p=>`<li>${fd(p.date)} — ${R(p.amt)}</li>`).join('')}</ul>`:''}<p>অনুগ্রহ করে দ্রুত পরিশোধ করুন। ধন্যবাদ।</p></div>`:'';
+ return `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"><style>
+ body{font:14px/1.55 'Hind Siliguri',-apple-system,system-ui,sans-serif;color:#1d1d1f;max-width:820px;margin:28px auto;padding:0 22px}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1d1d1f;padding-bottom:12px;margin-bottom:18px}
+ h1{font-size:22px;margin:0}small{color:#6e6e73}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:8px 6px;border-bottom:1px solid #e5e5ea;text-align:left;vertical-align:top;font-size:13px}th{font-size:12px;color:#6e6e73}.r{text-align:right;white-space:nowrap}.c{text-align:center}
+ .box{background:#f5f5f7;border-radius:12px;padding:14px 18px;margin:16px 0}.tot{text-align:right;font-size:17px;margin-top:12px}footer{margin-top:28px;font-size:12px;color:#6e6e73}@media print{body{margin:0}}
+ </style></head><body><header><div><h1>${e(title)}</h1><small>${e(B.name)} · ${now}</small></div><small>পাওনা টাকার হিসাব</small></header>${detail}
+ <table><thead><tr><th>নাম</th><th>দেওয়ার তারিখ</th><th class=r>মোট</th><th class=r>পেয়েছি</th><th class=r>বাকি</th><th class=c>কত দিন</th><th>শেষ তারিখ</th><th class=c>তারিখ মিস</th></tr></thead><tbody>${rows}</tbody></table>
+ ${list.length>1?`<div class="tot">মোট বাকি: <b>${R(tot)}</b></div>`:''}<footer>এই হিসাবটি ${e(B.name)} থেকে তৈরি। কোনো ভুল থাকলে জানাবেন।</footer></body></html>`}
+function printDoc(html,file){feel('soft');try{const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.append(f);const w=f.contentWindow;w.document.open();w.document.write(html);w.document.close();
+ let done=false;const go=()=>{if(done)return;done=true;try{w.focus();w.print()}catch(err){saveFile(file,html,'text/html')}setTimeout(()=>f.remove(),60000)};setTimeout(go,900)}catch(e){saveFile(file,html,'text/html')}}
+function stmtSheet(list,title,file){openSheet(esc(title),`<p class="bn" style="margin-top:-6px;color:var(--mute)">প্রিন্ট করুন, অথবা প্রিন্টের পেজ থেকে <b>Save as PDF</b> বেছে নিয়ে PDF বানিয়ে পাঠান।</p><div class="fbar" style="flex-direction:column"><button class="btn pri" id="st_p">Print / Save as PDF</button><button class="btn" id="st_d">Download file</button></div>`);
+ const html=stmtHTML(list,title);$('#st_p').onclick=()=>{closeSheet();printDoc(html,file)};$('#st_d').onclick=()=>{closeSheet();saveFile(file,html,'text/html')}}
+
 function dueCard(d){const l=left(d),p=paid(d),pc=d.amt?Math.min(100,p/d.amt*100):0,now=today(),over=d.dueDate&&d.dueDate<now&&l>0,r=d.dir==='receive';
  return `<div class="card due"><div class="t"><div class="av" style="background:${colr(d.person)}">${esc(ini(d.person))}</div><div class="tx" style="flex:1;cursor:pointer" data-act="due" data-id="${esc(d.id)}"><b>${esc(d.person)}</b><span class="muted sm">${esc(d.note||'')}${d.date?' · '+fd(d.date):''}</span></div><div style="text-align:right"><div class="num" style="font-weight:800;font-size:18px">${tk(l)}</div><div class="sm muted num">of ${tk(d.amt)}</div></div></div>
  <div class="meter"><i style="width:${pc}%;background:${r?'var(--gr)':'var(--or)'}"></i></div>
- <div class="acts">${l>0?`<button class="btn sm pri" data-act="due-pay" data-id="${esc(d.id)}">${r?'Collect · আদায়':'Pay · পরিশোধ'}</button>`:'<span class="tag grn">Settled · পরিশোধিত</span>'}${d.loan?`<span class="tag">EMI ${tk(d.emi)} · ${esc(d.emiDay||'–')} তারিখ</span>`:''}${d.dueDate&&l>0?`<span class="tag ${over?'red':''}">${over?'Overdue · ':'Due '}${fd(d.dueDate)}</span>`:''}</div>
- ${(d.pays||[]).length?`<ul class="hist">${d.pays.map(x=>`<li><span>${fd(x.date)}${x.acc?' · '+esc(accN(x.acc)):''}</span><b class="num">${tk(x.amt)}</b></li>`).join('')}</ul>`:''}</div>`}
+ <div class="acts">${l>0?`<button class="btn sm pri" data-act="due-pay" data-id="${esc(d.id)}">${r?'Collect · আদায়':'Pay · পরিশোধ'}</button>`:'<span class="tag grn">Settled · পরিশোধিত</span>'}${d.loan?`<span class="tag">EMI ${tk(d.emi)} · ${esc(d.emiDay||'–')} তারিখ</span>`:''}${d.dueDate&&l>0?`<span class="tag ${over?'red':''}">${over?'Overdue · ':'Due '}${fd(d.dueDate)}</span>`:''}${l>0&&d.date&&!d.loan?`<span class="tag">${daysSince(d.date)} দিন ধরে</span>`:''}${missedList(d).length&&l>0?`<span class="tag red">Deadline missed ×${missedList(d).length}</span>`:''}</div>
+ ${l>0&&!d.loan?`<div class="acts" style="margin-top:8px">${r?`<button class="btn sm" data-act="due-ext" data-id="${esc(d.id)}">${d.dueDate?'Extend deadline':'Set deadline'}</button><button class="btn sm" data-act="due-stmt" data-id="${esc(d.id)}">Statement · PDF</button>`:''}</div>`:''}
+ ${(d.missed||[]).length?`<ul class="hist">${d.missed.map(x=>typeof x==='string'?{date:x}:x).map(x=>`<li><span class="neg">Missed · ${fd(x.date)}</span><span>${esc(x.note||'')}</span></li>`).join('')}</ul>`:''}${(d.pays||[]).length?`<ul class="hist">${d.pays.map(x=>`<li><span>${fd(x.date)}${x.acc?' · '+esc(accN(x.acc)):''}</span><b class="num">${tk(x.amt)}</b></li>`).join('')}</ul>`:''}</div>`}
 const kpi=(icn,k,v,s,cls='')=>`<div class="card kpi"><div class="k"><span class="ico">${ic(icn,17)}</span>${k}</div><div class="v num ${cls}">${v}</div><div class="s">${s}</div></div>`;
 function hbars(obj){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]),mx=e[0]?.[1]||1;return e.length?e.map(([k,v])=>`<div class="hbar"><span class="n">${esc(k)}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><span class="v num">${tk(v)}</span></div>`).join(''):'<div class="empty">No expenses this month</div>'}
 const budRow=(k,v,s)=>{const pc=v?s/v*100:0,c=pc>=100?'var(--rd)':pc>=80?'#F2A900':'var(--gr)';return `<div class="bud"><div class="l"><b>${esc(catL(k))}</b><span class="num">${tk(s)} / ${tk(v)}</span></div><div class="meter"><i style="width:${Math.min(100,pc)}%;background:${c}"></i></div><div class="sm ${pc>=100?'neg':'muted'}" style="margin-top:4px">${pc>=100?'Over by '+tk(s-v):tk(v-s)+' left · '+Math.round(pc)+'% used'}</div></div>`};
 
 function split2(){const r={personal:{cash:0,sav:0,card:0,oth:0,dues:0},business:{cash:0,sav:0,card:0,oth:0,dues:0}};
  accs().forEach(a=>{const g=r[a.use==='business'?'business':'personal'],v=S.b[a.id]||0;if(LIQ.includes(a.type))g.cash+=v;else if(SAV.includes(a.type))g.sav+=v;else if(a.type==='card')g.card+=Math.max(0,-v)});
- assetsL().forEach(a=>{r[a.use==='business'?'business':'personal'].oth+=assetVal(a)});const s=summary();r.personal.dues=s.rec-s.pay-s.loan;
+ assetsL().forEach(a=>{r[a.use==='business'?'business':'personal'].oth+=assetVal(a)});dues().forEach(d=>{const l=left(d);if(l<=0)return;r[d.use==='business'?'business':'personal'].dues+=d.dir==='receive'?l:-l});
  for(const k in r){const g=r[k];g.total=g.cash+g.sav+g.oth-g.card+g.dues}return r}
-function secCard(k,sp){const g=sp[k],o=k==='business';return `<a class="card kpi sc" href="${o?'#business':'#accounts'}" data-ascope="${k}"><div class="k"><span class="ico">${ic(o?'bank':'wallet',17)}</span>${o?'Office · অফিস':'Personal · ব্যক্তিগত'}</div><div class="v num">${tk(g.total)}</div><div class="bk"><span>Cash &amp; banks <b class="num">${tk(g.cash)}</b></span>${g.sav?`<span>Savings <b class="num">${tk(g.sav)}</b></span>`:''}${g.oth?`<span>${o?'Office assets':'Property'} <b class="num">${tk(g.oth)}</b></span>`:''}${g.card?`<span>Card due <b class="num neg">${tk(g.card)}</b></span>`:''}${!o&&g.dues?`<span>Dues net <b class="num ${g.dues<0?'neg':''}">${tk(g.dues)}</b></span>`:''}</div></a>`}
+function secCard(k,sp){const g=sp[k],o=k==='business';return `<a class="card kpi sc" href="${o?'#business':'#accounts'}" data-ascope="${k}"><div class="k"><span class="ico">${ic(o?'bank':'wallet',17)}</span>${o?'Business · ব্যবসা':'Personal · ব্যক্তিগত'}</div><div class="v num">${tk(g.total)}</div><div class="bk"><span>Cash &amp; banks <b class="num">${tk(g.cash)}</b></span>${g.sav?`<span>Savings <b class="num">${tk(g.sav)}</b></span>`:''}${g.oth?`<span>${o?'Business assets':'Property'} <b class="num">${tk(g.oth)}</b></span>`:''}${g.card?`<span>Card due <b class="num neg">${tk(g.card)}</b></span>`:''}${g.dues?`<span>${o?'Advances':'Dues'} net <b class="num ${g.dues<0?'neg':''}">${tk(g.dues)}</b></span>`:''}</div></a>`}
 function chartNW(){return `<div class="card pad"><div class="h2"><h2>Net worth trend · ১২ মাস</h2><span class="sm muted">${(()=>{const d=nwSeries(),c=d[d.length-1].v-d[0].v;return S.hide?'':`<b class="num ${c>=0?'pos':'neg'}">${c>=0?'+':'−'}${tkr(Math.abs(c))}</b> in 12 months`})()}</span></div><div class="fig" style="min-height:230px"><svg id="nw" role="img" aria-label="Net worth over the last 12 months"></svg></div><p class="sm muted bn" style="margin:6px 0 0">যে মাসগুলোর রেকর্ড নেই, সেগুলো আয়-ব্যয় থেকে আনুমানিক।</p></div>`}
 function chartCF(){const ks=lastM(6),st=ks.map(mstat),mx=Math.max(1,...st.map(x=>Math.max(x.inc,x.exp)));return `<div class="card pad"><div class="h2"><h2>Cash flow · ৬ মাস</h2><span class="sm muted"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--gr)"></i> In &nbsp;<i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--pk)"></i> Out</span></div><div class="cf">${st.map((x,i)=>`<div class="m" title="${mlabel(ks[i])}: in ${tk(x.inc)}, out ${tk(x.exp)}"><div class="bs"><i style="height:${x.inc/mx*100}%;background:var(--gr)"></i><i style="height:${x.exp/mx*100}%;background:var(--pk)"></i></div><small>${MON[+ks[i].slice(5)-1]}</small></div>`).join('')}</div></div>`}
 function pHome(){const s=summary(),m=mstat(mk(new Date())),up=upcoming().slice(0,5),A=s.assets||1,sp=split2(),mn=MON[new Date().getMonth()];
  const seg=[[s.liq,'rgb(255 255 255/.95)','Cash & banks'],[s.sav,'rgb(255 255 255/.62)','FDR & DPS'],[s.oth,'rgb(255 255 255/.38)','Property & assets'],[s.rec,'rgb(255 255 255/.2)','পাওনা']];
  return `<section class="hero hs-${esc(brand().hero)}"><div class="lbl">Net worth · নিট সম্পদ <button class="eye" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',18)}</button></div>
  <div class="hrow"><div class="big num">${tk(s.net)}</div><span class="hchip num">${m.inc-m.exp>=0?'+':'−'}${S.hide?'•••':tkr(Math.abs(m.inc-m.exp)).replace('−','')} in ${mn}</span></div>
- <div class="h3c"><a href="#accounts" data-ascope="personal"><span>Personal · ব্যক্তিগত</span><b class="num">${tk(sp.personal.total)}</b></a><a href="#business"><span>Office · অফিস</span><b class="num">${tk(sp.business.total)}</b></a><a href="#dues"><span>Owe · দেনা</span><b class="num">${s.liab?(S.hide?'৳ •••••':'−'+tkr(s.liab)):tk(0)}</b></a></div></section>
+ <div class="h3c"><a href="#accounts" data-ascope="personal"><span>Personal · ব্যক্তিগত</span><b class="num">${tk(sp.personal.total)}</b></a><a href="#business"><span>Business · ব্যবসা</span><b class="num">${tk(sp.business.total)}</b></a><a href="#dues"><span>Owe · দেনা</span><b class="num">${s.liab?(S.hide?'৳ •••••':'−'+tkr(s.liab)):tk(0)}</b></a></div></section>
  ${aiBox()}
  <div class="qa q5">${[['txn-new','up','Expense','expense'],['txn-new','down','Income','income'],['txn-new','swap','Transfer','transfer'],['due-new','users','পাওনা','receive'],['due-new','users','দেনা','pay']].map(q=>`<button data-act="${q[0]}" data-v="${q[3]}"><span class="ico">${ic(q[1],18)}</span>${q[2]}</button>`).join('')}</div>
- <div class="arow sec"><div><div class="h2"><h2>My accounts · অ্যাকাউন্ট</h2><a href="#accounts">See all →</a></div><div class="tabs">${[['personal','Personal · '+tk(sp.personal.total)],['business','Office · '+tk(sp.business.total)]].map(([k,l])=>`<button data-wt="${k}" class="${(S.wt||'personal')===k?'on':''}">${l}</button>`).join('')}</div>${walHTML(walList(S.wt||'personal'),S.wt||'personal')}</div>
+ <div class="arow sec"><div><div class="h2"><h2>My accounts · অ্যাকাউন্ট</h2><a href="#accounts">See all →</a></div><div class="tabs">${[['personal','Personal · '+tk(sp.personal.total)],['business','Business · '+tk(sp.business.total)]].map(([k,l])=>`<button data-wt="${k}" class="${(S.wt||'personal')===k?'on':''}">${l}</button>`).join('')}</div>${walHTML(walList(S.wt||'personal'),S.wt||'personal')}</div>
   <div class="card pad up"><div class="h2"><h2>Upcoming · সামনে</h2></div>${up.length?up.map(u=>`<div class="row" data-act="${u.act}" data-id="${esc(u.id)}"><div class="d"><b>${u.d.getDate()}</b><span>${MON[u.d.getMonth()]}</span></div><div class="tx"><b>${esc(u.t)}</b><span class="${u.over?'neg':''}">${esc(u.s||'')}</span></div><div class="am num">${tk(u.amt)}</div></div>`).join(''):'<div class="empty">Nothing due soon</div>'}</div></div>
  <div class="sec"><div class="card pad"><div class="h2"><h2>${mn} · এই মাস</h2><a href="#reports">Report</a></div>
   <div class="m3"><div><span>Income · আয়</span><b class="num pos">${tk(m.inc)}</b></div><div><span>Expense · খরচ</span><b class="num neg">${tk(m.exp)}</b></div><div><span>Saved · জমলো</span><b class="num">${tk(m.inc-m.exp)}</b></div></div>
@@ -920,7 +1003,7 @@ function pHome(){const s=summary(),m=mstat(mk(new Date())),up=upcoming().slice(0
 
 function pAccounts(){const sc=S.ascope||'',okU=x=>!sc||(sc==='business'?x.use==='business':x.use!=='business'),sp=split2();const g=Object.keys(AT).map(t=>{const l=accs().filter(a=>a.type===t&&okU(a));if(!l.length)return '';const sum=l.reduce((s,a)=>s+(t==='card'?-(S.b[a.id]||0):S.b[a.id]||0),0);
  return `<div class="ag"><h3>${AT[t][0]} · <span class="bn">${AT[t][1]}</span> — <span class="num">${tk(sum)}</span>${t==='card'?' due':''}</h3><div class="acards">${l.map(accCard).join('')}</div></div>`}).join('');
- const as=assetsL().filter(okU);return `<div class="tabs">${[['','All · সব'],['personal','Personal · '+tk(sp.personal.total)],['business','Office · '+tk(sp.business.total)]].map(([k,l])=>`<button data-asc="${k}" class="${sc===k?'on':''}">${l}</button>`).join('')}</div>`+(g||'<div class="card empty">No accounts yet. City, BRAC, DBBL, bKash, Nagad, Cash — সব এখানে যোগ করুন।</div>')+
+ const as=assetsL().filter(okU);return `<div class="tabs">${[['','All · সব'],['personal','Personal · '+tk(sp.personal.total)],['business','Business · '+tk(sp.business.total)]].map(([k,l])=>`<button data-asc="${k}" class="${sc===k?'on':''}">${l}</button>`).join('')}</div>`+(g||'<div class="card empty">No accounts yet. City, BRAC, DBBL, bKash, Nagad, Cash — সব এখানে যোগ করুন।</div>')+
  `<div class="ag"><div class="h2"><h3 style="margin:0">Property, gold &amp; business stakes · <span class="bn">অন্যান্য সম্পদ</span> — <span class="num">${tk(as.reduce((s,a)=>s+assetVal(a),0))}</span></h3><button class="lnk" data-act="asset-new">+ Add asset</button></div><div class="acards">${as.map(assetCard).join('')||'<div class="card empty">জমি, ফ্ল্যাট, সোনা, শেয়ার, ব্যবসার অংশ — যোগ করলে নিট সম্পদে ধরা হবে</div>'}</div></div>`}
 
 function pActivity(){const f=S.f,ms=lastM(12).reverse();
@@ -934,6 +1017,7 @@ function pDues(){const s=summary(),tab=S.dtab,ds_=dues();
  const L={receive:ds_.filter(d=>d.dir==='receive'&&left(d)>0),pay:ds_.filter(d=>d.dir==='pay'&&!d.loan&&left(d)>0),loan:ds_.filter(d=>d.loan&&left(d)>0),done:ds_.filter(d=>left(d)<=0)}[tab]||[];
  const ppl={};ds_.forEach(d=>{const l=left(d);if(l<=0||d.loan)return;ppl[d.person]=(ppl[d.person]||0)+(d.dir==='receive'?l:-l)});
  return `<div class="grid g3">${kpi('down','মোট পাওনা',tk(s.rec),'People owe you','pos')}${kpi('up','মোট দেনা',tk(s.pay),'You owe people','neg')}${kpi('bank','Loans',tk(s.loan),'Outstanding principal')}</div>
+ ${(()=>{const RL=ds_.filter(d=>d.dir==='receive'&&left(d)>0).sort((x,y)=>daysSince(y.date)-daysSince(x.date));return RL.length?`<div class="card pad sec"><div class="h2"><h2>কার কাছে কত পাবো · Receivables</h2><button class="btn sm pri" data-act="rec-all">Print / PDF</button></div>${RL.map(d=>{const m=missedList(d).length,ov=d.dueDate&&d.dueDate<today();return `<div class="row" data-act="due-stmt" data-id="${esc(d.id)}"><div class="av" style="background:${colr(d.person)}">${esc(ini(d.person))}</div><div class="tx"><b>${esc(d.person)}</b><span>${d.date?daysSince(d.date)+' দিন ধরে':''}${d.dueDate?` · <span class="${ov?'neg':''}" style="font-weight:${ov?700:400}">${ov?'Missed ':'Due '}${fd(d.dueDate)}</span>`:''}${m?` · <span class="neg" style="font-weight:700">মিস ×${m}</span>`:''}</span></div><div style="text-align:right"><div class="am num">${tk(left(d))}</div><div class="sm" style="color:var(--or);font-weight:600">PDF</div></div></div>`}).join('')}</div>`:''})()}
  <div class="split sec"><div><div class="tabs">${[['receive','আমি পাবো'],['pay','আমি দেবো'],['loan','Loans'],['done','Settled']].map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
  <div class="grid">${L.sort((a,b)=>(a.dueDate||'9').localeCompare(b.dueDate||'9')).map(dueCard).join('')||'<div class="card empty">Nothing here</div>'}</div></div>
  <div class="card pad"><div class="h2"><h2>By person · কার সাথে কত</h2></div>${Object.entries(ppl).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([p,v])=>`<div class="row" style="cursor:default"><div class="av" style="background:${colr(p)}">${esc(ini(p))}</div><div class="tx"><b>${esc(p)}</b><span>${v>=0?'আপনাকে দেবে':'আপনি দেবেন'}</span></div><div class="am num ${v>=0?'pos':'neg'}">${tk(Math.abs(v))}</div></div>`).join('')||'<div class="empty">সব হিসাব পরিষ্কার</div>'}
@@ -948,7 +1032,7 @@ function pPlan(){const b=setg().budgets,k=mk(new Date()),c=mstat(k).cat,bk=Objec
 function pSavings(){const s=summary(),fd_=accs().filter(a=>a.type==='fdr'),dp=accs().filter(a=>a.type==='dps'),ae=avgExp();
  const gl=goals().sort((a,b)=>(a.emergency?1:0)-(b.emergency?1:0));
  return `<div class="grid g3">${kpi('lock','Total savings',tk(s.sav),'FDR + DPS balance')}${kpi('target','At FDR maturity',tk(fd_.reduce((t,a)=>t+fdrMat(a),0)),'Simple interest estimate')}${kpi('shield','Emergency cover',ae?(s.liq/ae).toFixed(1)+' months':'—','Cash & banks ÷ avg monthly spend')}</div>
- <div class="h2 sec" style="margin-top:24px"><h2>Goals · লক্ষ্য</h2><button class="lnk" data-act="goal-new">+ New goal</button></div>
+ ${rewardsCard()}<div class="h2 sec" style="margin-top:24px"><h2>Goals · লক্ষ্য</h2><button class="lnk" data-act="goal-new">+ New goal</button></div>
  <div class="acards">${gl.map(goalCard).join('')||'<div class="card empty">গাড়ি, Emergency fund — একটা গোল দিয়ে শুরু করুন</div>'}</div>
  ${fd_.length?`<div class="ag"><h3>Fixed deposits · এফডিআর</h3><div class="acards">${fd_.map(accCard).join('')}</div></div>`:''}
  ${dp.length?`<div class="ag"><h3>DPS · মাসিক সঞ্চয়</h3><div class="acards">${dp.map(accCard).join('')}</div></div>`:''}
@@ -970,13 +1054,15 @@ function pReports(){const k=S.rm,m=mstat(k),y=k.slice(0,4),s=summary();let yd=0;
 const bdays=()=>all('bday').sort((a,b)=>b.date.localeCompare(a.date));
 const btot=x=>x?Object.values(x.bal||{}).reduce((s,v)=>s+(+v||0),0):0;
 const bizAccs=()=>accs().filter(a=>a.use==='business'&&a.type!=='card');
-function pBusiness(){const ba=bizAccs(),L=bdays(),cur=L[0],prev=L[1],T=btot(cur),Pv=btot(prev),isT=cur&&cur.date===today();
+function pBusiness(){const ba=bizAccs(),L=bdays(),cur=L[0],prev=L[1],T=btot(cur),Pv=btot(prev),isT=cur&&cur.date===today(),sp=split2().business,BA=assetsL().filter(a=>a.use==='business'),BD=dues().filter(d=>d.use==='business'&&left(d)>0);
  const ch=(v,p)=>`<span class="num ${v-p>=0?'pos':'neg'}">${v-p>=0?'+':'−'}${tk(Math.abs(v-p))}</span>`;
- return `<div class="card pad bhero"><div class="k muted">Business balance · ${cur?(isT?'Today · আজ':fd(cur.date)):'এখনো দেওয়া হয়নি'}</div><div class="v num">${tk(T)}</div><div class="sm">${prev?`${ch(T,Pv)} <span class="muted">vs ${fd(prev.date)}</span>`:'<span class="muted bn">প্রতিদিন কাজ শেষে প্রতিটা ব্যাংকে কত আছে লিখুন</span>'}</div>
+ return `<div class="grid g4 bsum">${kpi('bank','Business total',tk(sp.total),'Cash + assets + advances')}${kpi('wallet','Cash & banks',tk(sp.cash),ba.length+' accounts')}${kpi('land','Assets · সম্পদ',tk(sp.oth),BA.length+' items')}${kpi('users','Advances · অ্যাডভান্স',tk(sp.dues),BD.length+' open')}</div>
+ <div class="card pad bhero sec"><div class="k muted">Business balance · ${cur?(isT?'Today · আজ':fd(cur.date)):'এখনো দেওয়া হয়নি'}</div><div class="v num">${tk(T)}</div><div class="sm">${prev?`${ch(T,Pv)} <span class="muted">vs ${fd(prev.date)}</span>`:'<span class="muted bn">প্রতিদিন কাজ শেষে প্রতিটা ব্যাংকে কত আছে লিখুন</span>'}</div>
  <div class="fbar sec" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn pri" data-act="bday">${isT?'Edit today’s balance':'Update today’s balance'}</button><button class="btn" data-act="profit">Move profit to personal</button></div></div>
- <div class="sec">${walHTML(bizAccs(),'business')}</div>
  <div class="split sec"><div class="card pad"><div class="h2"><h2>Banks · ${cur?fd(cur.date):'—'}</h2><button class="lnk" data-act="acc-new-biz">+ Add bank</button></div>${ba.map(a=>{const v=+(cur?.bal?.[a.id]??0),pv=+(prev?.bal?.[a.id]??0);return `<div class="row" data-act="acc" data-id="${esc(a.id)}">${accAv(a)}<div class="tx"><b>${esc(a.name)}</b><span>${esc(a.biz||a.inst||'Business')}</span></div><div style="text-align:right"><div class="am num">${tk(v)}</div>${prev?`<div class="sm">${ch(v,pv)}</div>`:''}</div></div>`}).join('')||'<div class="empty bn">"+ Add bank" দিয়ে ব্যবসার ব্যাংক অ্যাকাউন্টগুলো যোগ করুন</div>'}</div>
  <div class="card pad"><div class="h2"><h2>Daily history · প্রতিদিন</h2></div>${L.slice(0,14).map((d,i)=>{const t=btot(d),p=L[i+1]?btot(L[i+1]):null;return `<div class="row" data-act="bday-edit" data-id="${esc(d.id)}"><div class="tx"><b>${fd(d.date)}${d.date===today()?' · Today':''}</b><span>${esc(d.note||Object.keys(d.bal||{}).length+' banks')}</span></div><div style="text-align:right"><div class="am num">${tk(t)}</div>${p!=null?`<div class="sm">${ch(t,p)}</div>`:''}</div></div>`}).join('')||'<div class="empty">No history yet</div>'}</div></div>
+ <div class="split sec"><div class="card pad"><div class="h2"><h2>Assets · কম্পিউটার, ক্যামেরা, এক্সেসরিজ</h2><button class="lnk" data-act="asset-new-biz">+ Add asset</button></div>${BA.length?BA.map(a=>`<div class="row" data-act="asset" data-id="${esc(a.id)}"><span class="ico">${ic(a.type==='camera'?'spark':a.type==='computer'?'card':'land',17)}</span><div class="tx"><b>${esc(a.name)}</b><span>${esc((AST[a.type]||'').split(' · ')[0])}${UNITY.includes(a.type)&&+a.unit>0?' · '+esc(a.qty||1)+' × '+tk(a.unit):''}</span></div><div class="am num">${tk(assetVal(a))}</div></div>`).join(''):'<div class="empty bn">কম্পিউটার, ক্যামেরা, ফার্নিচার — সংখ্যা আর দাম দিয়ে যোগ করুন</div>'}</div>
+ <div class="card pad"><div class="h2"><h2>Advances & loans · অ্যাডভান্স</h2><button class="lnk" data-act="due-new-biz">+ Add</button></div>${BD.length?BD.map(d=>`<div class="row" data-act="due" data-id="${esc(d.id)}"><div class="av" style="background:${colr(d.person)}">${esc(ini(d.person))}</div><div class="tx"><b>${esc(d.person)}</b><span>${d.dir==='receive'?'Advance given · পাবো':'Payable · দেবো'}${d.note?' · '+esc(d.note):''}</span></div><div class="am num ${d.dir==='receive'?'pos':'neg'}">${tk(left(d))}</div></div>`).join(''):'<div class="empty bn">মালিক বা স্টাফকে দেওয়া অ্যাডভান্স, কাউকে দেওয়া লোন — এখানে রাখুন</div>'}</div></div>
  <p class="sm muted bn sec">লাভের টাকা নিজের কাছে নিলে <b>Move profit to personal</b> চাপুন — সেটা পার্সোনাল আয় হিসেবে মেইন ব্যালেন্সে যোগ হবে।</p>`}
 function bdayForm(d){const ba=bizAccs();if(!ba.length){toast('আগে একটা ব্যবসার ব্যাংক যোগ করুন');return accForm(null,{use:'business'})}
  const last=bdays()[0],v={date:d?d.date:today(),note:d?d.note||'':''};ba.forEach(a=>v['b_'+a.id]=d?(d.bal?.[a.id]??''):(last?.bal?.[a.id]??Math.round(S.b[a.id]||0)));
@@ -991,6 +1077,7 @@ function pSettings(){const st=setg(),sm=hasSample();
  <div class="fld"><span>Accent color</span><div class="sw">${ACC.map((a,i)=>`<button class="swb${B.a1===a[1]?' on':''}" data-acc="${i}" title="${a[0]}" aria-label="${a[0]}" style="background:${a[1]}"></button>`).join('')}<label class="swb cus${ACC.some(a=>a[1]===B.a1)?'':' on'}" title="Custom color" style="background:conic-gradient(#ff3b30,#ffcc00,#34c759,#5ac8fa,#0a84ff,#af52de,#ff3b30)"><input type="color" id="ap_col" value="${esc(B.a1)}" aria-label="Custom color"></label></div></div>
  <div class="fld"><span>Net worth card · বড় কার্ডের রং</span><div class="hsw">${[['graphite','Graphite'],['accent','Accent'],['midnight','Midnight'],['light','Light']].map(([k,l])=>`<button class="hs hs-${k}${B.hero===k?' on':''}" data-act="hero" data-v="${k}"><i></i>${l}</button>`).join('')}</div></div>
  <div class="fld"><span>Theme</span><div class="seg">${[['','Auto'],['light','Light'],['dark','Dark']].map(([k,l])=>`<button data-th="${k}" class="${B.theme===k?'on':''}">${l}</button>`).join('')}</div></div>
+ <div class="fld"><span>Sounds &amp; haptics · শব্দ ও কম্পন</span><div class="seg">${[['on','On'],['off','Off']].map(([k,l])=>`<button data-act="fx" data-v="${k}" class="${(setg().fx!==false)===(k==='on')?'on':''}">${l}</button>`).join('')}</div></div>
  <button class="btn pri" data-act="ap-save">Save name &amp; logo</button></div>
  ${S.mode==='cloud'?cloudSecCard():`<div class="card pad"><div class="h2"><h2>Security · নিরাপত্তা</h2></div><p class="bn" style="margin-top:0">পাসওয়ার্ড লক চালু। ${st.autoLock>0?st.autoLock+' মিনিট কিছু না করলে নিজে থেকে লক হবে।':'Auto-lock বন্ধ।'}</p>
   <label class="fld"><span>Auto-lock</span><select id="alk">${[[5,'5 minutes'],[10,'10 minutes'],[30,'30 minutes'],[0,'Never']].map(([v,l])=>`<option value="${v}"${+st.autoLock===v?' selected':''}>${l}</option>`).join('')}</select></label>
@@ -1014,7 +1101,7 @@ function render(){S.b=balances();const r=route(),n=NAV.find(x=>x[0]===r);
  const d=new Date(),sm=hasSample();
  $('#view').innerHTML=(S.demo||sm?`<div class="banner"><span class="bn"><b>Sample data</b> — নমুনা হিসাব দেখাচ্ছে। নিজের হিসাব শুরু করতে নমুনা মুছে ফেলুন।</span><button class="btn sm" data-act="fresh">Remove sample data</button></div>`:'')+
   `<div class="top"><div><h1>${r==='home'?esc(brand().name):n[1]}</h1><p class="bn">${r==='home'?d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+' · ':''}${n[3]}</p></div><div class="acts"><button class="btn icon" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',19)}</button><button class="btn icon" data-act="lock" aria-label="Lock">${ic('lock',18)}</button>${act}</div></div>`+n[4]();
- initWal();requestAnimationFrame(()=>lensSet($('#bar').querySelector('.on')));if(r==='activity')fillTx();if(r==='home')fillAi();nwRO?.disconnect();{const sv=$('#nw');if(sv){nwRO=new ResizeObserver(drawNW);nwRO.observe(sv)}}
+ initWal();setTimeout(checkRewards,600);requestAnimationFrame(()=>lensSet($('#bar').querySelector('.on')));if(r==='activity')fillTx();if(r==='home')fillAi();nwRO?.disconnect();{const sv=$('#nw');if(sv){nwRO=new ResizeObserver(drawNW);nwRO.observe(sv)}}
  if(r==='settings'){bindAp();if(S.mode==='cloud')fillCloudSettings()}applyBrand();
  if(r==='settings'){$('#alk').onchange=e=>put({...setg(),id:'settings',kind:'settings',autoLock:+e.target.value})}
  maybeSnap()}
@@ -1039,7 +1126,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='acc'&&o)accDetail(o);else if(a==='acc-new')accForm();else if(a==='asset'&&o)assetForm(o);else if(a==='asset-new')assetForm();
  else if(a==='due-new')dueForm(null,{dir:v});else if(a==='due'&&o)dueForm(o);else if(a==='due-pay'&&o)payForm(o);
  else if(a==='dps-pay'&&o)dpsPay(o);else if(a==='card-pay'&&o)txnForm(null,{t:'transfer',acc:accs().find(x=>x.type==='bank')?.id,to:id,amt:Math.max(0,-(S.b[id]||0)),note:'Card bill'});
- else if(a==='rec-new')recForm();else if(a==='rec'&&o){if(!e.target.closest('[data-act=rec-pay]'))recForm(o)}else if(a==='rec-pay'&&o)recPay(o);else if(a==='budget')budgetForm();else if(a==='c2fa')twofaSheet();else if(a==='lout-all')confirmBox('সব ডিভাইস (এটা সহ) থেকে লগআউট হবে। আবার username আর password দিয়ে ঢুকতে হবে।',async()=>{const r=await capi('logout-all');if(!r.ok){toast('হয়নি — আবার চেষ্টা করুন');return}setTok('');lockNow();toast('সব ডিভাইস থেকে লগআউট হয়েছে')});else if(a==='cpw')cpwSheet();
+ else if(a==='rec-new')recForm();else if(a==='rec'&&o){if(!e.target.closest('[data-act=rec-pay]'))recForm(o)}else if(a==='rec-pay'&&o)recPay(o);else if(a==='budget')budgetForm();else if(a==='due-ext'&&o)extendForm(o);else if(a==='due-stmt'&&o)stmtSheet([o],'Payment reminder · '+o.person,`statement-${o.person.replace(/[^\w\u0980-\u09FF]+/g,'-')}.html`);
+ else if(a==='rec-all'){const L=dues().filter(d=>d.dir==='receive'&&left(d)>0).sort((x,y)=>left(y)-left(x));if(!L.length){toast('কোনো পাওনা নেই');return}stmtSheet(L,'Receivables · পাওনার তালিকা',`receivables-${today()}.html`)}else if(a==='asset-new-biz'){S.ascope='business';assetForm()}else if(a==='due-new-biz')dueForm(null,{dir:'receive',use:'business'});else if(a==='fx')saveSet({fx:v==='on'});else if(a==='c2fa')twofaSheet();else if(a==='lout-all')confirmBox('সব ডিভাইস (এটা সহ) থেকে লগআউট হবে। আবার username আর password দিয়ে ঢুকতে হবে।',async()=>{const r=await capi('logout-all');if(!r.ok){toast('হয়নি — আবার চেষ্টা করুন');return}setTok('');lockNow();toast('সব ডিভাইস থেকে লগআউট হয়েছে')});else if(a==='cpw')cpwSheet();
  else if(a==='dl-bk'){capi('backup',{day:v}).then(r=>{if(r.ok&&r.j.items)saveFile(`hisab-backup-${v}.json`,JSON.stringify(Object.values(r.j.items)),'application/json');else toast('Backup পাওয়া যায়নি')})}
  else if(a==='hero')saveSet({heroStyle:v});else if(a==='bday')bdayForm(bdays().find(x=>x.date===today()));else if(a==='bday-edit'&&o)bdayForm(o);else if(a==='acc-new-biz')accForm(null,{use:'business'});
  else if(a==='profit')txnForm(null,{t:'income',cat:'Business profit',scope:'personal',acc:accs().find(x=>x.use!=='business'&&x.type==='bank')?.id,note:'Business profit'});
