@@ -431,6 +431,9 @@ html,body{overscroll-behavior-x:none}
 .erw .erico{width:54px;height:54px;border-radius:16px;background:color-mix(in srgb,#FF3B30 12%,transparent);color:#FF3B30;display:grid;place-items:center;margin:4px 0 10px}
 .chk{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 12px}.chk input{width:20px;height:20px;accent-color:var(--or)}
 </style>
+<style>
+.svb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.svb a{display:flex;flex-direction:column;gap:2px;padding:9px 13px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;min-width:120px}.svb span{font-size:12px;color:var(--mute)}.svb b{font-size:15px;font-weight:700}
+</style>
 <script>
 
 {
@@ -872,7 +875,8 @@ const feel=(k='tap')=>{haptic();if(k!=='none')tone(k)};
 document.addEventListener('click',e=>{const el=e.target.closest('.seg button,.tabs button,.qa button,.menu button,.chips button,[data-acc],[data-th],.hs,.swb');if(el)feel('tap')},true);
 
 /* ---------- rewards ---------- */
-function savingsTotal(){const s=summary();return Math.max(0,s.sav)+goals().reduce((t,g)=>{const a=g.acc&&S.items[g.acc];return t+(a&&SAV.includes(a.type)?0:gSaved(g))},0)}
+function savBreak(){const p=split2().personal,g=goals().reduce((t,x)=>t+(x.acc&&S.items[x.acc]?0:gSaved(x)),0);return{cash:Math.max(0,p.cash),sav:Math.max(0,p.sav),oth:Math.max(0,p.oth),goal:Math.max(0,g)}}
+function savingsTotal(){const b=savBreak();return b.cash+b.sav+b.oth+b.goal}
 function checkRewards(){if(S.demo||hasSample()||!S.unlocked||S.rwBusy)return;const st=S.items.settings||{};const tot=savingsTotal(),lv=Math.floor(tot/1e5);
  const done=new Set(st.goalsDone||[]),newly=goals().filter(g=>g.target>0&&gSaved(g)>=g.target&&!done.has(g.id));
  if(st.mLevel==null){S.rwBusy=1;saveSet({mLevel:lv,goalsDone:goals().filter(g=>g.target>0&&gSaved(g)>=g.target).map(g=>g.id)},1).then(()=>S.rwBusy=0);return}
@@ -887,7 +891,7 @@ function celebrate(title,sub,lv){feel('win');const ov=document.createElement('di
 function rewardsCard(){const tot=savingsTotal(),lv=Math.floor(tot/1e5),nx=(lv+1)*1e5,pc=Math.min(100,(tot-lv*1e5)/1e3),max=Math.max(10,lv+3);
  return `<div class="card pad sec"><div class="h2"><h2>Rewards · অর্জন</h2><span class="sm muted">প্রতি ১ লাখ সঞ্চয়ে একটা ব্যাজ</span></div>
  <div class="rwn"><div><span class="sm muted">Total savings</span><b class="num">${tk(tot)}</b></div><div style="flex:1"><div class="meter"><i style="width:${pc}%"></i></div><div class="sm muted" style="margin-top:6px">Next badge at <b class="num" style="color:var(--ink)">${tk(nx)}</b> — আর ${tk(nx-tot)}</div></div></div>
- <div class="bdg">${Array.from({length:max},(_,i)=>i+1).map(n=>`<div class="${n<=lv?'on':''}">${medal(n,n<=lv)}<small>${n} লাখ</small></div>`).join('')}</div></div>`}
+ ${(()=>{const b=savBreak(),L=[['Cash & banks',b.cash,'#accounts'],['FDR & DPS',b.sav,'#savings'],['Assets · অ্যাসেট',b.oth,'#accounts'],['Goals',b.goal,'#savings']].filter(x=>x[1]>0);return L.length?`<div class="svb">${L.map(x=>`<a href="${x[2]}"><span>${x[0]}</span><b class="num">${tk(x[1])}</b></a>`).join('')}</div>`:''})()}<div class="bdg">${Array.from({length:max},(_,i)=>i+1).map(n=>`<div class="${n<=lv?'on':''}">${medal(n,n<=lv)}<small>${n} লাখ</small></div>`).join('')}</div></div>`}
 
 /* ---------- compact account carousel ---------- */
 function ccHTML(a){const b=S.b[a.id]||0,v=a.type==='card'?-b:b,col=a.color&&a.color!=='auto'?CPAL.find(x=>x[0]===a.color):null,lb=a.type==='card'?'Card':AT[a.type]?.[0]?.replace(/s$/,'')||'';
@@ -1143,7 +1147,7 @@ function pPlan(){const b=setg().budgets,k=mk(new Date()),c=mstat(k).cat,bk=Objec
 
 function pSavings(){const s=summary(),fd_=accs().filter(a=>a.type==='fdr'),dp=accs().filter(a=>a.type==='dps'),ae=avgExp();
  const gl=goals().sort((a,b)=>(a.emergency?1:0)-(b.emergency?1:0));
- return `<div class="grid g3">${kpi('lock','Total savings',tk(s.sav),'FDR + DPS balance')}${kpi('target','At FDR maturity',tk(fd_.reduce((t,a)=>t+fdrMat(a),0)),'Simple interest estimate')}${kpi('shield','Emergency cover',ae?(s.liq/ae).toFixed(1)+' months':'—','Cash & banks ÷ avg monthly spend')}</div>
+ const sb=savBreak();return `<div class="grid g3">${kpi('lock','Total savings · মোট জমা',tk(savingsTotal()),'ব্যাংক, ক্যাশ, FDR/DPS, অ্যাসেট — ব্যক্তিগত')}${kpi('target','FDR & DPS',tk(s.sav),fd_.length?'Maturity-তে '+tk(fd_.reduce((t,a)=>t+fdrMat(a),0)):'Fixed deposit + DPS')}${kpi('shield','Emergency cover',ae?(s.liq/ae).toFixed(1)+' months':'—','Cash & banks ÷ avg monthly spend')}</div>
  ${rewardsCard()}<div class="h2 sec" style="margin-top:24px"><h2>Goals · লক্ষ্য</h2><button class="lnk" data-act="goal-new">+ New goal</button></div>
  <div class="acards">${gl.map(goalCard).join('')||'<div class="card empty">গাড়ি, Emergency fund — একটা গোল দিয়ে শুরু করুন</div>'}</div>
  ${fd_.length?`<div class="ag"><h3>Fixed deposits · এফডিআর</h3><div class="acards">${fd_.map(accCard).join('')}</div></div>`:''}
