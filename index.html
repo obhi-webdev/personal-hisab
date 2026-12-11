@@ -419,6 +419,12 @@ html,body{overscroll-behavior-x:none}
 .ai.listening .aif input{background:color-mix(in srgb,#FF3B30 8%,var(--soft))!important}
 @media(max-width:600px){.aif{gap:6px}.aif .btn.pri{padding:0 14px}}
 </style>
+<style>
+.arow{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+@media(max-width:1000px){.arow{grid-template-columns:minmax(0,1fr)}.arow .up{order:-1}}
+@media(min-width:601px){.qa.q5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1001px){.qa button{flex-direction:row;justify-content:center;padding:12px 10px;gap:10px}.accs .car{padding-bottom:12px}.accs .cc{flex-basis:250px}}
+</style>
 <script>
 
 {
@@ -1075,11 +1081,10 @@ function pHome(){const s=summary(),m=mstat(mk(new Date())),up=upcoming().slice(0
  <div class="h3c"><a href="#accounts" data-ascope="personal"><span>Personal · ব্যক্তিগত</span><b class="num">${tk(sp.personal.total)}</b></a><a href="#business"><span>Business · ব্যবসা</span><b class="num">${tk(sp.business.total)}</b></a><a href="#dues"><span>Owe · দেনা</span><b class="num">${s.liab?(S.hide?'৳ •••••':'−'+tkr(s.liab)):tk(0)}</b></a></div></section>
  ${aiBox()}${new Date().getDate()<=10&&(mstat(prevKey(mk(new Date()))).exp>0)?`<a class="card rvb" href="#reports" data-rv="${prevKey(mk(new Date()))}"><span class="ico">${ic('chart',18)}</span><span><b>${mlabel(prevKey(mk(new Date())))} review ready</b><small class="bn">গত মাসের সারাংশ দেখুন</small></span><span class="muted">→</span></a>`:''}
  <div class="qa q5">${[['txn-new','up','Expense','expense'],['txn-new','down','Income','income'],['txn-new','swap','Transfer','transfer'],['due-new','users','পাওনা','receive'],['due-new','users','দেনা','pay']].map(q=>`<button data-act="${q[0]}" data-v="${q[3]}"><span class="ico">${ic(q[1],18)}</span>${q[2]}</button>`).join('')}</div>
- <div class="arow sec"><div><div class="h2"><h2>My accounts · অ্যাকাউন্ট</h2><a href="#accounts">See all →</a></div><div class="tabs">${[['personal','Personal · '+tk(sp.personal.total)],['business','Business · '+tk(sp.business.total)]].map(([k,l])=>`<button data-wt="${k}" class="${(S.wt||'personal')===k?'on':''}">${l}</button>`).join('')}</div>${walHTML(walList(S.wt||'personal'),S.wt||'personal')}</div>
-  <div class="card pad up"><div class="h2"><h2>Upcoming · সামনে</h2></div>${up.length?up.map(u=>`<div class="row" data-act="${u.act}" data-id="${esc(u.id)}"><div class="d"><b>${u.d.getDate()}</b><span>${MON[u.d.getMonth()]}</span></div><div class="tx"><b>${esc(u.t)}</b><span class="${u.over?'neg':''}">${esc(u.s||'')}</span></div><div class="am num">${tk(u.amt)}</div></div>`).join(''):'<div class="empty">Nothing due soon</div>'}</div></div>
- <div class="sec"><div class="card pad"><div class="h2"><h2>${mn} · এই মাস</h2><a href="#reports">Report</a></div>
+ <div class="sec accs"><div><div class="h2"><h2>My accounts · অ্যাকাউন্ট</h2><a href="#accounts">See all →</a></div><div class="tabs">${[['personal','Personal · '+tk(sp.personal.total)],['business','Business · '+tk(sp.business.total)]].map(([k,l])=>`<button data-wt="${k}" class="${(S.wt||'personal')===k?'on':''}">${l}</button>`).join('')}</div>${walHTML(walList(S.wt||'personal'),S.wt||'personal')}</div></div>
+ <div class="arow sec"><div class="card pad"><div class="h2"><h2>${mn} · এই মাস</h2><a href="#reports">Report</a></div>
   <div class="m3"><div><span>Income · আয়</span><b class="num pos">${tk(m.inc)}</b></div><div><span>Expense · খরচ</span><b class="num neg">${tk(m.exp)}</b></div><div><span>Saved · জমলো</span><b class="num">${tk(m.inc-m.exp)}</b></div></div>
-  <h3 class="subh">Recent entries</h3>${txns().slice(0,5).map(txRow).join('')||'<div class="empty">No entries yet — উপরের বক্সে লিখে শুরু করুন</div>'}<a class="lnk" href="#activity">See all entries →</a></div></div>`}
+  <h3 class="subh">Recent entries</h3>${txns().slice(0,5).map(txRow).join('')||'<div class="empty">No entries yet — উপরের বক্সে লিখে শুরু করুন</div>'}<a class="lnk" href="#activity">See all entries →</a></div><div class="card pad up"><div class="h2"><h2>Upcoming · সামনে</h2></div>${up.length?up.map(u=>`<div class="row" data-act="${u.act}" data-id="${esc(u.id)}"><div class="d"><b>${u.d.getDate()}</b><span>${MON[u.d.getMonth()]}</span></div><div class="tx"><b>${esc(u.t)}</b><span class="${u.over?'neg':''}">${esc(u.s||'')}</span></div><div class="am num">${tk(u.amt)}</div></div>`).join(''):'<div class="empty">Nothing due soon</div>'}</div></div>`}
 
 function pAccounts(){const sc=S.ascope||'',okU=x=>!sc||(sc==='business'?x.use==='business':x.use!=='business'),sp=split2();const g=Object.keys(AT).map(t=>{const l=accs().filter(a=>a.type===t&&okU(a));if(!l.length)return '';const sum=l.reduce((s,a)=>s+(t==='card'?-(S.b[a.id]||0):S.b[a.id]||0),0);
  return `<div class="ag"><h3>${AT[t][0]} · <span class="bn">${AT[t][1]}</span> — <span class="num">${tk(sum)}</span>${t==='card'?' due':''}</h3><div class="acards">${l.map(accCard).join('')}</div></div>`}).join('');
