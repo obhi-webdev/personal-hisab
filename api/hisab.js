@@ -10,6 +10,7 @@ async function R(...a) {
   if (j.error) throw new Error(j.error);
   return j.result;
 }
+const sha256buf = s => crypto.createHash('sha256').update(s).digest();
 const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
 const hashPw = (pw, salt) => crypto.scryptSync(String(pw), salt, 64, { N: 16384, r: 8, p: 1 }).toString('hex');
 const eq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -21,6 +22,12 @@ function totpOk(secret, code) { const s = Math.floor(Date.now() / 30000); code =
 const ipKey = req => 'hisab:fail:' + sha((req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x');
 async function limited(req) { return +(await R('GET', ipKey(req)) || 0) >= 8; }
 async function fail(req) { const k = ipKey(req); await R('INCR', k); await R('EXPIRE', k, 900); }
+
+const b64u = buf => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fromB64u = s => Buffer.from(String(s || '').replace(/-/g, '+').replace(/_/g, '/'), 'base64');
+const originOf = req => String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim() + '://' + hostOf(req);
+const hostOf = req => String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+async function newSession(user, days) { const tok = crypto.randomBytes(32).toString('hex'); await R('SET', 'hisab:sess:' + sha(tok), JSON.stringify({ ver: user.ver || 1, at: Date.now() }), 'EX', days * 86400); return tok; }
 const dhakaDay = () => new Date(Date.now() + 6 * 3600e3).toISOString().slice(0, 10);
 
 module.exports = async (req, res) => {
@@ -33,7 +40,7 @@ module.exports = async (req, res) => {
     const raw = await R('GET', 'hisab:user');
     const user = raw ? JSON.parse(raw) : null;
 
-    if (op === 'status') return res.json({ hasUser: !!user, setupNeeded: !user, setupEnabled: !!SETUP });
+    if (op === 'status') return res.json({ hasUser: !!user, setupNeeded: !user, setupEnabled: !!SETUP, passkey: !!(user && user.pk && user.pk.length) });
 
     if (op === 'setup') {
       if (user) return res.status(409).json({ error: 'exists' });
@@ -46,6 +53,30 @@ module.exports = async (req, res) => {
       return res.json({ ok: true });
     }
 
+
+    // ---- passkey (Face ID / fingerprint) login ----
+    if (op === 'pk-login-start') {
+      if (!user || !(user.pk || []).length) return res.status(404).json({ error: 'none' });
+      const ch = b64u(crypto.randomBytes(32));
+      await R('SET', 'hisab:pkch:' + ch, '1', 'EX', 300);
+      return res.json({ challenge: ch, rpId: hostOf(req).split(':')[0], allow: user.pk.map(k => k.id) });
+    }
+    if (op === 'pk-login') {
+      if (!user || !(user.pk || []).length) return res.status(404).json({ error: 'none' });
+      if (await limited(req)) return res.status(429).json({ error: 'too_many' });
+      const cred = user.pk.find(k => k.id === b.id);
+      const cdj = fromB64u(b.clientDataJSON), ad = fromB64u(b.authenticatorData), sig = fromB64u(b.signature);
+      let cd; try { cd = JSON.parse(cdj.toString('utf8')); } catch (e) { cd = {}; }
+      const host = hostOf(req), rp = host.split(':')[0];
+      const chOk = cd.challenge && await R('GET', 'hisab:pkch:' + cd.challenge);
+      if (cd.challenge) await R('DEL', 'hisab:pkch:' + cd.challenge);
+      const ok = cred && chOk && cd.type === 'webauthn.get' && cd.origin === originOf(req) && ad.length >= 37 &&
+        eq(ad.slice(0, 32).toString('hex'), sha256buf(rp).toString('hex')) && (ad[32] & 1) &&
+        crypto.verify('sha256', Buffer.concat([ad, sha256buf(cdj)]), { key: Buffer.from(cred.spki, 'base64'), format: 'der', type: 'spki', dsaEncoding: 'der' }, sig);
+      if (!ok) { await fail(req); return res.status(401).json({ error: 'bad_passkey' }); }
+      const days = b.keep ? 30 : 1; const tok = await newSession(user, days); await R('DEL', ipKey(req));
+      return res.json({ token: tok, days });
+    }
     if (op === 'login') {
       if (!user) return res.status(409).json({ error: 'no_user' });
       if (await limited(req)) return res.status(429).json({ error: 'too_many' });
@@ -68,9 +99,43 @@ module.exports = async (req, res) => {
     const sess = sraw ? JSON.parse(sraw) : null;
     if (!sess || (sess.ver || 1) !== (user.ver || 1)) return res.status(401).json({ error: 'auth' });
 
+
+    if (op === 'pk-reg-start') {
+      const ch = b64u(crypto.randomBytes(32));
+      await R('SET', 'hisab:pkreg:' + ch, '1', 'EX', 300);
+      return res.json({ challenge: ch, rpId: hostOf(req).split(':')[0], userId: b64u(sha256buf('hisab:' + user.username).slice(0, 16)), name: user.username, exclude: (user.pk || []).map(k => k.id) });
+    }
+    if (op === 'pk-reg') {
+      const cdj = fromB64u(b.clientDataJSON); let cd; try { cd = JSON.parse(cdj.toString('utf8')); } catch (e) { cd = {}; }
+      const chOk = cd.challenge && await R('GET', 'hisab:pkreg:' + cd.challenge);
+      if (cd.challenge) await R('DEL', 'hisab:pkreg:' + cd.challenge);
+      if (!chOk || cd.type !== 'webauthn.create' || cd.origin !== originOf(req)) return res.status(400).json({ error: 'bad' });
+      if (!b.id || !b.spki || ![-7, -257].includes(+b.alg)) return res.status(400).json({ error: 'unsupported' });
+      try { crypto.createPublicKey({ key: fromB64u(b.spki), format: 'der', type: 'spki' }); } catch (e) { return res.status(400).json({ error: 'bad_key' }); }
+      user.pk = (user.pk || []).filter(k => k.id !== b.id).concat([{ id: String(b.id), spki: fromB64u(b.spki).toString('base64'), alg: +b.alg, name: String(b.name || 'Device').slice(0, 40), at: Date.now() }]).slice(-6);
+      await R('SET', 'hisab:user', JSON.stringify(user));
+      return res.json({ ok: true, count: user.pk.length });
+    }
+    if (op === 'pk-clear') { user.pk = []; await R('SET', 'hisab:user', JSON.stringify(user)); return res.json({ ok: true }); }
+
+    // ---- AI (OpenAI) ----
+    if (op === 'ai') {
+      const key = process.env.OPENAI_API_KEY;
+      if (!key) return res.status(501).json({ error: 'no_ai' });
+      const day = 'hisab:ai:' + dhakaDay(); const n = await R('INCR', day); await R('EXPIRE', day, 172800);
+      if (n > 300) return res.status(429).json({ error: 'ai_limit' });
+      const prompt = String(b.prompt || '').slice(0, 14000), img = String(b.image || '');
+      if (img && (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 3000000)) return res.status(400).json({ error: 'bad_image' });
+      const content = img ? [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: img, detail: 'high' } }] : prompt;
+      const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: process.env.OPENAI_MODEL || 'gpt-4o-mini', messages: [{ role: 'system', content: 'You are a careful bookkeeping assistant. Reply with a single JSON object only.' }, { role: 'user', content }], response_format: { type: 'json_object' }, temperature: 0 }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return res.status(502).json({ error: 'ai_failed', detail: String((j.error && j.error.message) || '').slice(0, 200) });
+      try { return res.json(JSON.parse(j.choices[0].message.content)); } catch (e) { return res.status(502).json({ error: 'ai_bad_json' }); }
+    }
     if (op === 'logout') { await R('DEL', 'hisab:sess:' + sha(tok)); return res.json({ ok: true }); }
     if (op === 'logout-all') { user.ver = (user.ver || 1) + 1; await R('SET', 'hisab:user', JSON.stringify(user)); return res.json({ ok: true }); }
-    if (op === 'me') return res.json({ username: user.username, twofa: !!user.totp });
+    if (op === 'me') return res.json({ username: user.username, twofa: !!user.totp, passkeys: (user.pk || []).length, ai: !!process.env.OPENAI_API_KEY });
 
     if (op === 'get') { const v = await R('GET', 'hisab:data'); return res.json(v ? JSON.parse(v) : { items: null, rev: 0 }); }
 
