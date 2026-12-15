@@ -446,6 +446,32 @@ html,body{overscroll-behavior-x:none}
 .pdrow{grid-template-columns:repeat(3,minmax(0,1fr))}.pd-a .ico{background:var(--soft);color:var(--or)}
 @media(max-width:700px){.pdrow{grid-template-columns:1fr 1fr}.pd-a{grid-column:1/-1}}
 </style>
+<style>
+/* ---- v19 Apple clean UI ---- */
+:root{--blk:var(--ink);--blkT:var(--card);--grn:light-dark(#1F7A3A,#30D158);--red:light-dark(#C8283B,#FF6961)}
+.card{box-shadow:none!important;border:0!important;border-radius:20px}
+.btn.pri{background:var(--blk)!important;color:var(--blkT)!important;border-color:transparent!important;box-shadow:none!important}
+.nv.on{background:var(--soft)!important;color:var(--ink)!important;box-shadow:none!important}.nv.on svg{color:var(--or)}
+.fab{background:var(--blk)!important;color:var(--blkT)!important;border-radius:50%!important;box-shadow:0 8px 20px -8px rgb(0 0 0/.45)!important}
+.hgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.bal{background:var(--card);border-radius:24px;padding:26px 22px 20px;text-align:center}
+.blbl{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:var(--mute)}.blbl .eye{background:none;border:0;color:var(--mute);width:30px;height:30px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.bbig{font-size:clamp(38px,5vw,52px);font-weight:700;letter-spacing:-.04em;margin-top:4px;line-height:1.1}
+.bchip{display:inline-block;margin-top:10px;background:color-mix(in srgb,var(--grn) 13%,transparent);color:var(--grn);font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}.bchip.n{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.bact{display:flex;justify-content:center;gap:30px;margin-top:22px}.bact div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px}
+.bact button{width:58px;height:58px;border-radius:50%;border:0;background:var(--bg);color:var(--or);display:grid;place-items:center;cursor:pointer;transition:transform .15s}.bact button:active{transform:scale(.92)}
+.bsplit{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);text-align:left}.bsplit a{text-decoration:none;color:var(--ink);padding:2px 14px 0 4px}.bsplit a+a{border-left:1px solid var(--line);padding-left:16px}
+.bsplit span{display:block;font-size:13px;color:var(--mute)}.bsplit b{display:block;font-size:19px;font-weight:600;margin-top:2px}
+.hside{display:flex;flex-direction:column;gap:14px}
+.hs2{flex:1;background:var(--card);border-radius:20px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:center;min-height:0}
+.hs2 span{font-size:13px;color:var(--mute)}.hs2 b{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px}.hs2 b.g{color:var(--grn)}.hs2 b.r{color:var(--red)}.hs2 em{font-style:normal;font-size:12px;color:var(--mute);margin-top:1px}
+.ai.card{padding:8px 8px 8px 8px}.ai .aih{display:none}.ai .aif input{background:transparent!important;border:0!important;font-size:15px}.ai .aif{background:var(--bg);border-radius:999px;padding:5px 5px 5px 14px}
+.ai .aif .btn.pri{border-radius:999px!important}.vbtn{border-radius:50%!important;background:var(--card)!important;color:var(--ink)!important}.vbtn.rec{background:#FF3B30!important;color:#fff!important}
+.ai .aitools{padding:6px 6px 2px}
+.bar{background:color-mix(in srgb,var(--card) 86%,transparent)!important}.bar a.on,.bar button.on{color:var(--or)!important}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hsa{grid-column:1/-1;flex-direction:column}.hs2 b{font-size:21px}}
+@media(max-width:600px){.bal{padding:22px 16px 18px}.bact{gap:24px}.bact button{width:54px;height:54px}.hgrid{gap:12px;margin-bottom:12px}}
+</style>
 <script>
 
 {
@@ -1119,12 +1145,13 @@ function chartNW(){return `<div class="card pad"><div class="h2"><h2>Net worth t
 function chartCF(){const ks=lastM(6),st=ks.map(mstat),mx=Math.max(1,...st.map(x=>Math.max(x.inc,x.exp)));return `<div class="card pad"><div class="h2"><h2>Cash flow · ৬ মাস</h2><span class="sm muted"><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--gr)"></i> In &nbsp;<i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--pk)"></i> Out</span></div><div class="cf">${st.map((x,i)=>`<div class="m" title="${mlabel(ks[i])}: in ${tk(x.inc)}, out ${tk(x.exp)}"><div class="bs"><i style="height:${x.inc/mx*100}%;background:var(--gr)"></i><i style="height:${x.exp/mx*100}%;background:var(--pk)"></i></div><small>${MON[+ks[i].slice(5)-1]}</small></div>`).join('')}</div></div>`}
 function pHome(){const s=summary(),m=mstat(mk(new Date())),up=upcoming().slice(0,5),A=s.assets||1,sp=split2(),mn=MON[new Date().getMonth()];
  const seg=[[s.liq,'rgb(255 255 255/.95)','Cash & banks'],[s.sav,'rgb(255 255 255/.62)','FDR & DPS'],[s.oth,'rgb(255 255 255/.38)','Property & assets'],[s.rec,'rgb(255 255 255/.2)','পাওনা']];
- return `<section class="hero hs-${esc(brand().hero)}"><div class="lbl">My money · আমার টাকা <button class="eye" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',18)}</button></div>
- <div class="hrow"><div class="big num">${tk(s.money)}</div><span class="hchip num">${m.inc-m.exp>=0?'+':'−'}${S.hide?'•••':tkr(Math.abs(m.inc-m.exp)).replace('−','')} in ${mn}</span></div>
- <div class="h3c"><a href="#accounts" data-ascope="personal"><span>Personal · ব্যক্তিগত</span><b class="num">${tk(sp.personal.total)}</b></a><a href="#business"><span>Business · ব্যবসা</span><b class="num">${tk(sp.business.total)}</b></a>${s.card?`<a href="#accounts"><span>Card due · কার্ড বাকি</span><b class="num">${S.hide?'৳ •••••':'−'+tkr(s.card)}</b></a>`:''}</div></section>
- <div class="pdrow"><a class="card pd pd-a" href="#accounts"><span class="ico">${ic('home',18)}</span><span class="pdt"><small>সম্পদ · Assets</small><b class="num">${tk(s.oth)}</b><em>ফ্ল্যাট, জমি, সোনা · সব মিলিয়ে ${tk(s.money+s.oth)}</em></span></a><a class="card pd pd-r" href="#dues" data-tab="receive"><span class="ico">${ic('down',18)}</span><span class="pdt"><small>পাবো · Others owe me</small><b class="num">${tk(s.rec)}</b><em>${dues().filter(d=>d.dir==='receive'&&left(d)>0).length} জনের কাছে</em></span></a><a class="card pd pd-p" href="#dues" data-tab="pay"><span class="ico">${ic('up',18)}</span><span class="pdt"><small>দেবো · I owe</small><b class="num">${s.pay+s.loan?(S.hide?'৳ •••••':tkr(s.pay+s.loan)):tk(0)}</b><em>${dues().filter(d=>d.dir!=='receive'&&left(d)>0).length} জন / লোন</em></span></a></div>
+ const nd=dues().filter(d=>left(d)>0),nr=nd.filter(d=>d.dir==='receive').length,np=nd.length-nr;
+ return `<div class="hgrid"><section class="bal"><div class="blbl">আমার টাকা <button class="eye" data-act="eye" aria-label="${S.hide?'Show':'Hide'} balances">${ic(S.hide?'eyeoff':'eye',18)}</button></div>
+ <div class="bbig num">${tk(s.money)}</div><span class="bchip num ${m.inc-m.exp<0?'n':''}">${m.inc-m.exp>=0?'+':'−'}${S.hide?'•••':tkr(Math.abs(m.inc-m.exp)).replace('−','')} এই মাসে</span>
+ <div class="bact">${[['up','খরচ','expense'],['down','আয়','income'],['swap','ট্রান্সফার','transfer']].map(q=>`<div><button data-act="txn-new" data-v="${q[2]}" aria-label="${q[1]}">${ic(q[0],22)}</button><span>${q[1]}</span></div>`).join('')}</div>
+ <div class="bsplit"><a href="#accounts" data-ascope="personal"><span>Personal</span><b class="num">${tk(sp.personal.total)}</b></a><a href="#business"><span>Business</span><b class="num">${tk(sp.business.total)}</b></a></div></section>
+ <div class="hside"><a class="hs2" href="#dues" data-tab="receive"><span>পাবো</span><b class="num g">${tk(s.rec)}</b><em>${nr} জনের কাছে</em></a><a class="hs2" href="#dues" data-tab="pay"><span>দেবো</span><b class="num r">${s.pay+s.loan?(S.hide?'৳ •••••':tkr(s.pay+s.loan)):tk(0)}</b><em>${np} জন / লোন</em></a><a class="hs2 hsa" href="#accounts"><span>সম্পদ · ফ্ল্যাট, জমি, সোনা</span><b class="num">${tk(s.oth)}</b><em>টাকার সাথে যোগ হয় না${s.card?' · কার্ড বাকি '+tk(s.card):''}</em></a></div></div>
  ${aiBox()}${new Date().getDate()<=10&&(mstat(prevKey(mk(new Date()))).exp>0)?`<a class="card rvb" href="#reports" data-rv="${prevKey(mk(new Date()))}"><span class="ico">${ic('chart',18)}</span><span><b>${mlabel(prevKey(mk(new Date())))} review ready</b><small class="bn">গত মাসের সারাংশ দেখুন</small></span><span class="muted">→</span></a>`:''}
- <div class="qa q5">${[['txn-new','up','Expense','expense'],['txn-new','down','Income','income'],['txn-new','swap','Transfer','transfer'],['due-new','users','পাওনা','receive'],['due-new','users','দেনা','pay']].map(q=>`<button data-act="${q[0]}" data-v="${q[3]}"><span class="ico">${ic(q[1],18)}</span>${q[2]}</button>`).join('')}</div>
  <div class="sec accs"><div><div class="h2"><h2>My accounts · অ্যাকাউন্ট</h2><a href="#accounts">See all →</a></div><div class="tabs">${[['personal','Personal · '+tk(sp.personal.total)],['business','Business · '+tk(sp.business.total)]].map(([k,l])=>`<button data-wt="${k}" class="${(S.wt||'personal')===k?'on':''}">${l}</button>`).join('')}</div>${walHTML(walList(S.wt||'personal'),S.wt||'personal')}</div></div>
  <div class="arow sec"><div class="card pad"><div class="h2"><h2>${mn} · এই মাস</h2><a href="#reports">Report</a></div>
   <div class="m3"><div><span>Income · আয়</span><b class="num pos">${tk(m.inc)}</b></div><div><span>Expense · খরচ</span><b class="num neg">${tk(m.exp)}</b></div><div><span>Saved · জমলো</span><b class="num">${tk(m.inc-m.exp)}</b></div></div>
@@ -1225,7 +1252,7 @@ function render(){S.b=balances();const r=route(),n=NAV.find(x=>x[0]===r);
  if(!S.unlocked){showLock();return}
  $('#snav').innerHTML=NAV.map(x=>`<a class="nv ${x[0]===r?'on':''}" href="#${x[0]}">${ic(x[2],19)}${x[1]}</a>`).join('');
  $('#tbar').innerHTML='';
- $('#bar').innerHTML='<span id="lens" class="lens" aria-hidden="true"></span>'+[['home','home','Home'],['business','bank','Business']].map(x=>`<a href="#${x[0]}" class="${r===x[0]?'on':''}">${ic(x[1],21)}${x[2]}</a>`).join('')+`<button data-act="new" aria-label="New entry"><span class="fab">${ic('plus',24)}</span></button><a href="#dues" class="${r==='dues'?'on':''}">${ic('users',21)}পাওনা-দেনা</a><button data-act="more" class="${!['home','dues','business'].includes(r)?'on':''}">${ic('grid',21)}More</button>`;
+ $('#bar').innerHTML='<span id="lens" class="lens" aria-hidden="true"></span>'+[['home','home','হোম'],['dues','users','পাওনা-দেনা']].map(x=>`<a href="#${x[0]}" class="${r===x[0]?'on':''}">${ic(x[1],21)}${x[2]}</a>`).join('')+`<button data-act="new" aria-label="New entry"><span class="fab">${ic('plus',24)}</span></button><a href="#reports" class="${r==='reports'?'on':''}">${ic('chart',21)}রিপোর্ট</a><button data-act="more" class="${!['home','dues','reports'].includes(r)?'on':''}">${ic('grid',21)}আরও</button>`;
  const act=r==='accounts'?`<button class="btn pri" data-act="acc-new">+ Add account</button>`:r==='dues'?`<button class="btn pri" data-act="due-new" data-v="receive">+ New পাওনা/দেনা</button>`:r==='savings'?`<button class="btn pri" data-act="goal-new">+ New goal</button>`:r==='plan'?`<button class="btn pri" data-act="rec-new">+ Recurring</button>`:r==='business'?`<button class="btn pri" data-act="bday">Update balance</button>`:r==='settings'?'':`<button class="btn pri" data-act="new">+ New entry</button>`;
  const d=new Date(),sm=hasSample();
  $('#view').innerHTML=(S.demo||sm?`<div class="banner"><span class="bn"><b>Sample data</b> — নমুনা হিসাব দেখাচ্ছে। নিজের হিসাব শুরু করতে নমুনা মুছে ফেলুন।</span><button class="btn sm" data-act="fresh">Remove sample data</button></div>`:'')+
